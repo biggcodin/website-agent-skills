@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-security-authn-authz-001",
+    "domain": "security",
+    "title": "AuthN/AuthZ review of a homemade session module — MD5 passwords, alg:none JWT, session fixation, MFA bypass",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/authn-authz"
+    ],
+    "sha256": {
+      "security/authn-authz": "5cb0032901818a06c45c78e70580f8e093b5561425c236f0f64162152a8e452c"
+    }
+  },
+  "input_files": {
+    "input/auth.py": "347d15c7646eb6f72419b361ad7b2d7ff0cf004cf6a0f512120fe16073ee2e2a"
+  },
+  "executed_at": "2026-11-29T19:38:19Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "02b740c42c0d1a4ae70f1c1466968bb583ba8ec355600f3c5cf19ca07b88371d",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

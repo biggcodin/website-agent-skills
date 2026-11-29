@@ -1,0 +1,32 @@
+{
+  "name": "acme-storefront",
+  "version": "3.2.0",
+  "description": "Acme Retail storefront (Next release candidate)",
+  "license": "UNLICENSED",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:acme-retail/acme-storefront.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "webpack --mode production",
+    "test": "jest",
+    "lint": "eslint .",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cross-orign": "^1.0.1",
+    "express": "^4.18.0",
+    "fancy-logger": "^2.1.0",
+    "lodash": "^4.17.15"
+  },
+  "devDependencies": {
+    "eslint": "^8.50.0",
+    "jest": "^29.0.0",
+    "webpack": "^5.88.0"
+  }
+}

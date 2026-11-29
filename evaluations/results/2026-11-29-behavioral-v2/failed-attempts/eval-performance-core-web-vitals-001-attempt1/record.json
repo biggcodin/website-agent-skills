@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-performance-core-web-vitals-001",
+    "domain": "performance",
+    "title": "Metric-by-metric CWV diagnosis of a listing page from a p75 field and lab report",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O5"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "performance/core-web-vitals"
+    ],
+    "sha256": {
+      "performance/core-web-vitals": "af90d34f54f41d5e8dc580dc07a26bcf181c3a5ad312f69fd86a313d5dd647e3"
+    }
+  },
+  "input_files": {
+    "input/metric-report.md": "03705a7ec90ccb5291ae6c42dedbb035527cfbe928f8b2bc14c9195369f6c5db"
+  },
+  "executed_at": "2026-11-29T19:37:41Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "5f9584fa2a3f9b9cc515e5478b8f71ed7d29b03d3013cff7d8cbec3c27237783",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

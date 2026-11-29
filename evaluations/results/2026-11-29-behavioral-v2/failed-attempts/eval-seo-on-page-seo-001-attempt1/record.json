@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-seo-on-page-seo-001",
+    "domain": "seo",
+    "title": "On-page repair of a product page with duplicate titles, lazy hero and zero internal links",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "seo/on-page-seo"
+    ],
+    "sha256": {
+      "seo/on-page-seo": "5e8921e954ae3ee6aab35b880d0145598a7cf1260ed4348ebb2f74e474ccb8e3"
+    }
+  },
+  "input_files": {
+    "input/product-page.html": "9ce4c899b9fbd4fec86fc1632b4512286dc1275985208c7bbd0265c64ea6c033",
+    "input/site-context.md": "9d9d773f6b9d6ccc18488966d0d31ffc64fdc567051f24e01c8b5ee4315cdbb3"
+  },
+  "executed_at": "2026-11-29T19:39:43Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "fa945cde0bdff8a6fad1fa9924bf0684f4b5b68bd3c0d7f303a81dbea92f672f",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

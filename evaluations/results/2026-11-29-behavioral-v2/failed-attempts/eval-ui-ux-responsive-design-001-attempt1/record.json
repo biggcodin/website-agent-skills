@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-responsive-design-001",
+    "domain": "ui-ux",
+    "title": "Responsive remediation of a pricing page failing the mobile failure-pattern sweep",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/responsive-design"
+    ],
+    "sha256": {
+      "ui-ux/responsive-design": "c6e335a6cb7dbbffc58639284f62776000c14dec6a49fa66b8cb26293e7ba525"
+    }
+  },
+  "input_files": {
+    "input/pricing-page.html": "4d29d0fc09ac80f63442e74203105fb8bc5b4e5c3eda9ac237876f5cce237d32"
+  },
+  "executed_at": "2026-11-29T19:42:51Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "01a656e0bb6512dbe7ec531961c960095951a1ee7b2c43c1c23f9bcee55a2485",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

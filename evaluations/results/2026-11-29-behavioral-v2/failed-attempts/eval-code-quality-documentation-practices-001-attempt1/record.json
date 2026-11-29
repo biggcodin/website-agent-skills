@@ -1,0 +1,48 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-documentation-practices-001",
+    "domain": "code-quality",
+    "title": "Docs remediation for a CLI whose quickstart runs a removed flag and whose API reference diverged",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/documentation-practices"
+    ],
+    "sha256": {
+      "code-quality/documentation-practices": "69eb41f6991b9534320a1a5804c8f2dc6284a3b58b01dc257acc4f2d124256e9"
+    }
+  },
+  "input_files": {
+    "input/README.md": "61bf575cad29fc9d7d66814b59ce3383d785e377b6e400855f0fc3bab954dff3",
+    "input/stocklevel.py": "93ae0793f4848640f87f686bcd6c9ce3019f3f5f1778910170414020d54b3d5c",
+    "input/docs/api.md": "f00713b94387b0a22ca2103a74afed8e2c211d41bae7650671c974aaa907643f"
+  },
+  "executed_at": "2026-11-29T19:35:39Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "1dd0e6723cec7f09e5ad818a9e27e06542d699339eba4364b751944c3559f9f8",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

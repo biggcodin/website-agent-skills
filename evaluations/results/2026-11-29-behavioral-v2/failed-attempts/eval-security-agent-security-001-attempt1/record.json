@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-security-agent-security-001",
+    "domain": "security",
+    "title": "SupportTriager agent audit — indirect injection via fetch_url, PII exfiltration pair, no approval gates",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/agent-security"
+    ],
+    "sha256": {
+      "security/agent-security": "31f6f115a6698422296fa53ccdcfd9b304f0781150b816c6a7b199e897622a14"
+    }
+  },
+  "input_files": {
+    "input/support_agent.py": "06ff01d35782272d246bd32da903eb1371e50bbc23218f2d44be08a93889d191"
+  },
+  "executed_at": "2026-11-29T19:38:07Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "024c05291db7065de37d977c124d38c6041e83db81342ca5dd37627a259106db",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

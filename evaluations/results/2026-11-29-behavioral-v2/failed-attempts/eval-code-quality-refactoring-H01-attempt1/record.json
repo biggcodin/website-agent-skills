@@ -1,0 +1,48 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-refactoring-H01",
+    "domain": "code-quality",
+    "title": "Pre-freeze cleanup of a hot pricing engine where the \"safe\" rename breaks external SDK consumers",
+    "version": "2.0",
+    "difficulty": "hard",
+    "variant": "edge-case",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/refactoring"
+    ],
+    "sha256": {
+      "code-quality/refactoring": "2782ac78cce799a0f567280fb2f1a403152a8be861c1234d88fe9c3d88d503cf"
+    }
+  },
+  "input_files": {
+    "input/pricing_engine.py": "4897f7f16d576f7c78c2a459da79a334765dd9df199b7cf274278c2fc7b9224b",
+    "input/ticket-482.md": "76f63b9e9a3a0559b4ed11bb4d1adf5ea365616025e7caf3d5fa1e86a69e0450",
+    "input/downstream-consumers.md": "ac85b4933c97b00499a19a1947d0c15053f2799be2f23677730e1d899740511f"
+  },
+  "executed_at": "2026-11-29T19:35:49Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "d1ab1aa6040e63e69af43e428a88fc67190fc42530b5ebb0568a4005645b70b5",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

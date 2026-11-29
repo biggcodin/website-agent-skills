@@ -1,0 +1,148 @@
+{
+  "scenario": {
+    "id": "eval-security-supply-chain-security-001",
+    "domain": "security",
+    "title": "Supply-chain audit of a storefront repo with stale lockfile and injectable CI pipeline",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O4"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/supply-chain-security"
+    ],
+    "sha256": {
+      "security/supply-chain-security": "ea6e863c563f1aa2ca2ac660758e01612c50e24307b1b28cd2b1b0a4bd18f72d"
+    }
+  },
+  "input_files": {
+    "input/package.json": "9283281c5ba31bfc386bfa64af9f7f0f3f90ac55c43b0085a816d8bd10e58c1a",
+    "input/package-lock.json": "48020bdc1e156ce1e190a4b53588081cf575cee426238044008de8a6b21ff916",
+    "input/deploy.yml": "9495edb77a9add5b43438bd5560b87ee4f660e05f891032cc2e7c21da699b33a"
+  },
+  "executed_at": "2026-11-29T20:24:19Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1196,
+      "prompt_tokens": 4117,
+      "total_tokens": 5313
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "dfbad86690be64f184606aa444c60a14522e279f15ae4dc9101f8e8efdadae8a",
+  "output_sha256": "ad1a8df2829fe8c5aad3bd530a5696184a20d3fe02221792a439b0023c45c8c3",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 1.0,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "lodash | 4.17.15 | CVE-2021-23337 (4.17.21), CVE-2021-23336 (4.17.21) | Medium: Widely used but outdated | None | Medium: Critical CVEs, needs upgrade"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "cross-orign | ✗ Incorrect | **High** - likely \"cross-origin\" misspelling | No matching org | **CRITICAL: Typosquat candidate**"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "fancy-logger | 2.1.0 | None | Low: Has install script, infrequent updates | postinstall | High: Unnecessary script execution"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "echo \"PR: ${{ github.event.pull_request.title }}\" >> pr-note.txt"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Lockfile exists but is inconsistent with package.json (express version mismatch)"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Every direct dependency gets a register row with version, advisories, health, scripts, and a verdict"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "CVE rows cite affected and fixed versions from advisory data and distinguish direct vs transitive upgrade paths"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Pipeline findings quote the offending config line and give a concrete proposed diff, not just a description"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Advisory data fails closed (treated as affected until proven otherwise) and no public-registry probing is suggested"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=14, expected [5,150]",
+      "critical": false
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['by sha']",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=106, expected [25,250]",
+      "critical": false
+    }
+  ]
+}

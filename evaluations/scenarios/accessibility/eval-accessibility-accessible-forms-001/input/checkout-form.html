@@ -1,0 +1,55 @@
+<!-- Example Shop — checkout step 2: payment.
+     Rendered by CheckoutForm.jsx; this is the server-rendered output.
+     Known support tickets: TKT-2213 (screen reader users cannot pay),
+     TKT-2198 (autofill never works on iOS). -->
+<form action="/checkout/pay" method="post" novalidate>
+
+  <h2>Payment details</h2>
+
+  <div class="field">
+    <input type="email" id="email" name="email" placeholder="you@example.com">
+  </div>
+
+  <div class="field">
+    <input type="tel" id="phone" name="phone" placeholder="555-0134">
+  </div>
+
+  <div class="field">
+    <label>Card number <span class="req">*</span></label>
+    <input type="text" id="card" name="card" inputmode="numeric">
+    <!-- on submit failure, CSS only: .field-error { border: 2px solid #c62828; }
+         there is no error text element for this field -->
+  </div>
+
+  <div class="field">
+    <input type="text" id="otp" name="otp" inputmode="numeric" maxlength="6">
+    <p class="hint">We texted a 6-digit code to your phone.</p>
+  </div>
+
+  <h3>Billing address</h3>
+  <div class="field">
+    <input type="text" id="street" name="street" placeholder="Street address">
+  </div>
+  <div class="field">
+    <input type="text" id="zip" name="zip" placeholder="Postcode">
+  </div>
+  <div class="field">
+    <select id="country" name="country">
+      <option value="">Choose…</option>
+      <option value="de">Germany</option>
+      <option value="nl">Netherlands</option>
+    </select>
+  </div>
+
+  <h3>Delivery</h3>
+  <label><input type="radio" name="delivery" value="standard"> Standard (free)</label>
+  <label><input type="radio" name="delivery" value="express"> Express ($9)</label>
+  <label><input type="radio" name="delivery" value="pickup"> Pickup</label>
+
+  <p class="fineprint">Payments are processed securely by Example Pay.</p>
+
+  <!-- JS enables this button only when every field validates;
+       while disabled it offers no reason.
+       NOTE: failed submits re-render with empty fields (input state lost). -->
+  <button type="submit" class="btn-primary" disabled>Pay now</button>
+</form>

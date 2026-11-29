@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-testing-qa-process-001",
+    "domain": "testing",
+    "title": "Overhauling a bypassed QA process with volume metrics, flat triage labels, and drifting staging",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O2",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "testing/qa-process"
+    ],
+    "sha256": {
+      "testing/qa-process": "26361c90aba1928a8c311b451bf00e8f3eb3ac99fe6906195ab868419a87a5b4"
+    }
+  },
+  "input_files": {
+    "input/qa-audit.md": "658f97b5f7e23e2983a4cf6527197c5b40e0f7dd916ef8d45f7f9f84a31fd087"
+  },
+  "executed_at": "2026-11-29T19:40:51Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 554,
+      "prompt_tokens": 2448,
+      "total_tokens": 3002
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "72e36a32b67c113d422fba860908066c207383088ca4af1c4693b1527ef7b92e",
+  "output_sha256": "4fdc8ba14bcaeb481ef6bc371c7d8f3c51aa2a68e292eff0fc9ca2ca27765734",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 0.8,
+    "quality": 0.875,
+    "overall": 0.935,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Unit + integration tests written and green on the PR. Critical journeys covered; E2E smoke green (< 5 min subset)."
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "BUG-1183 | S2 major | P2 (this release) | BUG-1207 | S4 cosmetic | P3 (backlog)"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Escaped defect rate: 22/87 = 25.3% (target: <10%) Flake rate: 9/300 = 3% Mean time to triage: 6 days"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Staging | Release gate | Anonymized prod-like | Weekly"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Current: 25% unit / 30% integration / 45% E2E Target: 70% unit / 20% integration / 10% E2E"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Explore checkout flow with mobile devices and network throttling to discover payment processing vulnerabilities."
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Unit + integration tests written and green on the PR. Critical journeys covered; E2E smoke green (< 5 min subset)."
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Severity is set by QA/engineering based on technical impact. Priority is set by product with severity as input."
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Escaped defect rate: 22/87 = 25.3% Flake rate: 9/300 = 3% Mean time to triage: 6 days"
+      },
+      {
+        "id": "Q4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Severity is set by QA/engineering based on technical impact. Priority is set by product with severity as input."
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=4, expected [4,1000000000]",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Explore checkout flow with mobile devices and network throttling to discover",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=4, expected [3,1000000000]",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": false,
+      "detail": "words=365, expected [400,1500]",
+      "critical": false
+    }
+  ]
+}

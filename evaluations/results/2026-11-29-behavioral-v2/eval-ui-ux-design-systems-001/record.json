@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-design-systems-001",
+    "domain": "ui-ux",
+    "title": "Fix an ailing design system with boolean-prop component APIs, value-named tokens, and a semver violation in the release log",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/design-systems"
+    ],
+    "sha256": {
+      "ui-ux/design-systems": "82f609a369b4ef30806cf32d5327c3beb0070723f68f28d4e4a2162bee463e87"
+    }
+  },
+  "input_files": {
+    "input/system-audit.md": "417744e27d4225d9fc44c6afeffc9172edb234a2d910f52036f39f288e18fd32"
+  },
+  "executed_at": "2026-11-29T20:33:44Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1152,
+      "prompt_tokens": 3387,
+      "total_tokens": 4539
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "fdcdfb4689629c31a8f91238bffabdc07007135bb553ce2edacc7e3fc69092a9",
+  "output_sha256": "9cbf788fb7e08e0da2e1cfecf05165586713f0e1e76b2a6a13879882e3e1b2c0",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 0.875,
+    "overall": 0.975,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "| Prop | Type | Values | Default | |---|---|---|---| | `variant` | enum | primary, secondary, ghost | primary | | `size` | enum | sm, md, lg | md |"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "v2.3.0 reclassification: Should be a major version (v3.0.0) not minor, as it contained a breaking change (Button variant rename)."
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The 14 components importing `color-blue-dark` directly must be migrated to consume semantic tokens (`text-primary`, `bg-primary`, etc.) within one quarter."
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Token coverage: 62% → ≥90% - First action: Audit top 5 screens with most hard-coded values (`#4A90D9` and `padding: 16px`)"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Per the build-vs-one-off decision table, this should not be promoted to the system. It's used in only 1 place (analytics team)"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "For each of the 5 undocumented components, docs pages must include: - [ ] Purpose + explicit \"when NOT to use\" section"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "`space-16px` → `space-400` (400 = 16px on the spacing scale) - `color-blue-bright` → `blue-300` (300 = lighter shade)"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "| Prop | Type | Values | Default | |---|---|---|---| | `variant` | enum | primary, secondary, ghost | primary | | `size` | enum | sm, md, lg | md |"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Deprecate in v2.3.0 (should have been v3.0.0) with console warning and docs note - Keep in package for at least 2 minor releases (v3.1.0 and v3.2.0)"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "First action: Audit top 5 screens with most hard-coded values (`#4A90D9` and `padding: 16px`) - Create codemod for `#4A90D9` → `text-primary`"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=2, expected [1,15]",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=6, expected [3,60]",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=4, expected [2,40]",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=151, expected [80,450]",
+      "critical": false
+    }
+  ]
+}

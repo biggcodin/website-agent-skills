@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-security-secure-coding-001",
+    "domain": "security",
+    "title": "Harden the profile handler — parameterized SQL, confined uploads, JSON state instead of pickle, encoded output, generic errors",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/secure-coding"
+    ],
+    "sha256": {
+      "security/secure-coding": "70d211cca4934d3e0b7685c08052488c0ea79330475a2eb7e3b7da92a6079b84"
+    }
+  },
+  "input_files": {
+    "input/profile_handler.py": "f9b8b96fec5fb358ad96d32696b59ed3e924de16e2aeb9a1c932ccd71ce9690d"
+  },
+  "executed_at": "2026-11-29T19:38:42Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "24644effe572161d8681089b65e7f8f0bc07f04ac5b4be683bf7c7d0d90c781d",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

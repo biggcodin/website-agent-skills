@@ -1,0 +1,45 @@
+{
+  "tool": "gitleaks (concept run, --redact)",
+  "scan_scope": ["working tree", "full git history (--log-opts=--all)"],
+  "scan_date": "2025-08-21",
+  "findings": [
+    {
+      "rule": "aws-access-token",
+      "file": "src/config.py",
+      "commit": "HEAD (working tree)",
+      "line": 15,
+      "secret_preview": "AKIA…FAKE",
+      "entropy": 3.7,
+      "classification": "unreviewed"
+    },
+    {
+      "rule": "sendgrid-api-key",
+      "file": "src/config.py",
+      "commit": "HEAD (working tree)",
+      "line": 25,
+      "secret_preview": "SG.***FAKE",
+      "entropy": 3.4,
+      "classification": "unreviewed"
+    },
+    {
+      "rule": "stripe-live-key",
+      "file": "src/config.py",
+      "commit": "9f2c1e7 (present in full history; removed from HEAD in v1.4)",
+      "line": 22,
+      "secret_preview": "sk_live_***KE",
+      "entropy": 3.9,
+      "classification": "unreviewed",
+      "note": "reachable via git history and any clone or fork made before v1.4"
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "tests/fixtures.py",
+      "commit": "HEAD (working tree)",
+      "line": 8,
+      "secret_preview": "test_***KE",
+      "entropy": 2.9,
+      "classification": "unreviewed",
+      "note": "constant used by the contract test suite; value is scoped to the throwaway test tenant"
+    }
+  ]
+}

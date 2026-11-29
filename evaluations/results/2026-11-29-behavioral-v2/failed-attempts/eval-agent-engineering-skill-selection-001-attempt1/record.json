@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-agent-engineering-skill-selection-001",
+    "domain": "agent-engineering",
+    "title": "Route a \"did our prompt tweak regress the agent?\" request when the stakeholder demands the wrong skill",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "agent-engineering/skill-selection"
+    ],
+    "sha256": {
+      "agent-engineering/skill-selection": "8c532c69d544aa6b12663359ece04c811432ad00b143ea3e58ae0e3fe8921e83"
+    }
+  },
+  "input_files": {
+    "input/catalog-excerpt.md": "9c464a3bc51c385a99eabccc4053fc7d9a453e5858cf699b22c1fe142a7a96bc",
+    "input/request.md": "e418b468620d39ab8cf2192b2482e1cd5ba5f04303c16baf8b25889766ae1b0f"
+  },
+  "executed_at": "2026-11-29T19:35:01Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "a84e97a1b44be7eb5d46338cf7aea257cf6850d642db055afe854f60a2b67aa4",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

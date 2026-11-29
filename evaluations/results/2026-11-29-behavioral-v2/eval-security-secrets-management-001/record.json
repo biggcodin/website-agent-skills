@@ -1,0 +1,155 @@
+{
+  "scenario": {
+    "id": "eval-security-secrets-management-001",
+    "domain": "security",
+    "title": "Secrets audit pack — live keys in config, fork-reachable CI workflow, history-only Stripe key: triage and revoke-first",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/secrets-management"
+    ],
+    "sha256": {
+      "security/secrets-management": "99bddae2ae36e775d04c4caec363e8acec890f7a019cff452770d50d1759790f"
+    }
+  },
+  "input_files": {
+    "input/config.py": "c4978c3bef7090e4ddb6ad4f7d1693fc043865cee020899403eff6239b2a539f",
+    "input/gitleaks-report.json": "083b79e09688c461f40f2af44bee9bf81dafd0edd8ea265aedd92c3aba33ed08",
+    "input/ci-deploy.yml": "84afe763d080b4ed586a921cb9c0da28fc0727dd69a65f409a4a2b77bfd2fe1d",
+    "input/tests-fixtures.py": "4d2386f742101aa74b28df30b4f4f5e34907c30bd41cdded0718bd094e7ff7f8"
+  },
+  "executed_at": "2026-11-29T20:22:04Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1361,
+      "prompt_tokens": 4294,
+      "total_tokens": 5655
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "f17da9c4fc52ffb2de63e499f1f61aabb6e62e9f811d6355a0168271e97ec330",
+  "output_sha256": "bff1f291ea15650bbeb9affa01a1c5e5e905f4fe54b738fd271b6c107a5e6933",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Fail",
+  "scores": {
+    "anchor": 0.9167,
+    "format": 0.8,
+    "quality": 1.0,
+    "overall": 0.91,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "AWS_ACCESS_KEY_ID | src/config.py | confirmed-live | Critical | Secret manager/vault"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Stripe historical key | git history (commit 9f2c1e7) | historical | Critical | Secret manager/vault"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Secret masking in logs | Add `mask:` directives for all secrets in workflow YAML | Ensure `set -x` is disabled in deploy scripts"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Fork PR access to secrets | Add permissions block to restrict fork PRs from accessing secrets | Remove default secret access for fork PRs"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "STRIPE_TEST_KEY | tests/fixtures.py | test-fixture | Low | N/A (test fixture)"
+      },
+      {
+        "id": "O6",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "AWS_ACCESS_KEY_ID=placeholder | AWS_SECRET_ACCESS_KEY=placeholder | DATABASE_URL=postgresql://user:password@host:port/dbname"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Triage table includes confirmed-live, historical, test-fixture classes with inventory additions like DATABASE_URL and SLACK_WEBHOOK_URL"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Rotation plan follows revoke-first order: Revoke immediately via AWS console | Revoke database user access | Revoke via SendGrid dashboard | Revoke webhook in Slack"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Storage tier decisions match: Secret manager/vault for high-value credentials | CI secret store for pipeline-only tokens | Environment vars for Stripe API key"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Prevention includes concrete measures: Add gitleaks to pre-commit hooks | Add GitHub Action step in CI | Commit allowlist for test fixtures | Rotation cadence defined"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "regex_count",
+      "ok": false,
+      "detail": "count=1, expected [0,0]",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "mask",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=2, expected [1,20]",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "revoke",
+      "critical": false
+    }
+  ]
+}

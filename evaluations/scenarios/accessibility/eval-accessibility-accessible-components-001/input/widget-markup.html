@@ -1,0 +1,68 @@
+<!-- Example Shop — product page widget fragment.
+     Interaction intent is documented in comments next to each widget.
+     This fragment ships as-is today; a11y bugs are known to exist. -->
+<!DOCTYPE html>
+<html lang="en">
+<body>
+
+<!-- ============ primary navigation ============
+     INTENT: ordinary site navigation links (goes to a page on click). -->
+<div class="topbar">
+  <ul role="menu" aria-label="Main">
+    <li role="none"><a role="menuitem" href="/shop">Shop</a></li>
+    <li role="none"><a role="menuitem" href="/orders">Orders</a></li>
+    <li role="none"><a role="menuitem" href="/support">Support</a></li>
+  </ul>
+
+  <!-- INTENT: opens site search. Icon only, no visible text. -->
+  <button class="icon-btn" type="button" onclick="openSearch()">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="false"
+         fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="8" cy="8" r="6"></circle>
+      <path d="M13 13l5 5"></path>
+    </svg>
+  </button>
+</div>
+
+<!-- ============ promo ribbon ============
+     INTENT: clicking the ribbon navigates to the sale page. -->
+<a href="/sale" class="promo-ribbon" role="presentation">Summer sale — up to 40% off</a>
+
+<!-- ============ wishlist toggle ============
+     INTENT: toggles saved state for this product (toggles on Enter/Space). -->
+<div class="wishlist" role="button" tabindex="0" onclick="toggleWishlist()">
+  &#9825; Save to wishlist
+</div>
+
+<!-- ============ shipping disclosure ============
+     INTENT: activating 'Shipping options' shows the panel below;
+     activating it again hides the panel. -->
+<div class="dropdown-toggle" onclick="toggleShipping()">Shipping options &#9662;</div>
+<div class="dropdown-panel">
+  <p>Free over $50. Express $9. Delivery in 2-4 working days.</p>
+</div>
+
+<!-- ============ product tabs ============
+     INTENT: three tabs switch one panel region below.
+     INTENT: Left/Right arrow keys move between tabs; the selected tab's
+     panel is shown; the whole widget is a single Tab stop. -->
+<div class="tabs">
+  <button class="tab" aria-selected="true" onclick="selectTab(0)">Details</button>
+  <button class="tab" aria-selected="false" onclick="selectTab(1)">Materials</button>
+  <button class="tab" aria-selected="false" onclick="selectTab(2)">Reviews</button>
+</div>
+<div class="tab-panel">
+  <p>Recycled alpine shell, 10k waterproof rating, fully taped seams.</p>
+</div>
+
+<!-- ============ size selector ============
+     INTENT: choosing a size before add-to-cart. Currently native markup. -->
+<fieldset class="sizes">
+  <legend>Size</legend>
+  <label><input type="radio" name="size" value="s"> S</label>
+  <label><input type="radio" name="size" value="m"> M</label>
+  <label><input type="radio" name="size" value="l"> L</label>
+</fieldset>
+
+</body>
+</html>

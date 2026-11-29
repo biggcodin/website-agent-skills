@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-geo-geo-foundations-001",
+    "domain": "geo",
+    "title": "Assess AI-citation readiness from raw evidence and correct agency misconceptions",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "geo/geo-foundations"
+    ],
+    "sha256": {
+      "geo/geo-foundations": "c1b9e2ae795d0d9b97f0603bddc932c1fdb57910779f0d923f36218116cbc9ee"
+    }
+  },
+  "input_files": {
+    "input/stakeholder-brief.md": "f8534cb8ecc28e26970178d7dafd9edb71fc69ec27e44e2cb6fd2c2677ecbd36",
+    "input/readiness-evidence.md": "0b1a6550e219c009da96e34cafa3630c1a2f14249bc33a00c9cc04960ef61a1b"
+  },
+  "executed_at": "2026-11-29T19:37:10Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "84060531a46f895a48e598d623c38c736631cc99a523c8b57c7461fb6d8f0cea",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

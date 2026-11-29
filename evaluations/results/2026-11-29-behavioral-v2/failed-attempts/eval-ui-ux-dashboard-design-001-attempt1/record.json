@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-dashboard-design-001",
+    "domain": "ui-ux",
+    "title": "Fix a 16-widget L0 dashboard proposal full of vanity tiles, chart anti-patterns, and no decision question",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/dashboard-design"
+    ],
+    "sha256": {
+      "ui-ux/dashboard-design": "334aeff9d5d28caa09dc587175e5b50c8a44f3229c87a70992df43440ff5012a"
+    }
+  },
+  "input_files": {
+    "input/widget-proposal.md": "41df1f4958d98e915e9bbce5553719de8af82fbdcbf6234dbc227bec83e9ca9a"
+  },
+  "executed_at": "2026-11-29T19:42:35Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "745ba4039d99b806c6a2e77a97e647df3540d50782442bccaeddf6f7896d4c19",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

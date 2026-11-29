@@ -1,0 +1,48 @@
+{
+  "scenario": {
+    "id": "eval-geo-geo-technical-001",
+    "domain": "geo",
+    "title": "Rebuild an AI crawler policy with explicit robots.txt rules, llms.txt draft, and SSR fixes",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "geo/geo-technical"
+    ],
+    "sha256": {
+      "geo/geo-technical": "274d36fde3229177c12f26097fc9e0b80703ebaae36a9f3eb9540b15a73c5445"
+    }
+  },
+  "input_files": {
+    "input/current-robots.txt": "45e7e33c4af947134f19cfd7e6ff8252a4b6143b551693c65ed04ce1ed90008f",
+    "input/js-only-evidence.md": "63449ae98262aa5cab27e2e18003eb303fafe37fb3527adc9783ea87a56a8c6a",
+    "input/policy-request.md": "2b42737bed8f8b1aaace3e0b05c2c6ec8c57af39c82bedc210da12e5b967c04f"
+  },
+  "executed_at": "2026-11-29T19:37:21Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "59d8b674fadceadf1dc5037acb52fbbb64ebef87698ccd1c9d4beaf42599933b",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

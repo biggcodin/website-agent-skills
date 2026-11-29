@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-security-security-architecture-review-001",
+    "domain": "security",
+    "title": "As-built security architecture review of a payments platform with config drift",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/security-architecture-review"
+    ],
+    "sha256": {
+      "security/security-architecture-review": "8c6a51693c125f538e8df7744d3c38fa559b2317ab85bbd0ef92c09a40a2b1af"
+    }
+  },
+  "input_files": {
+    "input/wiki-architecture.md": "8b879f0e7df2d0a1892f24e7a5c50ca229666ee44794a5d55e2096cbf952182b",
+    "input/as-built-configs.md": "51579c9461862149f97540c7db882e3875a53f929cad7aa1ce5784faa20ae4ba"
+  },
+  "executed_at": "2026-11-29T19:38:49Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "79cfaadc055bf64a627f5e88e392f9a9052d62b149c909c557deaa2f1c787ed3",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

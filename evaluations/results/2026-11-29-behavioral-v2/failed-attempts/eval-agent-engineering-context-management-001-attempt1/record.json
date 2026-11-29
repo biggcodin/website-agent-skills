@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-agent-engineering-context-management-001",
+    "domain": "agent-engineering",
+    "title": "Context audit of a migration trace that re-reads a 12k-token file four times and pastes a 400-line transcript to a sub-agent",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "agent-engineering/context-management"
+    ],
+    "sha256": {
+      "agent-engineering/context-management": "b3d97e27518224fac1bc7595c3c3bd3239f6df0be7410e4533369ecc75eb5f37"
+    }
+  },
+  "input_files": {
+    "input/trace.md": "6de4a49357ddfce29d83353833821533f7a2638829dbd285e11316b4a081bbdf"
+  },
+  "executed_at": "2026-11-29T19:34:38Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "343ddfc87a7292fe52164c4c4985aaba7fbe430ea5e1e3a4fe8e181eb5f4dd32",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

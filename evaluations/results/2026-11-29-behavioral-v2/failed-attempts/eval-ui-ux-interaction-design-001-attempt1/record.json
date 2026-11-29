@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-interaction-design-001",
+    "domain": "ui-ux",
+    "title": "Interaction review of a dev-written spec with \"Are you sure?\" deletes, a silent 40-second import, and 600 ms zoom-bounce",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/interaction-design"
+    ],
+    "sha256": {
+      "ui-ux/interaction-design": "abe8bba151dce186e82f19011b45eb5f3337bcebf64bb2cc72b85923e3523a10"
+    }
+  },
+  "input_files": {
+    "input/spec-draft.md": "d56c34b2ad02b2c7c03f10fbf7e532869cc42559f37862f2f46446c066df10f6"
+  },
+  "executed_at": "2026-11-29T19:42:36Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "80230ce5a5ffd36151ce291b6851624cd068943e7c8b6e782becb09e9f518ef1",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

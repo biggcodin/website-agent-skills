@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-agent-engineering-agent-workflow-design-001",
+    "domain": "agent-engineering",
+    "title": "Redesign a content-refresh pipeline with shared-file fan-out, contractless handoffs, and a checkpoint on a folder name",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "agent-engineering/agent-workflow-design"
+    ],
+    "sha256": {
+      "agent-engineering/agent-workflow-design": "03c1df5c54ddabecbd26b854fd659933fb8f6e5490d6ebb54b1d786a0df2731f"
+    }
+  },
+  "input_files": {
+    "input/pipeline-spec.md": "e2cb54c1c522c131e7ce8b9ca473dab2fa5daacf19b8337a90a0a17a11da6137"
+  },
+  "executed_at": "2026-11-29T19:34:33Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "8161632189ed25f9e1b51eccf704d0ca659f36d717d4297c2c275f6f04c288c6",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

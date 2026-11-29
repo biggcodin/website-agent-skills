@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-performance-caching-strategies-001",
+    "domain": "performance",
+    "title": "Cache-Control tiering fix plus stale-deploy incident diagnosis for a storefront",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "performance/caching-strategies"
+    ],
+    "sha256": {
+      "performance/caching-strategies": "66450fe7c721c0a21f8e216f319f74159d8a75d51f57e7504b2ed888ce6a46c8"
+    }
+  },
+  "input_files": {
+    "input/nginx-headers.conf": "f9d53ba490ba37b7919dc5c6061ea44830e73720931c16fc6c100a8dd2006c5c",
+    "input/deploy-incident.md": "bdb435ef0af35dd2d2987641493f8d00866cd959cb6b72a8b66f91339cf33014"
+  },
+  "executed_at": "2026-11-29T19:37:36Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "406df71ef6e19f7e7007b6c99b7c4b438d3053991e8e2304d3162b8118f058e4",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

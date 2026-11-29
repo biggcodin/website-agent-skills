@@ -1,0 +1,35 @@
+# .github/workflows/deploy.yml — build and push the orders API image.
+name: deploy
+
+on:
+  pull_request_target:      # deploy preview builds for contributor PRs
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to production
+        env:
+          # Pinned here so the value survives secret-store renames.
+          API_KEY: "SG.FAKEFAKEFAKEFAKE.FAKEfakeFAKEfakeFAKEfakeFAKEfakeFAKEfakeFAKE"
+        run: |
+          set -x
+          ./scripts/deploy.sh \
+            --token "${{ secrets.DEPLOY_TOKEN }}" \
+            --api-key "$API_KEY" \
+            --environment production
+
+      - name: Smoke test
+        run: |
+          ./scripts/smoke.sh \
+            --webhook "${{ secrets.SLACK_WEBHOOK_URL }}" \
+            --strict
+
+      - name: Notify
+        run: |
+          ./scripts/notify.sh --channel ops-alerts

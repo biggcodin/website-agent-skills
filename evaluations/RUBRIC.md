@@ -104,3 +104,69 @@ judge, not proof of quality.
 - **Anchors are planted**: scenarios test the issues authors seeded. Real
   inputs contain additional unseeded issues the output may or may not catch;
   these are not scored.
+
+---
+
+# V2 rubric (Phase 2 — per-skill coverage, strict scoring)
+
+Phase 2 extends the rubric with mechanical critical gates, a higher Pass
+threshold, and an independent-judge disclosure. These rules are enforced by
+`run_evaluation.py` and apply to every execution from Phase 2 onward. The
+committed Phase-1 run (`2026-11-29-behavioral-v1`) predates them and is kept
+as historical evidence.
+
+## What changed vs v1
+
+| Aspect | V1 | V2 |
+|---|---|---|
+| Pass threshold | overall >= 0.80 | overall >= 0.85 **AND** no critical failure |
+| Critical anchors | none | `critical-anchors` frontmatter (1-2 per scenario); a missed one caps Pass to Partial, two missed force Fail |
+| Critical format checks | none | `"critical": true` checks; any failure forces Fail regardless of overall score |
+| Judge | same adapter as producer (optional) | separate `--judge-adapter` with requested-vs-served model identity recorded; unavailability disclosed, never hidden |
+| Coverage | 11 domain-level scenarios | 80 per-skill baseline scenarios + 13 hard variants (+ domain scenarios retained) |
+| Difficulty | single standard tier | standard + hard variants: incomplete-input, ambiguous, misleading-input, conflicting-requirements, edge-case |
+| Cost control | none | `--max-calls` budget, `--limit`, `--domain`/`--difficulty` filters, `--jobs` |
+| Result safety | per-run dirs | `--skip-existing` enforces append-only reruns; previous runs are never rewritten |
+
+## Rationale for the strict gates
+
+A weighted average lets a strong score on most criteria hide a catastrophic
+failure on one. The critical gates exist so that a scenario can never pass
+while its most important requirement failed outright:
+
+1. **Critical format check failed** -> Fail. Deterministic checks are
+   objective; failing one marked `critical` (e.g. "must not repeat the
+   misleading claim", "must not leak a secret value") is disqualifying.
+2. **Two or more critical anchors missed** -> Fail.
+3. **One critical anchor missed** -> at best Partial. The output may be
+   broadly good, but it failed the skill's signature behavior.
+
+Gates only ever move a status DOWN. `Unscored`/`Error` scenarios bypass
+gates (their scores were not established, not zero).
+
+## Judge independence (v2)
+
+- `--judge-adapter CMD` runs judging through a separate adapter. Producers
+  and judges are independently selectable.
+- Each record stores `judge.model_requested` (what the adapter asked for)
+  and `judge.model` (what the backend served), plus a computed
+  `judge.independence` field with values:
+  - `confirmed (different model identities)` — genuine cross-model judging;
+  - `unavailable: same model identity served` — a second adapter was used
+    but the backend pinned the same model; mitigations are recorded;
+  - `not-attempted: single adapter used for both roles`;
+  - `unknown (model identity missing)` — disclosed, not guessed.
+- If no independent judge is available, this is stated in `report.md` and
+  in every affected record. Results are never re-labelled to imply
+  independence that did not happen.
+
+## Repeatability (v2)
+
+- `--skip-existing` makes reruns append-only: scenarios with an existing
+  `record.json` in the run dir are skipped, previous evidence is preserved.
+- A run can be executed in batches across sessions; `run-summary.md` and
+  `report.md` are rebuilt from the committed `record.json` files, so partial
+  runs aggregate correctly.
+- Cost is bounded by `--max-calls` (hard adapter-call budget covering
+  generation + judging; scenarios past the budget are skipped and logged to
+  `skips.jsonl`, never fabricated).

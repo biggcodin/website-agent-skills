@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-user-journey-mapping-001",
+    "domain": "ui-ux",
+    "title": "Current-state onboarding journey map from a funnel-and-verbatim evidence pack",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O2",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/user-journey-mapping"
+    ],
+    "sha256": {
+      "ui-ux/user-journey-mapping": "1d181f3fe05208426f98fef4763f1d8951f88ad2add4e522a1531f35ad1da045"
+    }
+  },
+  "input_files": {
+    "input/onboarding-evidence-pack.md": "daf23993aaf4f4f51440c3b554c3eb2f71c26defe21e952d23deea08348ae166"
+  },
+  "executed_at": "2026-11-29T19:43:06Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "ce7a8c19aa23b02c786a021124b9f639a38b338cd7a9160d37c13284b0637d99",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

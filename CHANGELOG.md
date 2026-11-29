@@ -3,6 +3,56 @@
 All notable changes to this repository. Format: Keep a Changelog;
 versioning: semver on the library level.
 
+## [1.2.0] — Phase 2: per-skill behavioral coverage, strict scoring, independent judge
+
+### Added
+
+- **Full per-skill scenario coverage**: 80 dedicated baseline scenarios
+  (`version: "2.0"`), one per skill across all 11 domains, each testing
+  that skill's specific guidance (not a generic domain task), with real
+  committed input artifacts and seeded, quote-verifiable anchors.
+- **13 hard variants** (`difficulty: hard`) for flagship skills, rotating
+  five difficulty types: `incomplete-input` (missing facts; must state
+  assumptions, not invent), `ambiguous` (vague briefs; must concretize
+  explicitly), `misleading-input` (planted red herrings; must detect and
+  flag, not repeat), `conflicting-requirements` (unsatisfiable demands;
+  must name the conflict, quantify, choose and justify), and `edge-case`
+  (partial compliance, unsafe "safe" refactors, non-default-config
+  exploitability; must handle honestly).
+- **Independent-judge architecture**: `--judge-adapter` runs judging
+  through a separate adapter/model; new `zai_model.mjs` adapter requests a
+  specific judge model via `EVAL_MODEL` and records requested-vs-served
+  model identity. When the backend pins both roles to one model, every
+  record states `independence: "unavailable: same model identity served"`
+  with mitigations — unavailability is disclosed, never faked.
+- **Strict scoring gates (v2 rubric)**: Pass threshold raised to 0.85 AND
+  no critical failure; per-scenario `critical-anchors` (1 missed caps Pass
+  to Partial, 2+ missed force Fail) and `"critical": true` format checks
+  (any failure forces Fail — a 0.96 overall can be a Fail by design).
+- **Aggregate reporting** (`evaluations/harness/report.py`): per-skill
+  verdict matrix, weak-skill and remediation lists with evidence paths,
+  judge-independence disclosure, cost accounting, and an unexecuted-
+  scenarios section; writes `report.md` + `coverage.json` into the run dir.
+- **Cost and result-safety controls**: `--max-calls` hard budget (past-
+  budget scenarios logged to `skips.jsonl`, never fabricated), `--jobs`
+  concurrency, `--limit`/`--domain`/`--difficulty` filters, `--skip-existing`
+  append-only reruns, and `--retry-errors` (Error records archived under
+  `failed-attempts/` and retried; nothing scored is ever deleted).
+
+### Changed
+
+- `run_evaluation.py`: 5-attempt exponential-backoff adapter retries
+  (absorbs transient HTTP 429), judge independence bookkeeping in every
+  record and `evaluation.md`, difficulty/variant columns in run summaries.
+- Phase-1 domain scenarios remain valid and re-executable under the same
+  runner; the committed Phase-1 run dir is untouched.
+
+### Runs
+
+- `evaluations/results/2026-11-29-behavioral-v2/` — full Phase-2 run
+  (104 scenarios) with per-scenario evidence records; see its
+  `report.md` for the real state of all 80 skills.
+
 ## [1.1.0] — behavioral evaluation system
 
 ### Added

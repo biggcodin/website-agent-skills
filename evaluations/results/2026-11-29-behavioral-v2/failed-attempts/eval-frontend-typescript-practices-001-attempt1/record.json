@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-frontend-typescript-practices-001",
+    "domain": "frontend",
+    "title": "De-clustering a profile module built on as-casts, an isLoading/error/data trio, and an unconstrained generic",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "frontend/typescript-practices"
+    ],
+    "sha256": {
+      "frontend/typescript-practices": "d419287962c9b0935844a2c147f9734f130029553c0f2a4347a758f31b336458"
+    }
+  },
+  "input_files": {
+    "input/userProfile.ts": "998b69527708125d841625a379ee32e1c66f08e439a977dba26067ea2f31256e"
+  },
+  "executed_at": "2026-11-29T19:36:50Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "bb28e02b39fef4933730d205a7c314ee706928dace0bb662ff075e02d4ddd1bc",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

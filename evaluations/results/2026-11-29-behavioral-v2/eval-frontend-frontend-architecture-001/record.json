@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-frontend-frontend-architecture-001",
+    "domain": "frontend",
+    "title": "Architecture decision record for a mixed-layout storefront with per-route rendering and boundary violations",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "frontend/frontend-architecture"
+    ],
+    "sha256": {
+      "frontend/frontend-architecture": "e1d92401d3e740d57c5299620b1d6dbabb95a60b189815171ae36bb5e242dc10"
+    }
+  },
+  "input_files": {
+    "input/restructure-brief.md": "7af51f869d07da70f25bd01de40b2335904109672e17ec7141fcf23e3dea935a"
+  },
+  "executed_at": "2026-11-29T20:03:59Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1236,
+      "prompt_tokens": 2525,
+      "total_tokens": 3761
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "e808f5b0af50fc60c3a4bc4d44f880393eb08f8a5e4f7e510137c01570102fb9",
+  "output_sha256": "f49b9c97eb4e65eb0c9e0ebd5cf10678c5db3416caef7b79e24050a35fccd769",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 1.0,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "/app/dashboard | SSR | Personalized and real-time data needs, requires server-side rendering for authentication and websocket feed integration"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "/blog | SSG + ISR | Content with daily updates, no personalization, ISR allows new content to appear within 5 minutes without redeploy"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Migration of the two named call sites: 1. src/components/Header.tsx:31 → fetch(\"/api/session\") Will be replaced with import { getSession } from '@/shared/api-client/user';"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The circular import between shared/hooks/useCart.ts and features/cart/cartTotals.ts will be broken by: 1. Moving all cart-related logic into features/storefront/"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Environment configuration will be centralized in src/shared/config/env.ts with validation using Zod: const schema = z.object({ API_URL: z.string().url(), ANALYTICS_ID: z.string().optional(),"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Feature-first organization is selected because there are 4 distinct product domains (storefront, blog, docs, account) and the team has grown to 3 separate shipping teams."
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Every route has exactly one assigned strategy with reasoning based on freshness/personalization/auth values"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Directory tree is concrete with real paths and one responsibility line per feature, consistent with feature-first organization"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Dependency direction follows strict hierarchy with dependency-cruiser enforcement and structural fix for circular import"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Env contract enumerates specific vars (API_URL, ANALYTICS_ID, NEXT_PUBLIC_SENTRY_DSN) with validation and fail-fast startup behavior"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "ISR",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=7, expected [6,1000000000]",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "zod",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=733, expected [350,1400]",
+      "critical": false
+    }
+  ]
+}

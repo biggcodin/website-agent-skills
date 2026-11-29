@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-dashboard-design-H01",
+    "domain": "ui-ux",
+    "title": "Design an admin dashboard from a brief that only says \"everything at a glance\" with two stakeholders who disagree",
+    "version": "2.0",
+    "difficulty": "hard",
+    "variant": "ambiguous",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/dashboard-design"
+    ],
+    "sha256": {
+      "ui-ux/dashboard-design": "334aeff9d5d28caa09dc587175e5b50c8a44f3229c87a70992df43440ff5012a"
+    }
+  },
+  "input_files": {
+    "input/kickoff-thread.md": "6f4460eb8d5e6da6e547be7d424804435ec737d8d3370bc3d555298231065942"
+  },
+  "executed_at": "2026-11-29T20:33:01Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1740,
+      "prompt_tokens": 3352,
+      "total_tokens": 5092
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "45cd079386e5cb479456ef51820ddbf87a55aa04c246c204cd1d1a3aa63aed7c",
+  "output_sha256": "26feace61e401acb105f63d0998895d9dc161c0fe857f33cd44693771db4ce36",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 1.0,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Despite Dana's request for 'everything,' dashboard design best practices (per skill) cap L0 at 5-7 widgets to maintain scanability."
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The primary user is a dispatcher who assigns jobs and manages technician schedules."
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Every metric card carries a concrete implementable definition, its decision, and an assumption tag; zero current-state values may be invented."
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Data status: Nightly batch (requires job status updates from warehouse refresh) / Data status: Live event (uses signup and job_created streams)"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Screen cadence is daily morning review / Marcus explicitly says 'I care about yesterday, not right now' and 'yesterday be right than today be approximate.'"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Open questions: Q1-Q6 each mapped to the A-ID whose answer retires it"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Every gap (role, cadence, metrics, data availability, scope) is covered by a labeled assumption with a plausible rationale and a confirming input"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The primary user is one person with 3-5 phrased decisions, and each metric card answers one of those decisions"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Metric definitions are concrete enough to implement despite zero data (formula, comparison period), and every card carries a data-status line and assumption tags"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The Dana/Marcus/Priya conflict is resolved by explicit decision and visible labeling, not by averaging everyone's wish into one screen"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "## Assumptions\n\n**A1: Primary user role is dispatcher**  \n*Assumed value: The primary user is a dispatcher who assigns jobs and manages technician schedules.*  \n*Plausibility: Marcus (support lead) mentions tickets and stuck jobs, while Dana (COO) wants an executive view. Dispatchers are the operational users who would need both job-level oversight and business metrics. The PM note mentions no \"admin\" role exists, so we must choose from existing roles.*  \n*Confirmation needed: Which role actually uses this screen daily? Marcus's \"admins\" might mean dispatchers or support staff.*\n\n**A2: Screen cadence is daily morning review**  \n*Assumed value: Users check this dashboard once per day, preferably in the morning, to review the previous day's operations.*  \n*Plausibility: Marcus explicitly says \"I care about yesterday, not right now\" and \"yesterday be right than today be approximate.\" This suggests a daily cadence rather than real-time.*  \n*Confirmation needed: What time of day do users typically review operations? Does Marcus's team have a daily standup or handoff meeting?*\n\n**A3: \"Everything at a glance\" means 5-7 key metrics**  \n*Assumed value: Despite Dana's request for \"everything,\" dashboard design principles limit L0 to 5-7 actionable metrics, with additional details available through drill-downs.*  \n*Plausibility: Dana wants \"every number in the business\" but dashboard design best practices (per skill) cap L0 at 5-7 widgets to maintain scanability. Priya notes data limitations that make comprehensive real-time impossible.*  \n*Confirmation needed: What specific metrics would Dana consider essential for her \"executive view\"? What metrics does Marcus consider essential for \"yesterday's ops picture\"?*\n\n**A4: Data availability varies by metric**  \n*Assumed value: Only signup, job_created, and payment events are live; all other metrics require nightly batch processing.*  \n*Plausibility: Priya explicitly states \"the warehouse refreshes nightly at 02:00 UTC. Only three event streams are live right now — signup, job_created, payment.\"*  \n*Confirmation needed: Which specific metrics can be derived from these three live streams? What additional data sources are available for nightly batch processing?*\n\n**A5: \"The number that matters\" is daily completed jobs**  \n*Assumed value: Dana's \"THE number\" is the count of jobs completed successfully each day, as this reflects core business output.*  \n*Plausibility: Loopdesk is scheduling software for field-service teams. Job completion is the fundamental business outcome that would matter most to an executive.*  \n*Confirmation needed: What specific metric does Dana consider \"THE number\"? Is it job completions, revenue, customer satisfaction, or something else?*\n\n## Primary user and decisions\n\n**Primary user: Dispatcher**  \nThe dispatcher is the central operator who assigns jobs, manages technician schedules, and responds to operational issues. They need both high-level business metrics and operational details to make daily decisions.\n\n**Decisions:**\n1. Reassign which jobs before they breach SLA based on technician availability and location\n2. Which technician teams to schedule additional resources for based on upcoming demand\n3. Which customer accounts to prioritize follow-up with based on unresolved ticket patterns\n4. Whether to adjust service windows based on historical completion rates and delays\n\n## Metric cards",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=24, expected [6,80]",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=0, expected [0,0]",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=9, expected [3,60]",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=383, expected [100,500]",
+      "critical": false
+    }
+  ]
+}

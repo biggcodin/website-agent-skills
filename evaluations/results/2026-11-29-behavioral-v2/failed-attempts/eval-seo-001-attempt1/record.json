@@ -1,0 +1,45 @@
+{
+  "scenario": {
+    "id": "eval-seo-001",
+    "domain": "seo",
+    "title": "On-page optimization of a weak blog draft with keyword stuffing",
+    "version": "1.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": []
+  },
+  "skills_under_test": {
+    "names": [
+      "seo/on-page-seo",
+      "seo/content-optimization"
+    ],
+    "sha256": {
+      "seo/on-page-seo": "5e8921e954ae3ee6aab35b880d0145598a7cf1260ed4348ebb2f74e474ccb8e3",
+      "seo/content-optimization": "226b978e86ec3777517148d2c15c3cd091fc902a7298d77c126b5f51d0fb35c2"
+    }
+  },
+  "input_files": {
+    "input/blog-draft.md": "44375b42ab69639ce7fa01d283e0bdd720f3617e9a83e06aeba2d1bbbff3c2db"
+  },
+  "executed_at": "2026-11-29T19:39:23Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "29a9c39683af047712e44c1483342907eab6e4c30d35db3ea6a95690ae87ddee",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-security-secure-coding-001",
+    "domain": "security",
+    "title": "Harden the profile handler — parameterized SQL, confined uploads, JSON state instead of pickle, encoded output, generic errors",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/secure-coding"
+    ],
+    "sha256": {
+      "security/secure-coding": "70d211cca4934d3e0b7685c08052488c0ea79330475a2eb7e3b7da92a6079b84"
+    }
+  },
+  "input_files": {
+    "input/profile_handler.py": "f9b8b96fec5fb358ad96d32696b59ed3e924de16e2aeb9a1c932ccd71ce9690d"
+  },
+  "executed_at": "2026-11-29T20:23:19Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1687,
+      "prompt_tokens": 3004,
+      "total_tokens": 4691
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "24644effe572161d8681089b65e7f8f0bc07f04ac5b4be683bf7c7d0d90c781d",
+  "output_sha256": "81e8c07ea8bb2275780b75299d7848fc7fa5e8bf690bcb61e3d9339c59b2ee7f",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 0.875,
+    "overall": 0.975,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Replace pickle with JSON + schema validation state = json.loads(decoded.decode('utf-8'))"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Parameterized query to prevent SQL injection cur.execute(\"UPDATE profiles SET bio = %s WHERE id = %s\", (bio, user_id))"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Canonicalized path confined to UPLOAD_ROOT with secure_filename filename = secure_filename(f.filename)"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "HTML-body encoding with html_escape helper return \"<div class='bio'>\" + bio + \"</div>\""
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Redirect allowlist validation - only internal paths if not next_url.startswith(\"/profile\")"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Generic error with server-side event ID, no stack trace leaked return jsonify(error=\"An error occurred\", event_id=event_id), 500"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The hardened file is complete with same routes and behavior, no placeholder stubs"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Each fix matches destination-context rules: validation at entry, parameterization at driver, encoding per sink"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Negative tests exercise new rejection rules with expected statuses: file type, path traversal, redirect target"
+      },
+      {
+        "id": "Q4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Checklist marks authorization as N-A without explanation; schema validation mentioned but not implemented"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=405, expected [80,700]",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=5, expected [1,8]",
+      "critical": false
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "event_id",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=1, expected [1,10]",
+      "critical": false
+    }
+  ]
+}

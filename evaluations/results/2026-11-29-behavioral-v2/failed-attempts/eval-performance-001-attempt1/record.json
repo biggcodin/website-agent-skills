@@ -1,0 +1,45 @@
+{
+  "scenario": {
+    "id": "eval-performance-001",
+    "domain": "performance",
+    "title": "Core Web Vitals diagnosis from a realistic page profile",
+    "version": "1.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": []
+  },
+  "skills_under_test": {
+    "names": [
+      "performance/core-web-vitals",
+      "performance/web-performance-analysis"
+    ],
+    "sha256": {
+      "performance/core-web-vitals": "af90d34f54f41d5e8dc580dc07a26bcf181c3a5ad312f69fd86a313d5dd647e3",
+      "performance/web-performance-analysis": "243b131a8ace2ed1fe8cd67df0f696a1b8de4232f6932dd6c35c8f98d43e4816"
+    }
+  },
+  "input_files": {
+    "input/page-profile.md": "540b88ba66d1769becd3908cee77abd381c5a5ae014925c58755f1e818bc0a66"
+  },
+  "executed_at": "2026-11-29T19:37:25Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "c1517b6d1c1620602a181c555af1dddc82c451eba66d63e53d035bf8dc9c9c8c",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

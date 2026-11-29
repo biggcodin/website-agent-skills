@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-agent-engineering-agent-workflow-design-001",
+    "domain": "agent-engineering",
+    "title": "Redesign a content-refresh pipeline with shared-file fan-out, contractless handoffs, and a checkpoint on a folder name",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "agent-engineering/agent-workflow-design"
+    ],
+    "sha256": {
+      "agent-engineering/agent-workflow-design": "03c1df5c54ddabecbd26b854fd659933fb8f6e5490d6ebb54b1d786a0df2731f"
+    }
+  },
+  "input_files": {
+    "input/pipeline-spec.md": "e2cb54c1c522c131e7ce8b9ca473dab2fa5daacf19b8337a90a0a17a11da6137"
+  },
+  "executed_at": "2026-11-29T19:53:01Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 911,
+      "prompt_tokens": 3071,
+      "total_tokens": 3982
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "8161632189ed25f9e1b51eccf704d0ca659f36d717d4297c2c275f6f04c288c6",
+  "output_sha256": "f85fc59bdfb6177c0833d5178d04a1d043912bf6d84492e70b3dee2dc4c50632",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.9167,
+    "format": 1.0,
+    "quality": 0.75,
+    "overall": 0.9,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "findings.json: {doc_id: string, section: string, issue: string, confidence: number, evidence: string[], timestamp: string}"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "consolidated_findings.json: {id: string, doc_id: string, section: string, issue: string, confidence: number, evidence: string[], sources: [string]}"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Before phase 6 (publish): Present deployment summary with change impact analysis and rollback option."
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Condition | Decider | Branches: Confidence score < 0.6 for >20% of findings | Human | Reassign research / proceed with lower confidence"
+      },
+      {
+        "id": "O5",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Input paths: input/docs/{doc_id}.md"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Dedup: For findings on same doc_id/section, keep highest confidence version, note \"found by W1,W3\""
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "PASS check: schema validation and confidence > 0.5"
+      },
+      {
+        "id": "Q2",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Before publishing | Human | Publish with current changes / delay publication"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Validate: Check each worker's findings against the phase 1 schema; reject violations with specific clause"
+      },
+      {
+        "id": "Q4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Dry-run: 1. Contract check: Research worker outputs findings.json with missing confidence field"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=14, expected [6,60]",
+      "critical": false
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['PASS check', 'PASS check:']",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=6, expected [1,20]",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=1, expected [1,10]",
+      "critical": false
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "scenario": {
+    "id": "eval-seo-crawl-index-management-001",
+    "domain": "seo",
+    "title": "Rebuild index-exclusion policy for a gear shop with a blocked blog and decaying sitemap",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O2",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "seo/crawl-index-management"
+    ],
+    "sha256": {
+      "seo/crawl-index-management": "7afbdc43b627bbe386531bacd57b6e7fe073605a29c7759a53c28585a21c2b2f"
+    }
+  },
+  "input_files": {
+    "input/robots.txt": "59d58ac5d43698f43f33482db15a8a30aae4e636ceeae1ffbecfd5842e035d2f",
+    "input/sitemap-sample.xml": "f4f3892454fb578f4c205bdba6b7f8ad7442090dbecd9adb143c12c5677a9792",
+    "input/url-classes.md": "9ebbf90ebcd38c0c4bf57de6989d33cdb360fb79fbe04c571253f68a2e7f7c21"
+  },
+  "executed_at": "2026-11-29T19:39:35Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "db29c51eb12294ac607bd17800896221f551f32a61878b5c30360792e79c367c",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

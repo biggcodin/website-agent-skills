@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-accessibility-accessible-components-001",
+    "domain": "accessibility",
+    "title": "Fix six ARIA and name/role/value bugs in a product page widget set",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "accessibility/accessible-components"
+    ],
+    "sha256": {
+      "accessibility/accessible-components": "d81be192ca552849fc0fec79d1b66c75019a87e07229621ba2608b9cec711452"
+    }
+  },
+  "input_files": {
+    "input/widget-markup.html": "060962ca6683d1a79fd59b6489a0d8cb1b8a390dd101c68d847744176431f517"
+  },
+  "executed_at": "2026-11-29T19:31:40Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 878,
+      "prompt_tokens": 2961,
+      "total_tokens": 3839
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "67dfd3bbae03545d38cf36d702a94eaa51fce81897b077b14fbe621b959e374e",
+  "output_sha256": "98712a5ab4a0be3b5fa790d20f2a951364af5a7fa6e7de21980eb124c8dea95f",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 0.75,
+    "overall": 0.95,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Missing `aria-expanded` state and `aria-controls`. Breaks programmatic state rule."
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Missing `role=\"tab\"` and `role=\"tabpanel\"`, lacks proper focus management. Breaks programmatic state rule."
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Uses `role=\"menu\"` on site navigation, which is incorrect (navigation should use native links, not a menu pattern)."
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Icon-only button lacks accessible name. Breaks name/role/value."
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Uses `role=\"presentation\"` on a focusable link. Breaks presentation on focusable element rule."
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Uses `div` with `role=\"button\"` instead of native button element. Breaks first rule of ARIA."
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Native button element preferred. Uses `role=\"presentation\"` on a focusable link. Breaks presentation on focusable element rule."
+      },
+      {
+        "id": "Q2",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Missing `tabindex` management on tabs: Roving tabindex needed for composite widget"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Left/Right arrow: Moves between tabs. Home: Moves to first tab. End: Moves to last tab."
+      },
+      {
+        "id": "Q4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Icon-only button lacks accessible name. Breaks name/role/value."
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=1, expected [0,3]",
+      "critical": false
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=46, expected [25,150]",
+      "critical": false
+    }
+  ]
+}

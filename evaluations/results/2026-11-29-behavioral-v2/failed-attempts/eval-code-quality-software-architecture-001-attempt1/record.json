@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-software-architecture-001",
+    "domain": "code-quality",
+    "title": "Architecture evaluation of a storefront whose domain imports Stripe and whose hub module has 9 importers",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O5"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/software-architecture"
+    ],
+    "sha256": {
+      "code-quality/software-architecture": "586ec25d8f7f7fd3cafb9881f89a637f906a2dae10c54d14e17bc03d8ab2cf5b"
+    }
+  },
+  "input_files": {
+    "input/module-map.md": "4e03bde0461d981fdcea1d1e9b6a2fdb5bc8c574fa0c09b9b13536b56fa34fcf",
+    "input/quarter-change-log.md": "5c274979f005fb7d3701009a9561468d486aa9d9eeb9ca4b305e2d4c5b61a595"
+  },
+  "executed_at": "2026-11-29T19:35:54Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "76bc75837018f5b152bc0c0ffeeade3a988a70c8803b3e4a9a82972e472549f9",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

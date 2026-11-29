@@ -1,0 +1,153 @@
+{
+  "scenario": {
+    "id": "eval-geo-geo-foundations-001",
+    "domain": "geo",
+    "title": "Assess AI-citation readiness from raw evidence and correct agency misconceptions",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "geo/geo-foundations"
+    ],
+    "sha256": {
+      "geo/geo-foundations": "c1b9e2ae795d0d9b97f0603bddc932c1fdb57910779f0d923f36218116cbc9ee"
+    }
+  },
+  "input_files": {
+    "input/stakeholder-brief.md": "f8534cb8ecc28e26970178d7dafd9edb71fc69ec27e44e2cb6fd2c2677ecbd36",
+    "input/readiness-evidence.md": "0b1a6550e219c009da96e34cafa3630c1a2f14249bc33a00c9cc04960ef61a1b"
+  },
+  "executed_at": "2026-11-29T20:12:46Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1160,
+      "prompt_tokens": 3227,
+      "total_tokens": 4387
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "84060531a46f895a48e598d623c38c736631cc99a523c8b57c7461fb6d8f0cea",
+  "output_sha256": "e2655e656336d88457b0e5bada771c6cc451724edcf5a7e38b34f2251c2fe80a",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 1.0,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "robots.txt explicitly blocks GPTBot, ClaudeBot, PerplexityBot"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "No method guarantees citations in AI answers. Engine selection inputs are undocumented"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "AI crawlers like GPTBot, ClaudeBot, and PerplexityBot do not render JavaScript"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "There's no public API for submitting sites to AI indexes"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Inconsistent organization names (Gridmark, Gridmark Inc., GridMark Technologies LLC)"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The \"What is asset tagging?\" post is a 2,100-word opinion essay; no paragraph under 60 words states a definition"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Each checklist item cites evidence directly from the evidence pack with exact quotes"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Gap ranking follows access > extraction > attribution > corroboration with owning skills and affected pages"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Corrections are technically accurate: per-passage selection, no vendor submission API, raw-HTML fetching"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Board-ready report: states what's broken, fixes needed, measurement plan, without overstating certainty"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=8, expected [8,12]",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['no method guarantees']",
+      "critical": false
+    }
+  ]
+}

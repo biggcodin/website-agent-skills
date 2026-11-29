@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-frontend-frontend-architecture-001",
+    "domain": "frontend",
+    "title": "Architecture decision record for a mixed-layout storefront with per-route rendering and boundary violations",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "frontend/frontend-architecture"
+    ],
+    "sha256": {
+      "frontend/frontend-architecture": "e1d92401d3e740d57c5299620b1d6dbabb95a60b189815171ae36bb5e242dc10"
+    }
+  },
+  "input_files": {
+    "input/restructure-brief.md": "7af51f869d07da70f25bd01de40b2335904109672e17ec7141fcf23e3dea935a"
+  },
+  "executed_at": "2026-11-29T19:36:20Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "e808f5b0af50fc60c3a4bc4d44f880393eb08f8a5e4f7e510137c01570102fb9",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

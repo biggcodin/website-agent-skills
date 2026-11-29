@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-geo-geo-content-H01",
+    "domain": "geo",
+    "title": "Resolve a vague citation brief into stated assumptions and measurable targets before writing",
+    "version": "2.0",
+    "difficulty": "hard",
+    "variant": "ambiguous",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "geo/geo-content"
+    ],
+    "sha256": {
+      "geo/geo-content": "9e87a8156c4b35802289f2b328423decd5d13edb75819147f1a24bd6bbd84614"
+    }
+  },
+  "input_files": {
+    "input/client-brief.md": "af2792ab1fc14ad74ec58eb5ee4d46cdccdc257a6228aaba590c2709f772bdba"
+  },
+  "executed_at": "2026-11-29T20:12:32Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 774,
+      "prompt_tokens": 2623,
+      "total_tokens": 3397
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "94468ae4ee7d1774a848eedbff04a1f506509e6caf561a197d4d2fe4d5defaab",
+  "output_sha256": "11f552321abcc4581bf900bc3c42eba070d5b945786aaafa52fe06a4d18c5e8a",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 0.625,
+    "overall": 0.925,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "A1. The brief's \"be cited by AI assistants\" is interpreted as targeting major generative engines (OpenAI's ChatGPT, Google's AI Overview, Anthropic's Claude) that provide shopping recommendations."
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "A2. The query set will focus on camping gear purchase decisions rather than general camping information, as the client wants to be cited during shopping scenarios."
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Citation share = at least 2 of 10 camping gear purchase queries within 2 probe cycles post-publication, measured by manual probe of AI answers"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "A4. Crawler access status is unverified and will require technical verification via `geo-technical` before any content production."
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "A3. The first cornerstone page will focus on the Silo 2-person tent, as it's specifically mentioned as the product marketing wants to push."
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "We cannot guarantee that Harborline will be cited by AI assistants or achieve \"#1 brand AI recommends\" status, as citation selection depends on multiple factors outside our control"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "A1. The brief's \"be cited by AI assistants\" is interpreted as targeting major generative engines (OpenAI's ChatGPT, Google's AI Overview, Anthropic's Claude) that provide shopping recommendations."
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Citation share = at least 2 of 10 camping gear purchase queries within 2 probe cycles post-publication, measured by manual probe of AI answers"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "At [weight TBD] pounds, it provides [width TBD] x [length TBD] of floor space while maintaining a packed size of [dimensions TBD], making it ideal for car camping where weight isn't the primary concern."
+      },
+      {
+        "id": "Q4",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "no corresponding passage found"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "## Assumptions",
+      "critical": true
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=120, expected [60,250]",
+      "critical": false
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "2 of 10",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=12, expected [10,12]",
+      "critical": false
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "scenario": {
+    "id": "eval-security-secrets-management-001",
+    "domain": "security",
+    "title": "Secrets audit pack — live keys in config, fork-reachable CI workflow, history-only Stripe key: triage and revoke-first",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/secrets-management"
+    ],
+    "sha256": {
+      "security/secrets-management": "99bddae2ae36e775d04c4caec363e8acec890f7a019cff452770d50d1759790f"
+    }
+  },
+  "input_files": {
+    "input/config.py": "c4978c3bef7090e4ddb6ad4f7d1693fc043865cee020899403eff6239b2a539f",
+    "input/gitleaks-report.json": "083b79e09688c461f40f2af44bee9bf81dafd0edd8ea265aedd92c3aba33ed08",
+    "input/ci-deploy.yml": "84afe763d080b4ed586a921cb9c0da28fc0727dd69a65f409a4a2b77bfd2fe1d",
+    "input/tests-fixtures.py": "4d2386f742101aa74b28df30b4f4f5e34907c30bd41cdded0718bd094e7ff7f8"
+  },
+  "executed_at": "2026-11-29T19:38:26Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "f17da9c4fc52ffb2de63e499f1f61aabb6e62e9f811d6355a0168271e97ec330",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

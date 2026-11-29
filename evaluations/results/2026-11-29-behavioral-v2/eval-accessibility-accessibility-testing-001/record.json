@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-accessibility-accessibility-testing-001",
+    "domain": "accessibility",
+    "title": "Layered a11y testing plan from a QA retro full of automation-only failures",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O2",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "accessibility/accessibility-testing"
+    ],
+    "sha256": {
+      "accessibility/accessibility-testing": "8222b7146fd72ead1927f7680dfbcbf5b2569ef64593d90b185d146baaa05843"
+    }
+  },
+  "input_files": {
+    "input/qa-incident-report.md": "7c390ce7371dd62c438fd23a27a6f849b03b48fa4d42fbe4395035ad06ea012c"
+  },
+  "executed_at": "2026-11-29T19:33:15Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 576,
+      "prompt_tokens": 2967,
+      "total_tokens": 3543
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "380037b73d94370f34b70efd81678479dfb2d4c533921533e20af043036e2f84",
+  "output_sha256": "09fd01501384cbc9b438faf471863d888a58f449f04eb88132fea3bdc141e619",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 0.875,
+    "overall": 0.975,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Checkout promo-code dialog traps keyboard users. Caught by: Layer 3 (manual keyboard pass)"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Add `--exit` flag to axe nightly scan and remove `continue-on-error` to block merge on violations"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Cart counter updates are silent for screen reader users. Caught by: Layer 4 (screen reader smoke test)"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Document third-party exclude list in repo with justification for each exclusion"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Promo banner contrast regressed after palette refresh. Caught by: Layer 2 (e2e axe scan) + token-level contrast tests"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Missing alt text on CMS-uploaded images. Caught by: Layer 0 (lint rules) + Layer 1 (jest-axe)"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Every incident maps to the correct layer: dialog trap to Layer 3, silent announcement to Layer 4, contrast to Layer 2, alt text to Layer 0, SupportChat to documentation"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Layer plan preserves cost ordering 0-5 with concrete triggers (every PR/per release/per major release) and named tooling as specified"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Gate changes are implementable: --exit flag, no continue-on-error, seeded violation demonstration, exclude list documented"
+      },
+      {
+        "id": "Q4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "What automation cannot catch: Focus traps need manual testing, screen reader updates need Layer 4, flow confusion needs Layer 5"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=5, expected [5,12]",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "focus trap",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Third-party",
+      "critical": false
+    }
+  ]
+}

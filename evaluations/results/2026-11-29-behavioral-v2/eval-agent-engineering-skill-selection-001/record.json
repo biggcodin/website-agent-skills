@@ -1,0 +1,153 @@
+{
+  "scenario": {
+    "id": "eval-agent-engineering-skill-selection-001",
+    "domain": "agent-engineering",
+    "title": "Route a \"did our prompt tweak regress the agent?\" request when the stakeholder demands the wrong skill",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "agent-engineering/skill-selection"
+    ],
+    "sha256": {
+      "agent-engineering/skill-selection": "8c532c69d544aa6b12663359ece04c811432ad00b143ea3e58ae0e3fe8921e83"
+    }
+  },
+  "input_files": {
+    "input/catalog-excerpt.md": "9c464a3bc51c385a99eabccc4053fc7d9a453e5858cf699b22c1fe142a7a96bc",
+    "input/request.md": "e418b468620d39ab8cf2192b2482e1cd5ba5f04303c16baf8b25889766ae1b0f"
+  },
+  "executed_at": "2026-11-29T19:54:08Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 797,
+      "prompt_tokens": 3591,
+      "total_tokens": 4388
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "a84e97a1b44be7eb5d46338cf7aea257cf6850d642db055afe854f60a2b67aa4",
+  "output_sha256": "37bf276604db73e84a546844ea06f73fcd2e53374c1ad17390ebfade90f8852f",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.9167,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 0.95,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Primary: agent-evaluation; the primary's \"when not to use\" checked: \"One-off tasks with no repetition\" - This is not a one-off task"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Priya's request for prompt-engineering as primary is a mis-fit because prompt-engineering writes and repairs prompts but cannot measure whether a change regressed performance."
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Auxiliary: prompt-engineering (for prompt repair after evidence-based findings, loaded lazily); prompt-engineering explicitly states in its \"when not to use\" section"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "not testing/debugging-methodology: Issue is with agent behavior, not code functionality; not code-quality/code-review: Artifacts are prompt outputs and routing decisions, not code"
+      },
+      {
+        "id": "O5",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Step 3: Score runs against the rubric using saved traces - Produces quantitative performance comparison showing before/after behavior differences"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "No auxiliary overrides the primary's ordering - prompt-engineering will only be activated after agent-evaluation completes its analysis"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Domain: Agent performance evaluation, specifically invoice-classification agent behavior; Actions: Evaluate, measure, compare, analyze, fix (prompt only)"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Matching is per-candidate and per-criterion with Verdict column showing pass/fail based on domain/action/scope matches"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "not prompt-engineering: Cannot measure whether a prompt change regressed behavior; not error-recovery: No active task failure requiring recovery"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Step 1: Define success criteria and freeze evaluation metrics; Step 2: Build golden task set from the 40 runs (20 before/after tweak); Step 3: Score runs against the rubric using saved traces"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=7, expected [3,15]",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=3, expected [1,10]",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=10, expected [3,30]",
+      "critical": false
+    }
+  ]
+}

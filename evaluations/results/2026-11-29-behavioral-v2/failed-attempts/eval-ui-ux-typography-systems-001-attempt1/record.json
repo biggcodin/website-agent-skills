@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-typography-systems-001",
+    "domain": "ui-ux",
+    "title": "Rebuilding a token-ready type system for a page set in 13px body with no scale",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/typography-systems"
+    ],
+    "sha256": {
+      "ui-ux/typography-systems": "39a24ac0dd4b17c487660923d04c883ebc7affe4fba68144ec881c9ed7d03d38"
+    }
+  },
+  "input_files": {
+    "input/billing-settings-page.html": "7171677ee9b3fd6c0c8bb4d846ea5817459b8d94331bdc22da26dcbe942f5776"
+  },
+  "executed_at": "2026-11-29T19:43:06Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "21e46e056106eea140760d3f71af150732cb81354646db2fd5a9675ef7a1bbbf",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

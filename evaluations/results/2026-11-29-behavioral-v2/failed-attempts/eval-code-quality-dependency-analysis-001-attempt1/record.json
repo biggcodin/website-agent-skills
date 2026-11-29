@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-dependency-analysis-001",
+    "domain": "code-quality",
+    "title": "Risk-scored supply-chain audit of a npm manifest with a high CVE, GPL license and floating range",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/dependency-analysis"
+    ],
+    "sha256": {
+      "code-quality/dependency-analysis": "2d8fd18f1be11132de35c8cccc006188b17834a1d71722160abe8df903df307b"
+    }
+  },
+  "input_files": {
+    "input/package.json": "874739cee6aa712172ea7aa82d1ce7c3313b4129cd82bb6fde3c22b4282c9f25",
+    "input/audit-evidence.md": "c4d3f3729bab97f34428deab6a5403dee1d18391424952a4b2ec96b814f4127e"
+  },
+  "executed_at": "2026-11-29T19:35:31Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "77d4ea5edae2b8dbf2d040d19e1b97bd8fedb4f248a4d3201e1ecebc3596d598",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

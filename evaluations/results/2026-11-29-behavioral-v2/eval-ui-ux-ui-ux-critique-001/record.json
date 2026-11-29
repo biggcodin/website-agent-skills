@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-ui-ux-critique-001",
+    "domain": "ui-ux",
+    "title": "Heuristic findings report from raw reviewer notes with duplicates and out-of-scope noise",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O4"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/ui-ux-critique"
+    ],
+    "sha256": {
+      "ui-ux/ui-ux-critique": "85b757f995e75435ada120c7d3e23d511fb44324651cd38a8c69439cd14543e3"
+    }
+  },
+  "input_files": {
+    "input/critique-raw-notes.md": "fa90d2ea7ade3619cd0bf31ab1429041c3bba35fb2e7dc207aa51ce8366f632b"
+  },
+  "executed_at": "2026-11-29T20:42:08Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1725,
+      "prompt_tokens": 4055,
+      "total_tokens": 5780
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "c3f9319b4afebb0339ed114ebc26065acd444ce318c5949ef82b9195d3dd5430",
+  "output_sha256": "f75035d17efee4ad68d66c0ecea13312df308a5521c304474ca8c4fdc3113822",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.9167,
+    "format": 0.8,
+    "quality": 1.0,
+    "overall": 0.91,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Data loss bug: When creating a doc with special characters in the title (e.g., \"Q4 retro 🎉\"), autosave completes silently but the document body becomes empty after reload."
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "No feedback after clicking \"Copy link\" in share dialog. Users cannot confirm if action succeeded. Zendesk ticket #4812 reports same issue."
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Password error shows only \"Invalid password\" without specific requirements. Requirements (12+ characters, one number) only appear in marketing site footer, not next to the field."
+      },
+      {
+        "id": "O4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Inconsistent commit button labeling: \"OK\" in invite modal vs. \"Save\" in editor and \"Submit\" in settings."
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Out of scope: billing admin console, iOS app"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Three date formats across screens: \"2025-03-12\" in share dialog, \"12 Mar 2025\" in settings, \"03/12/25\" in doc list"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Severity justifications: F01: Frequency (common), Impact (blocks task), Persistence (recurring) - Rating: 4 (blocking defect)"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Excluded observations: Billing admin console misalignment (out of scope), Invoice PDF missing tax disclaimer (out of scope)"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Fix: Implement robust autosave with explicit feedback and validation for special characters in titles."
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Scope: sign up, invite teammate, create doc, share doc Date: 2025-11-20 Reviewer: Dana Kimura (design lead)"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "2025-11-14.3",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": false,
+      "detail": "count=30, expected [5,14]",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "[S3]",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=74, expected [20,130]",
+      "critical": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-performance-core-web-vitals-H01",
+    "domain": "performance",
+    "title": "Reconcile a 30 KB hero cap against pixel-perfect 4K photography on the homepage",
+    "version": "2.0",
+    "difficulty": "hard",
+    "variant": "conflicting-requirements",
+    "critical_anchors": [
+      "O1",
+      "O4"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "performance/core-web-vitals"
+    ],
+    "sha256": {
+      "performance/core-web-vitals": "af90d34f54f41d5e8dc580dc07a26bcf181c3a5ad312f69fd86a313d5dd647e3"
+    }
+  },
+  "input_files": {
+    "input/stakeholder-memo.md": "d49ad3375f3dc798cf1bfad47a9e7a7b657f15f482c1c0ca5f42d70d8ef1af79"
+  },
+  "executed_at": "2026-11-29T19:37:48Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "7da036dbd696a3f18c10126e05c2f7d5fcaba8468c72e5c69b7130af0ca864f1",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

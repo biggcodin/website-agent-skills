@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-frontend-frontend-debugging-001",
+    "domain": "frontend",
+    "title": "Isolating a search-autocomplete race where the slowest stale response wins",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "frontend/frontend-debugging"
+    ],
+    "sha256": {
+      "frontend/frontend-debugging": "6d90bfcfff59c2f72b29e6e158ea69c49c154cca04064b2d0968bb5b0214626c"
+    }
+  },
+  "input_files": {
+    "input/autocomplete-race-bug.md": "2e354d6da03bca7c895bdaf6a7addbaac7237d1f9f87ace5c6a225e1d0339f54"
+  },
+  "executed_at": "2026-11-29T19:36:24Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "9357c993b14bbe1a5dd8290da5194f394b1364bd543f34d72933519dbbd13e13",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

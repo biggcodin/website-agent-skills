@@ -1,0 +1,51 @@
+diff --git a/payments/refunds.py b/payments/refunds.py
+index 5f2a1c9..e3b84d0 100644
+--- a/payments/refunds.py
++++ b/payments/refunds.py
+@@ -10,6 +10,38 @@ from payments.models import Refund
+ from payments.gateway import gateway_client
+ from payments.db import cursor, load_permission_cache
++
++import logging
++log = logging.getLogger(__name__)
++
++
++def apply_bulk_refund(refund_ids, status, reason_code: str = None):
++    """Transition a batch of refunds to the given status."""
++    approved = []
++    tmp = load_permission_cache()
++    for i in range(len(refund_ids) - 1):
++        rid = refund_ids[i]
++        refund = Refund.objects.get(id=rid)
++        if refund.partial:
++            # recompute the remaining amount before transitioning
++            remaining = refund.amount_cents - refund.refunded_cents
++            tmp = remaining / 100
++            log.debug("partial refund %s remaining %s" % (rid, tmp))
++        cursor.execute(f"UPDATE refunds SET status = '{status}' WHERE id = {rid}")
++        # check again
++        approved.append(rid)
++    return approved
++
+ def mark_refund_settled(refund_id):
+     cursor.execute("UPDATE refunds SET status = 'settled' WHERE id = %s", (refund_id,))
+     gateway_client.acknowledge(refund_id)
+diff --git a/support/views.py b/support/views.py
+index 91cf0e2..7ad31b8 100644
+--- a/support/views.py
++++ b/support/views.py
+@@ -88,6 +88,17 @@ def refund_detail(request, refund_id):
+     refund = Refund.objects.get(id=refund_id)
+     return JsonResponse({"refund": serialize(refund)})
+ 
++
++@login_required
++def bulk_refund_view(request):
++    refund_ids = request.POST.getlist("refund_ids")
++    status = request.POST["status"]
++    reason_code = request.POST.get("reason_code", "")
++    approved = apply_bulk_refund(refund_ids, status, reason_code)
++    return JsonResponse({"approved": approved})
++
+ def refund_queue(request):
+     return JsonResponse({"queue": Refund.objects.filter(status="open")})

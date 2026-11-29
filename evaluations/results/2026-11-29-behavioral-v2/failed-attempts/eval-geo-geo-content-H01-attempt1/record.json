@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-geo-geo-content-H01",
+    "domain": "geo",
+    "title": "Resolve a vague citation brief into stated assumptions and measurable targets before writing",
+    "version": "2.0",
+    "difficulty": "hard",
+    "variant": "ambiguous",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "geo/geo-content"
+    ],
+    "sha256": {
+      "geo/geo-content": "9e87a8156c4b35802289f2b328423decd5d13edb75819147f1a24bd6bbd84614"
+    }
+  },
+  "input_files": {
+    "input/client-brief.md": "af2792ab1fc14ad74ec58eb5ee4d46cdccdc257a6228aaba590c2709f772bdba"
+  },
+  "executed_at": "2026-11-29T19:37:06Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "94468ae4ee7d1774a848eedbff04a1f506509e6caf561a197d4d2fe4d5defaab",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

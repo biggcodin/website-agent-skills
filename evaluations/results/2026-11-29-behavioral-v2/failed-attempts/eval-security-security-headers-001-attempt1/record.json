@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-security-security-headers-001",
+    "domain": "security",
+    "title": "Security-headers audit of a storefront with duplicate headers and a plain-HTTP subdomain",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/security-headers"
+    ],
+    "sha256": {
+      "security/security-headers": "1c31033e9e573f18ebb0137d208e5e14bf275b2ce4ccb84122f1ae5b29f316cb"
+    }
+  },
+  "input_files": {
+    "input/header-captures.txt": "4655fe564681d2e01b834aeeee2882e7d5095a101e9e2b9be13016a54c553f54"
+  },
+  "executed_at": "2026-11-29T19:38:52Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "b33d17c9ba14e3fbcbd4a02a13f4c83796d7630afc0bf0c73890c38c7bdfdb72",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-security-threat-modeling-001",
+    "domain": "security",
+    "title": "STRIDE threat model of a member portal spec with trusted-webhook and over-broad export gaps",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/threat-modeling"
+    ],
+    "sha256": {
+      "security/threat-modeling": "3000cfcf72b3a5dd98becd1d316c1fc7d9fb635f745f12362fdad60abacdcf8a"
+    }
+  },
+  "input_files": {
+    "input/feature-spec.md": "e22333c8e72fabb534a05dc2806eca750ae3889c957812f2ccb8d8bbba15c905"
+  },
+  "executed_at": "2026-11-29T19:39:04Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "9e56a7f3bf2515569fb34a2da9981833be36fe83e40ad5b8ea514a7f1a383334",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

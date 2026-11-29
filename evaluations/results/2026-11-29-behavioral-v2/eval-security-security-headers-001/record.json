@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-security-security-headers-001",
+    "domain": "security",
+    "title": "Security-headers audit of a storefront with duplicate headers and a plain-HTTP subdomain",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/security-headers"
+    ],
+    "sha256": {
+      "security/security-headers": "1c31033e9e573f18ebb0137d208e5e14bf275b2ce4ccb84122f1ae5b29f316cb"
+    }
+  },
+  "input_files": {
+    "input/header-captures.txt": "4655fe564681d2e01b834aeeee2882e7d5095a101e9e2b9be13016a54c553f54"
+  },
+  "executed_at": "2026-11-29T20:23:59Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1588,
+      "prompt_tokens": 3478,
+      "total_tokens": 5066
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "b33d17c9ba14e3fbcbd4a02a13f4c83796d7630afc0bf0c73890c38c7bdfdb72",
+  "output_sha256": "1258a131fe3252e878299e1faa723151be7e4544542c69f809abb1ec3d8d1955",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 1.0,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Add CSP with nonce strategy for inline scripts | Add CSP with nonce strategy | Add `default-src 'none'` variant for API"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Add Secure flag (HTTPS-only) | Add HttpOnly flag (prevent XSS access) | Add SameSite=Lax"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Duplicate values | Consolidate to single DENY value"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Add HSTS after ensuring all subdomains support HTTPS | The `includeSubDomains` directive should only be enabled after status.acme-shop.example is migrated to HTTPS"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Add `nosniff` | Add `default-src 'none'` variant for API"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Medium risk | Change to `no-store` for authenticated page"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "| Content-Security-Policy | None | Missing | Add CSP with nonce strategy for inline scripts |"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "max-age=31536000; includeSubDomains; preload | add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains; preload\" always;"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'nonce-{{CSP_NONCE}}' 'sha256-{{INLINE_SCRIPT_HASH}}'"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "| sid | Secure | Missing | Add Secure flag (HTTPS-only) | | sid | HttpOnly | Missing | Add HttpOnly flag (prevent XSS access) |"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "curl -sD",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=2, expected [1,20]",
+      "critical": false
+    }
+  ]
+}

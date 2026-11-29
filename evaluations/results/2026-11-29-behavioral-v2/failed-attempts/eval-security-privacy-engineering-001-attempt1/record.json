@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-security-privacy-engineering-001",
+    "domain": "security",
+    "title": "Privacy review of WishlistShare — pre-toggled bundled consent and deletion that never reaches the warehouse",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O2",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/privacy-engineering"
+    ],
+    "sha256": {
+      "security/privacy-engineering": "4e9abe1a1c067abea1e5624b47a43b48db62da595705673eaa79e2e01091bc7e"
+    }
+  },
+  "input_files": {
+    "input/feature-and-telemetry.md": "ba5ec98df5693e063b40c1fbbf62e3d052196eb5e1e68829439ad20b327efa16"
+  },
+  "executed_at": "2026-11-29T19:38:22Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "9be7a147028f5125f370f2a87a60f582d740a165d6ea66772937798bc42dfc9d",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

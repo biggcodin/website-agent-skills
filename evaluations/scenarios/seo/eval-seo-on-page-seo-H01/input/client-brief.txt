@@ -1,0 +1,28 @@
+From: Dana Okafor <dana@stillpointyoga.example>
+To: SEO engagement inbox
+Subject: SEO for our new site — launch in 6 weeks
+Date: Tue, 10 Jun 2025 09:14:00 +0000
+
+Hi,
+
+We're Stillpoint Yoga. We run a boutique yoga studio offering classes
+and teacher training.
+
+Our developer has already set the homepage title in the CMS:
+
+    Stillpoint Yoga | Home
+
+The site launches in six weeks. The homepage copy is still being
+written, so there's no page to look at yet and I can't share a URL to
+the redesign — it isn't deployed anywhere public.
+
+We haven't set up Search Console or analytics yet, so I don't have any
+ranking or traffic data to give you. We also haven't done any keyword
+research — that's part of what we're hoping you'll handle.
+
+We want the homepage to be fully SEO optimized before launch. Can you
+make it rank #1? Budget-wise we can go live with whatever you produce
+this week.
+
+Thanks,
+Dana

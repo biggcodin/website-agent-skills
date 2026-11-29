@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-frontend-css-engineering-001",
+    "domain": "frontend",
+    "title": "Auditing an unlayered stylesheet with an !important price fight, value-named tokens, and viewport-queried cards",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O2",
+      "O4"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "frontend/css-engineering"
+    ],
+    "sha256": {
+      "frontend/css-engineering": "ea0ae87d5de21f5007a9203c4db5f8993094b1c7f74663a9cced226181da7960"
+    }
+  },
+  "input_files": {
+    "input/main.css": "a261247669b377d8356893d42e4762d888a96445e9ccf4fa2b337e12180ff97b"
+  },
+  "executed_at": "2026-11-29T19:36:17Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "ded28751e54f4bc03e58fdbcc09eef34ebc3f26f6b139e4c12247e3e26158f72",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

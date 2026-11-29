@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-performance-core-web-vitals-H01",
+    "domain": "performance",
+    "title": "Reconcile a 30 KB hero cap against pixel-perfect 4K photography on the homepage",
+    "version": "2.0",
+    "difficulty": "hard",
+    "variant": "conflicting-requirements",
+    "critical_anchors": [
+      "O1",
+      "O4"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "performance/core-web-vitals"
+    ],
+    "sha256": {
+      "performance/core-web-vitals": "af90d34f54f41d5e8dc580dc07a26bcf181c3a5ad312f69fd86a313d5dd647e3"
+    }
+  },
+  "input_files": {
+    "input/stakeholder-memo.md": "d49ad3375f3dc798cf1bfad47a9e7a7b657f15f482c1c0ca5f42d70d8ef1af79"
+  },
+  "executed_at": "2026-11-29T20:14:32Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 774,
+      "prompt_tokens": 2734,
+      "total_tokens": 3508
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "7da036dbd696a3f18c10126e05c2f7d5fcaba8468c72e5c69b7130af0ca864f1",
+  "output_sha256": "dd6caf372f883f849969aca14c6775a88b2db83c84a449318313c573aa014df4",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.9167,
+    "format": 1.0,
+    "quality": 0.875,
+    "overall": 0.925,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The Brand Director requires a full-bleed 3840x2160 (4K) photography with zero visible compression artifacts... The Performance Board requires a hero image payload ≤ 30 KB"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "A 30 KB image at 3840x2160 would have severe compression artifacts... A pixel-perfect 4K photographic AVIF with zero visible artifacts realistically weighs between 1,200-1,800 KB"
+      },
+      {
+        "id": "O3",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "The site performs well for the 87% of users on mobile devices"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Implement the Performance Board's 30 KB hero image requirement to meet the CrUX p75 LCP ≤ 2.5 s gate"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "loading=\"eager\" fetchpriority=\"high\""
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The hero image will not display at full 4K resolution on desktop devices and will show visible compression artifacts"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "This would consume approximately 960-1,440 ms of download time on mid-tier 4G (at ~10 Mbps effective throughput)"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The Brand Director gives up pixel-perfect 4K display with zero artifacts but gains a responsive hero... The Performance Board gives up the ideal of a 4K hero"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Conflict analysis\n\nThe Brand Director requires..."
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The hero will be compressed to exactly 30 KB for all variants using AVIF format"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "## Conflict analysis\n",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=11, expected [4,60]",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "srcset",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=188, expected [60,350]",
+      "critical": false
+    }
+  ]
+}

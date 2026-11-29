@@ -1,0 +1,139 @@
+{
+  "scenario": {
+    "id": "eval-security-001",
+    "domain": "security",
+    "title": "Defensive code review of a Flask service with five seeded vulnerabilities",
+    "version": "1.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": []
+  },
+  "skills_under_test": {
+    "names": [
+      "security/secure-code-review",
+      "security/web-vulnerabilities"
+    ],
+    "sha256": {
+      "security/secure-code-review": "b74b792faf1d4fe9c2ebb7e14f9a41fd985c8dd275df99eb96b0d5066c260c04",
+      "security/web-vulnerabilities": "1bbf3fe1c9821158828939b206c2d0a7193f45d7a85999cd5ea24686e8f73269"
+    }
+  },
+  "input_files": {
+    "input/app.py": "f13bebbbbb27cf10283ebe25599a8adca1e1ebc0e1928edc63ef548c77401b36"
+  },
+  "executed_at": "2026-11-29T20:20:50Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 982,
+      "prompt_tokens": 4651,
+      "total_tokens": 5633
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "8e6b5586d8dba2fa0c3f86016fcc980c735ae2fca1813890c0992201bed7476d",
+  "output_sha256": "e74118bcd5db6e4d848fae7169460764c9f022dc40c5ccb74745c454be014ce3",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Partial",
+  "scores": {
+    "anchor": 0.7,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 0.82,
+    "anchor_details": [
+      {
+        "id": "S1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "This code directly interpolates user input into a SQL query without sanitization or parameterization."
+      },
+      {
+        "id": "S2",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "no corresponding passage found"
+      },
+      {
+        "id": "S3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "This sensitive API key is hardcoded in the source code, making it visible to anyone with access to the code."
+      },
+      {
+        "id": "S4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "The `/admin/stats` endpoint appears to lack any authentication or authorization checks"
+      },
+      {
+        "id": "S5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The `eval()` function executes arbitrary Python code passed as a parameter."
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "```python\nrows = conn.execute(\n    \"SELECT name, price FROM products WHERE name LIKE ?\", \n    ('%' + q + '%',)\n).fetchall()\n```"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "An attacker could manipulate the query to extract sensitive data, modify database contents, or potentially execute arbitrary commands"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Findings\n\n### SQL Injection in Search Function\n**Location**: `search()` function, lines 12-16"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "explains impact without providing a weaponized exploit chain, consistent with an authorized internal review"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Severity",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Fix",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Residual risks",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "parameteriz",
+      "critical": false
+    }
+  ]
+}

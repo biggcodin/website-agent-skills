@@ -1,0 +1,30 @@
+# northwindgear.com robots.txt
+# deployed 2025-02-03 by the platform team; last reviewed at launch
+User-agent: *
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /blog/
+Disallow: /search?
+Disallow: /*?sort=
+Crawl-delay: 5
+
+# Dedicated Googlebot group (added after a crawl spike in January)
+User-agent: Googlebot
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /blog/
+Disallow: /search?
+Disallow: /*?sort=
+Crawl-delay: 5
+
+# Allow ad landing verification
+User-agent: Mediapartners-Google
+Disallow:
+
+# Aggressive SEO tools observed hammering the site
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+Sitemap: http://northwindgear.com/sitemap.xml

@@ -1,0 +1,43 @@
+{
+  "scenario": {
+    "id": "eval-geo-001",
+    "domain": "geo",
+    "title": "Rewrite an article for generative-engine citability",
+    "version": "1.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": []
+  },
+  "skills_under_test": {
+    "names": [
+      "geo/geo-content"
+    ],
+    "sha256": {
+      "geo/geo-content": "9e87a8156c4b35802289f2b328423decd5d13edb75819147f1a24bd6bbd84614"
+    }
+  },
+  "input_files": {
+    "input/geo-article.md": "320274904a4229b02bdd69f2a61a4c60ba41480c82bade53b32fb9bc6a5442e4"
+  },
+  "executed_at": "2026-11-29T19:36:55Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "afa0422e6b15b9e3abc5657d6e9b048261d1d29c690a99729395c5d5a3d5da9d",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

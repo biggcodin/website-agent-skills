@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loopdesk — three-page export for markup audit (2026-02-04)</title>
+<!--
+  Export prepared for the structured-data audit. Three pages concatenated
+  in source order:
+    PAGE A — help.loopdesk.com/billing-faq   (editorial FAQ, staff-written)
+    PAGE B — community.loopdesk.com/t/2231   (community thread)
+    PAGE C — loopdesk.com/mobile-features    (marketing feature page)
+  Template note: PAGE A's microdata attributes are rendered by the
+  help-center template (help_base.html, lines 40-88) on every help article.
+-->
+</head>
+<body>
+
+<!-- ================= PAGE A: help.loopdesk.com/billing-faq ================= -->
+<div itemscope itemtype="https://schema.org/FAQPage">
+  <h1>Billing &amp; subscription FAQ</h1>
+  <p>Answers maintained by the Loopdesk billing team. Last reviewed
+  2026-01-22.</p>
+
+  <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+    <h2 itemprop="name">How long does domestic shipping take for replacement
+    parts?</h2>
+    <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+      <p itemprop="text">Most domestic orders arrive in 7–10 business days.
+      Parts in stock at the Austin depot ship the same week; back-ordered
+      parts add up to two weeks.</p>
+    </div>
+  </div>
+
+  <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+    <h2 itemprop="name">Can I pause my subscription instead of cancelling
+    it?</h2>
+    <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+      <p itemprop="text">Yes — open Billing, choose Pause, and pick one or
+      two cycles. Pausing keeps your data and settings exactly as they
+      are.</p>
+    </div>
+  </div>
+
+  <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+    <h2 itemprop="name">Which payment methods do you accept?</h2>
+    <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+      <p itemprop="text">Visa, Mastercard, American Express, and SEPA
+      direct debit on annual plans. Purchase orders are accepted on
+      enterprise contracts.</p>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"How long does domestic shipping take for replacement parts?","acceptedAnswer":{"@type":"Answer","text":"Most domestic orders arrive in 5–7 business days. Parts that are in stock ship the same week."}},
+  {"@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Can I pause my subscription instead of cancelling it?","acceptedAnswer":{"@type":"Answer","text":"Yes — open Billing, choose Pause, and pick one or two cycles."}}
+  ]},
+  {"@type":"Question","name":"Which payment methods do you accept?","acceptedAnswer":{"@type":"Answer","text":"Visa, Mastercard, American Express, and SEPA direct debit on annual plans."}}
+]}
+</script>
+
+<!-- ================= PAGE B: community.loopdesk.com/t/2231 ================= -->
+<article>
+  <h1>How do I migrate tickets from Zendesk?</h1>
+  <p class="thread-meta">Asked by <strong>Priya N.</strong> on 2026-01-08 ·
+  tag: migration</p>
+  <div class="post question">
+    <p>We are moving 8,000 tickets off Zendesk before our contract ends in
+    March. Is there a supported way to bring the history over, or do we
+    need to script it ourselves?</p>
+  </div>
+
+  <div class="post answer accepted">
+    <p class="author">Marcus T. · 2026-01-08 · <span class="votes">41
+    upvotes</span> · <span class="badge">Accepted</span></p>
+    <p>Use the built-in importer: Settings → Integrations → Zendesk → Start
+    migration. It runs in batches of 500 tickets and preserves timestamps.
+    For 8,000 tickets expect roughly three hours.</p>
+  </div>
+
+  <div class="post answer">
+    <p class="author">Elena R. · 2026-01-09 · <span class="votes">17
+    upvotes</span></p>
+    <p>Seconding the importer. Watch custom fields — they need a field map
+    before the first batch, and you cannot re-map after tickets land.</p>
+  </div>
+
+  <div class="post answer">
+    <p class="author">sven_k · 2026-01-10 · <span class="votes">9
+    upvotes</span></p>
+    <p>If the importer stalls, check that the Zendesk API token has read
+    access to Audits; that was our blocker for hours.</p>
+  </div>
+</article>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"How do I migrate tickets from Zendesk?","acceptedAnswer":{"@type":"Answer","text":"Use the built-in importer under Settings → Integrations → Zendesk, then run the importer in batches."}}
+]}
+</script>
+
+<!-- ================= PAGE C: loopdesk.com/mobile-features ================= -->
+<main>
+  <h1>Loopdesk mobile app — work from anywhere</h1>
+  <p>The Loopdesk mobile app brings the whole queue to your pocket.</p>
+  <ul class="features">
+    <li>Connect your workspace in one tap</li>
+    <li>Export dashboards in 4K</li>
+    <li>Offline mode syncs changes automatically</li>
+    <li>Approve tickets from your phone</li>
+  </ul>
+</main>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"Loopdesk mobile app","totalTime":"PT45M","step":[
+  {"@type":"HowToStep","text":"Connect your workspace in one tap."},
+  {"@type":"HowToStep","text":"Export dashboards in 4K."},
+  {"@type":"HowToStep","text":"Offline mode syncs changes automatically."},
+  {"@type":"HowToStep","text":"Approve tickets from your phone."}
+]}
+</script>
+
+<aside class="stakeholder-note">
+  <p><strong>From marketing (2026-02-03):</strong> "We had the expandable
+  FAQ rich results in Google back in 2022 and they disappeared. Please
+  bring them back with the new markup."</p>
+</aside>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-performance-rendering-performance-001",
+    "domain": "performance",
+    "title": "Main-thread fixes for a dashboard with forced reflows, a 5,000-row table, and 1.9 s hydration",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "performance/rendering-performance"
+    ],
+    "sha256": {
+      "performance/rendering-performance": "294c3911f68ffad13c4a957de2937d966b8c51cea7fc2fa83a5c6ac8f8d3aa40"
+    }
+  },
+  "input_files": {
+    "input/trace-findings.md": "dee8b61bd47301e8a2778274b1e5621d01ae3f4b601655176e17881b00e3979a",
+    "input/dashboard-code.js": "39bd79f54c23fb0fbcedee22bd810370a980e9626870d8d21128a77bb2600b87"
+  },
+  "executed_at": "2026-11-29T19:37:51Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "1ed56ee3ce7149a6606b6b35ee7a47cf8c7d5181986dd04e3bb03e09a51d9b5c",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

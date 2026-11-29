@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-ui-ux-critique-001",
+    "domain": "ui-ux",
+    "title": "Heuristic findings report from raw reviewer notes with duplicates and out-of-scope noise",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O4"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/ui-ux-critique"
+    ],
+    "sha256": {
+      "ui-ux/ui-ux-critique": "85b757f995e75435ada120c7d3e23d511fb44324651cd38a8c69439cd14543e3"
+    }
+  },
+  "input_files": {
+    "input/critique-raw-notes.md": "fa90d2ea7ade3619cd0bf31ab1429041c3bba35fb2e7dc207aa51ce8366f632b"
+  },
+  "executed_at": "2026-11-29T19:43:06Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "c3f9319b4afebb0339ed114ebc26065acd444ce318c5949ef82b9195d3dd5430",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

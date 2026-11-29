@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-seo-content-optimization-001",
+    "domain": "seo",
+    "title": "Refresh a thin dated guide page with gap analysis and E-E-A-T fixes",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O4",
+      "O5"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "seo/content-optimization"
+    ],
+    "sha256": {
+      "seo/content-optimization": "226b978e86ec3777517148d2c15c3cd091fc902a7298d77c126b5f51d0fb35c2"
+    }
+  },
+  "input_files": {
+    "input/page-current.md": "a5d4c66e82a5c3325144c67c1a0acddc0f4ec33f33b3fab5a8005d952fd62f1b",
+    "input/serp-benchmark.md": "b236e68abb60f4e74157fbaa4036d473afee4c45d72734a196f896a64ca27675"
+  },
+  "executed_at": "2026-11-29T19:39:27Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "080dcb1ecae16ef84a37915b8ee65ee271a1769024dbb3a205242d8eac969f5d",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

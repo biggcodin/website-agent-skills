@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-frontend-state-management-001",
+    "domain": "frontend",
+    "title": "State triage for a cart feature with duplicated server data, synced copies, and mutations without invalidation",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "frontend/state-management"
+    ],
+    "sha256": {
+      "frontend/state-management": "42e31d092e2e958b129d7c2a585d6428f95c8b09197c83d38789230b4a26e6d8"
+    }
+  },
+  "input_files": {
+    "input/cart-feature.tsx": "308dee467ea7ed224b528d29ea8f38c0caa86b2082b57e96df239af07c6912c2"
+  },
+  "executed_at": "2026-11-29T19:36:47Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "c59fc6a6274e1a9e9904e5c8e2e2c3c60b1bf902f8110faf4b496f7a261c413a",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

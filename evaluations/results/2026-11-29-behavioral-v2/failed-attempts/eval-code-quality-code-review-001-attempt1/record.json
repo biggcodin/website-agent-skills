@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-code-review-001",
+    "domain": "code-quality",
+    "title": "Review of a 920-line bulk-refund PR with SQL interpolation, an off-by-one loop and no tests",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/code-review"
+    ],
+    "sha256": {
+      "code-quality/code-review": "53e85b3f166355c39ac63722fa184398e4d5804b64e78881bbd2a03c0fa37451"
+    }
+  },
+  "input_files": {
+    "input/pr-4119-description.md": "4973d9d9e0b82cb45443d50ee20f28d7931759e0bc3fc686b1e631c6b70fe227",
+    "input/pr-4119.diff": "da3117df8df2a2c74a179b7471645bda5c35510bf4be5bc3461d14a6800176b3"
+  },
+  "executed_at": "2026-11-29T19:35:23Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "fc30b886f2fea7d3004e1a5a2f789b228c8c361d819a4a3f438968f9e370a904",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

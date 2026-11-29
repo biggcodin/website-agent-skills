@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-technical-debt-001",
+    "domain": "code-quality",
+    "title": "Debt register build from a raw sweep with quadrant classification, interest rates and a non-engineer summary",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/technical-debt"
+    ],
+    "sha256": {
+      "code-quality/technical-debt": "943900eae5fc848f5d4c984be971c88820c70b6f04199578dc247e9a23e8c46c"
+    }
+  },
+  "input_files": {
+    "input/debt-findings.md": "39d2921d299e52daac0b3f52cccc506cc05dfcb16d5fde117eddfb99c73c6b4a",
+    "input/churn-notes.md": "d223fa0106cd1268f45f2efdaf4ac47967a5ce479eedc6cb2455fcbd2d253905"
+  },
+  "executed_at": "2026-11-29T19:36:01Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "f5e7d5c117aad17e183db7dc08fe0680ec84be71c73b3dcdac24900d41408422",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-aeo-aeo-structured-data-001",
+    "domain": "aeo",
+    "title": "Fix wrong-type and incomplete Q&A markup across a three-page export",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "aeo/aeo-structured-data"
+    ],
+    "sha256": {
+      "aeo/aeo-structured-data": "eaf0a391a31bc14d0a47e57456da110759e5a62fbe7b4f407f42f611cff37b15"
+    }
+  },
+  "input_files": {
+    "input/pages-export.html": "ef639125f24f5d6b802119262cd68717c033a8238b45b5b08c4fc2781f1ac9d3"
+  },
+  "executed_at": "2026-11-29T19:42:20Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "3344af15fc205d0d06bc36991c2ee5b3f1a64a42707febcd877f11477ae1809e",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

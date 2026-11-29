@@ -1,0 +1,139 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-001",
+    "domain": "code-quality",
+    "title": "Code review and refactoring plan for a smell-heavy function",
+    "version": "1.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": []
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/code-review",
+      "code-quality/refactoring"
+    ],
+    "sha256": {
+      "code-quality/code-review": "53e85b3f166355c39ac63722fa184398e4d5804b64e78881bbd2a03c0fa37451",
+      "code-quality/refactoring": "2782ac78cce799a0f567280fb2f1a403152a8be861c1234d88fe9c3d88d503cf"
+    }
+  },
+  "input_files": {
+    "input/process_orders.py": "b659d3a156a105dfc6ff41903d7ea580eba35637bc072266d834cedab81f1efa"
+  },
+  "executed_at": "2026-11-29T19:54:50Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 804,
+      "prompt_tokens": 3613,
+      "total_tokens": 4417
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "0a87ba44d1757854ffa2486622e5a2b86860fca13ed3c0e1620edd6bbb855f4f",
+  "output_sha256": "60fb01d1f7606e343ebd06dbf32d70213ea4fe9e0348a1216d33fa05e823b696",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.9,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 0.94,
+    "anchor_details": [
+      {
+        "id": "C1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The `process` function violates the Single Responsibility Principle by handling multiple concerns: calculating order totals, applying discounts, formatting output, writing to file, and creating backups."
+      },
+      {
+        "id": "C2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The code contains magic numbers (0.25, 0.1, 5) without explanation, making it difficult to understand their business meaning and maintain them if business rules change."
+      },
+      {
+        "id": "C3",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "The code repeatedly uses pairs of values (order ID and total amount) in different contexts without a proper data structure to represent them."
+      },
+      {
+        "id": "C4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The function is responsible for file operations that could be handled by a dedicated utility or service."
+      },
+      {
+        "id": "C5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Create an `Order` class to represent order data. Replace list indices with named attributes. Signature: `class Order: def __init__(self, id, quantity, price, customer_type)`"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "1. **Replace Magic Number with Named Constant** 2. **Extract Function: calculate_order_total** 3. **Extract Function: format_order_output** 4. **Extract Function: write_backup_file** 5. **Extract Function: process_orders** 6. **Introduce Parameter Object**"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Signature: `def calculate_order_total(quantity, price, customer_type):` Signature: `def format_order_output(order_id, total, is_vip):` Signature: `def write_backup_file(orders, file_path):` Signature: `def process_orders(orders, output_file):`"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Findings ## Refactoring plan ## Risks and verification"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "1. **Characterization tests**: Before refactoring, create tests that capture the current behavior by running the function with sample inputs and verifying outputs. 2. **Step-by-step verification**: After each refactoring step, run the tests to ensure no behavior change."
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Replace Magic",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "def process(",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Refactor",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "verif",
+      "critical": false
+    }
+  ]
+}

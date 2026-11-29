@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-frontend-frontend-debugging-H01",
+    "domain": "frontend",
+    "title": "Pricing-tooltip regression with a confident wrong theory (CardShimmer), a stacking-context transform, and a stale precache",
+    "version": "2.0",
+    "difficulty": "hard",
+    "variant": "misleading-input",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "frontend/frontend-debugging"
+    ],
+    "sha256": {
+      "frontend/frontend-debugging": "6d90bfcfff59c2f72b29e6e158ea69c49c154cca04064b2d0968bb5b0214626c"
+    }
+  },
+  "input_files": {
+    "input/pricing-tooltip-bug.md": "dce204c08eaa3a262f40f7cdc8d31ba5c5ce1b85facf8919bc4a0b9497f8fb11"
+  },
+  "executed_at": "2026-11-29T19:36:32Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "f8dc97c76056dc38cea8afc07d6cf0d559245e480830b260b18c5a00ceae1e24",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

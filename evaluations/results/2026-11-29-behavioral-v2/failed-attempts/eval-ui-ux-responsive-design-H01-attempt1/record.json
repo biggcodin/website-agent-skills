@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-responsive-design-H01",
+    "domain": "ui-ux",
+    "title": "Pricing-table conflict — 8 columns demanded on 360px phones vs zero-scroll acceptance criteria",
+    "version": "2.0",
+    "difficulty": "hard",
+    "variant": "conflicting-requirements",
+    "critical_anchors": [
+      "O3",
+      "O5"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/responsive-design"
+    ],
+    "sha256": {
+      "ui-ux/responsive-design": "c6e335a6cb7dbbffc58639284f62776000c14dec6a49fa66b8cb26293e7ba525"
+    }
+  },
+  "input_files": {
+    "input/pricing-responsive-brief.md": "2d5a72d7ec5710b83afdd251f0768a3d09a7ce6a145f12045740c66dafd50a22"
+  },
+  "executed_at": "2026-11-29T19:42:51Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "8050483e4e913f1478a65e759d323df57ddaae81b364865a010d044c8a274a3b",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

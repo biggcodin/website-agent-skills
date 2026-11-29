@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-landing-page-design-001",
+    "domain": "ui-ux",
+    "title": "Restructure a demo-booking landing page with four competing CTAs, jargon features, and invented FAQ questions",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/landing-page-design"
+    ],
+    "sha256": {
+      "ui-ux/landing-page-design": "13b06ed5571a28bc27772606a3b1fac25e6490a3ce8f40387c3abd494acccd09"
+    }
+  },
+  "input_files": {
+    "input/page-copy-deck.md": "1ab683b4e8d2dc492759278dfc7e4a21dbef1a1c732035a1eeeb37a81ca0e9eb"
+  },
+  "executed_at": "2026-11-29T19:42:51Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "003c5798373ba1b803df5d086de088778ac9650b5da447d73b3ddabdff2d4ef5",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

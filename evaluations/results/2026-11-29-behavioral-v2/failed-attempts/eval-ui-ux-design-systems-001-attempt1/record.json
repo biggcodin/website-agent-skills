@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-design-systems-001",
+    "domain": "ui-ux",
+    "title": "Fix an ailing design system with boolean-prop component APIs, value-named tokens, and a semver violation in the release log",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/design-systems"
+    ],
+    "sha256": {
+      "ui-ux/design-systems": "82f609a369b4ef30806cf32d5327c3beb0070723f68f28d4e4a2162bee463e87"
+    }
+  },
+  "input_files": {
+    "input/system-audit.md": "417744e27d4225d9fc44c6afeffc9172edb234a2d910f52036f39f288e18fd32"
+  },
+  "executed_at": "2026-11-29T19:42:36Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "fdcdfb4689629c31a8f91238bffabdc07007135bb553ce2edacc7e3fc69092a9",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

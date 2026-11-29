@@ -1,0 +1,45 @@
+{
+  "scenario": {
+    "id": "eval-agent-engineering-001",
+    "domain": "agent-engineering",
+    "title": "Upgrading an under-specified prompt into a production prompt",
+    "version": "1.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": []
+  },
+  "skills_under_test": {
+    "names": [
+      "agent-engineering/prompt-engineering",
+      "agent-engineering/task-planning"
+    ],
+    "sha256": {
+      "agent-engineering/prompt-engineering": "313747806929a193b137c360232ae1390bf80b78670c7861b31300ae883835a6",
+      "agent-engineering/task-planning": "60297bde41c7f879fd4f39547067032cf3a4f38367ce7ab7309dd89f9f2a98cc"
+    }
+  },
+  "input_files": {
+    "input/vague-prompt.txt": "1e689baede025b666b74bc60d8ff9ad9166bdd11638cd7bb093ebeee2daf05ca"
+  },
+  "executed_at": "2026-11-29T19:34:15Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "98c0d552d5690cc3cdac089a147f769f07bc6ebbc6dc9f5f0d577f867ad6b60d",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

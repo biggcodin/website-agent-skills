@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-dashboard-design-H01",
+    "domain": "ui-ux",
+    "title": "Design an admin dashboard from a brief that only says \"everything at a glance\" with two stakeholders who disagree",
+    "version": "2.0",
+    "difficulty": "hard",
+    "variant": "ambiguous",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/dashboard-design"
+    ],
+    "sha256": {
+      "ui-ux/dashboard-design": "334aeff9d5d28caa09dc587175e5b50c8a44f3229c87a70992df43440ff5012a"
+    }
+  },
+  "input_files": {
+    "input/kickoff-thread.md": "6f4460eb8d5e6da6e547be7d424804435ec737d8d3370bc3d555298231065942"
+  },
+  "executed_at": "2026-11-29T19:41:57Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "45cd079386e5cb479456ef51820ddbf87a55aa04c246c204cd1d1a3aa63aed7c",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

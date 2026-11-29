@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-visual-hierarchy-001",
+    "domain": "ui-ux",
+    "title": "Hierarchy repair of a workspace home with two competing focal points and off-scale spacing",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/visual-hierarchy"
+    ],
+    "sha256": {
+      "ui-ux/visual-hierarchy": "94936990b7bd4877bb5fbe3b661dc5d9ca05c23b716bbaf1c38b58f712188e6b"
+    }
+  },
+  "input_files": {
+    "input/workspace-home.html": "3c32e1330f56b50faf50aae9b9a32ba8575c635b99bdf9bf22a8284281c30e6a"
+  },
+  "executed_at": "2026-11-29T19:43:21Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "2e7e0d82917bce79feccba12a9b001189000923a1eeb251a8409c8195daaf35b",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

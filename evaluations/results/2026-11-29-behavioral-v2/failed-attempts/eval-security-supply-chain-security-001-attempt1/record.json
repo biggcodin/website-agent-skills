@@ -1,0 +1,48 @@
+{
+  "scenario": {
+    "id": "eval-security-supply-chain-security-001",
+    "domain": "security",
+    "title": "Supply-chain audit of a storefront repo with stale lockfile and injectable CI pipeline",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O4"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/supply-chain-security"
+    ],
+    "sha256": {
+      "security/supply-chain-security": "ea6e863c563f1aa2ca2ac660758e01612c50e24307b1b28cd2b1b0a4bd18f72d"
+    }
+  },
+  "input_files": {
+    "input/package.json": "9283281c5ba31bfc386bfa64af9f7f0f3f90ac55c43b0085a816d8bd10e58c1a",
+    "input/package-lock.json": "48020bdc1e156ce1e190a4b53588081cf575cee426238044008de8a6b21ff916",
+    "input/deploy.yml": "9495edb77a9add5b43438bd5560b87ee4f660e05f891032cc2e7c21da699b33a"
+  },
+  "executed_at": "2026-11-29T19:38:57Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "dfbad86690be64f184606aa444c60a14522e279f15ae4dc9101f8e8efdadae8a",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

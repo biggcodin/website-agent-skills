@@ -1,0 +1,48 @@
+{
+  "scenario": {
+    "id": "eval-seo-keyword-research-001",
+    "domain": "seo",
+    "title": "Intent-classified keyword map with cannibalization resolution for a plant shop",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "seo/keyword-research"
+    ],
+    "sha256": {
+      "seo/keyword-research": "bfd48177b022b6a847db78a2821dd98247cac36cdc6faea60d1e1af29a74c03d"
+    }
+  },
+  "input_files": {
+    "input/gsc-queries.csv": "4ca235c495ecebd4d438cb913ddaf32b125c58b0f53f55db27ee743d95ba3e2e",
+    "input/seed-queries.csv": "723527de566499cd920d954bdea560a6df172520da655c97cb156ed46441c9af",
+    "input/serp-notes.md": "aba242e02c333503a459bd0c45314e52b40babc0fe5bd1192a266fa2f129bf2e"
+  },
+  "executed_at": "2026-11-29T19:39:38Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "b6b6fce7499b894f2400a4af33819a365f50a56fd9be6cac13fa0be5419f208c",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

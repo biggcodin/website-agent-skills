@@ -1,0 +1,154 @@
+{
+  "scenario": {
+    "id": "eval-geo-geo-technical-001",
+    "domain": "geo",
+    "title": "Rebuild an AI crawler policy with explicit robots.txt rules, llms.txt draft, and SSR fixes",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "geo/geo-technical"
+    ],
+    "sha256": {
+      "geo/geo-technical": "274d36fde3229177c12f26097fc9e0b80703ebaae36a9f3eb9540b15a73c5445"
+    }
+  },
+  "input_files": {
+    "input/current-robots.txt": "45e7e33c4af947134f19cfd7e6ff8252a4b6143b551693c65ed04ce1ed90008f",
+    "input/js-only-evidence.md": "63449ae98262aa5cab27e2e18003eb303fafe37fb3527adc9783ea87a56a8c6a",
+    "input/policy-request.md": "2b42737bed8f8b1aaace3e0b05c2c6ec8c57af39c82bedc210da12e5b967c04f"
+  },
+  "executed_at": "2026-11-29T20:13:18Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 843,
+      "prompt_tokens": 3842,
+      "total_tokens": 4685
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "59d8b674fadceadf1dc5037acb52fbbb64ebef87698ccd1c9d4beaf42599933b",
+  "output_sha256": "da5c8a5500a20afb89e77fc6f39663b2f532f8241878eae626246cc4b76a2e04",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 0.8,
+    "quality": 1.0,
+    "overall": 0.96,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "OAI-SearchBot, ChatGPT-User, and PerplexityBot are not explicitly mentioned (falls back to *)"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Google-Extended controls Gemini/Vertex grounding use and does not affect Google Search indexing"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Homepage and pricing need server rendering first; the robots.txt comment 'AI crawlers execute JavaScript anyway' is likewise wrong"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "llms.txt is an unproven emerging convention (proposed at llmstxt.org, 2024; engine ingestion is unproven)"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Claude cited the blog because some engines pull from third-party search indexes that robots.txt cannot control"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The replacement block preserves the existing User-agent: * disallows (/private/, /internal-demo/, /search)"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The robots.txt block is syntactically clean with one rule pair per agent, the * group first, no stray directives"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The inventory correctly classifies each agent as training, search-retrieval, or user-initiated"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "llms.txt draft follows the convention shape (H1 site identity, blockquote summary, sectioned links)"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The deliverable respects constraints: written confirmation on Google Search indexing, no cloaking, verification commands"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "# Plainsignal",
+      "critical": false
+    },
+    {
+      "type": "contains_all",
+      "ok": false,
+      "detail": "missing: ['grep -c']",
+      "critical": false
+    }
+  ]
+}

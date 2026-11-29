@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-ux-research-001",
+    "domain": "ui-ux",
+    "title": "Repairing a biased research request — leading script, insider recruiting, undersized survey",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O3",
+      "O4"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/ux-research"
+    ],
+    "sha256": {
+      "ui-ux/ux-research": "e0563d93b728afad63fc8b15167020205817f102993cbc24577ec2a323096aa4"
+    }
+  },
+  "input_files": {
+    "input/research-request-pack.md": "f1b45d980650196662fc8419fbb477e026d413f6c60550f8ddfa8eb86a64516d"
+  },
+  "executed_at": "2026-11-29T20:42:46Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 678,
+      "prompt_tokens": 3170,
+      "total_tokens": 3848
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "bdbdd1eb9d43889efa1af1ec9c2979500ba6b5b27bc8019bcd826f9f8841db8c",
+  "output_sha256": "4ac3debda4a78a056731fee5917f46a8d07a2469ceea9d4103729247a6f3c873",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.9167,
+    "format": 1.0,
+    "quality": 0.75,
+    "overall": 0.9,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Participant confused by ingredient parsing: \"Why did it split '1 cup flour' into three separate ingredients?\""
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Pilot note: \"walk me through the last time\" worked better than \"how would you do this\" as it prompts actual past behavior rather than hypotheticals."
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Insider/founder-friend recruiting: Excluded as team members and their friends don't represent target users and introduce bias."
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "N=30 survey: Cannot support \"users love it\" as survey conclusions need ≥100 directional responses for meaningful data"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Research question: \"Can first-time importers successfully import a recipe from a blog URL without assistance, and where does the process break?\""
+      },
+      {
+        "id": "O6",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Budget tier: Budget = 0 → guerrilla mode: community intercepts, sessions under 10 minutes, skip recording, screener still applies"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Removed all jargon like \"workflow\" and \"navigation.\" and \"Walk me through the last time you imported a recipe\" prompts actual past behavior."
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Weekly import prevalence question: Should be answered by querying existing analytics event `recipe_import_completed` rather than research"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Rejections cite the skill's thresholds: survey needs ≥100, insider recruiting introduces bias, existing analytics should be used"
+      },
+      {
+        "id": "Q4",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "no corresponding passage found"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "line_length_between",
+      "ok": true,
+      "detail": "length=123, expected [30,140]",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=7, expected [2,1000000000]",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "5 per round",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "recipe_import_completed",
+      "critical": false
+    }
+  ]
+}

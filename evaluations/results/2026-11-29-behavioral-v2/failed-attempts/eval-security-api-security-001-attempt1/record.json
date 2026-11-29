@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-security-api-security-001",
+    "domain": "security",
+    "title": "API audit of the orders service — unauthenticated legacy v1 route, BOLA, mass assignment, uncapped pagination",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/api-security"
+    ],
+    "sha256": {
+      "security/api-security": "a0c116819d6a36c6c22e66ceae644bf4fb221c7f9b17f70f6bd8bd399099cc4d"
+    }
+  },
+  "input_files": {
+    "input/routes.js": "e7181ae6b2b859c21abc4eca5324b2d96daf6353e366811a41f61df62609b85d"
+  },
+  "executed_at": "2026-11-29T19:38:11Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "b7eb5a27e649b11cee631552d6ae36fda85a90baa21cd684bcbe38647e91a734",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

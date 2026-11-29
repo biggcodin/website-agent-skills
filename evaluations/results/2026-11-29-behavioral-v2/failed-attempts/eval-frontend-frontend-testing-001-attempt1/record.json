@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-frontend-frontend-testing-001",
+    "domain": "frontend",
+    "title": "Rewriting a cart-drawer suite that queries by class, module-mocks its own API, and tours checkout in jsdom",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "frontend/frontend-testing"
+    ],
+    "sha256": {
+      "frontend/frontend-testing": "aa83cbbb63e5fb1870a9b2a4f684a3c1ef197b38c92e5d8b6327b34af2b00196"
+    }
+  },
+  "input_files": {
+    "input/CartDrawer.test.tsx": "c846fb0ccee293813d9186ba28c5a182a5a83a90658039a2ff6c8575a95fee7d"
+  },
+  "executed_at": "2026-11-29T19:36:35Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "3b3e6ad26ed20c88a29acaa89f02d96c8d287283dbb5c87e4680c53b114bdedc",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

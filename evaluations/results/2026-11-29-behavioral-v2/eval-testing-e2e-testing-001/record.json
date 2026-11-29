@@ -1,0 +1,153 @@
+{
+  "scenario": {
+    "id": "eval-testing-e2e-testing-001",
+    "domain": "testing",
+    "title": "Fixing the flaky checkout E2E test with sleeps, brittle selectors, and retry inflation",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O5"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "testing/e2e-testing"
+    ],
+    "sha256": {
+      "testing/e2e-testing": "0e4956b2178e0cf52f0a4701f66a663615810f37a38f8809a4d48d06ae097c06"
+    }
+  },
+  "input_files": {
+    "input/checkout.spec.ts": "b18deb217046d87cd888bdae1a6c9e1a35cc1ec19324108e655ad85f1d47908d",
+    "input/flake-report.md": "60088ddfff2346850679cba22acab47175575549d59e079be7fad163f84ba956"
+  },
+  "executed_at": "2026-11-29T19:40:43Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1476,
+      "prompt_tokens": 2496,
+      "total_tokens": 3972
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "5146b93fdbb7a3b7ffe3b4bdfa2b7aa69a66fd9dd6acacab769f2956a5bf43b8",
+  "output_sha256": "750a06ea1af4f0eec8119deba27de46fbaef1f1925e50c7230fcc8f70e804bf6",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 0.875,
+    "overall": 0.975,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Using arbitrary sleep (waitForTimeout 3000) | Rule violation: \"Wait for state, never for time. Replace every arbitrary sleep with a condition.\""
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Using nth-child selector (div:nth-child(4)) | Rule violation: \"Never use generated CSS/XPath paths or nth-child chains.\""
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Using a shared team account (qa-bot@shop.example) for all tests | Rule violation: \"Set up data explicitly. Create test data through the API or a seeding script — not by clicking through the UI. Names unique per run so parallel runs never collide.\""
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Creating test user by clicking through signup UI | Rule violation: \"Set up data explicitly. Create test data through the API or a seeding script — not by clicking through the UI.\""
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Asserting on element that might be in transition state | Rule violation: \"Is the assertion made on state that transitions (loading → loaded)?\""
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Retry setting: Reduce from 5 to 2 retries with justification: The current high retry count (5) masks the underlying issues rather than fixing them."
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The fixed test is complete and runnable in principle (no placeholders), with one behavior per flow step and assertions on what the user observes"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The diagnosis follows the checklist order and separates confirmed cause from secondary risk using the report's evidence"
+      },
+      {
+        "id": "Q3",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Browser matrix cites the analytics percentages and maps tiers to run frequency (PR vs nightly) exactly as the skill prescribes"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "No defects invented beyond the inputs, and no planted defect is silently dropped"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=9, expected [2,1000000000]",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "runId",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=2, expected [0,2]",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=911, expected [300,1500]",
+      "critical": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-frontend-component-architecture-001",
+    "domain": "frontend",
+    "title": "Refactoring a boolean-explosion summary panel with drilled props, index keys, and misplaced error boundaries",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "frontend/component-architecture"
+    ],
+    "sha256": {
+      "frontend/component-architecture": "191c62b3b9443e8216bebf679e42831a680983ee9ca7f5b7101257afc758be31"
+    }
+  },
+  "input_files": {
+    "input/OrderSummaryPanel.tsx": "90cbad12c0dfa874caa5f5541345ebb4a0abc6f5e1416196ee7be04492b9190b"
+  },
+  "executed_at": "2026-11-29T19:36:09Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "2f5ada7ba72e351070bb4477a1fc54d9ef105538b988ed89a6b5613783291623",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

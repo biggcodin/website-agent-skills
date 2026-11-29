@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-refactoring-001",
+    "domain": "code-quality",
+    "title": "Safe refactoring plan for an untested shipping module before adding a new carrier",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O4",
+      "O5"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/refactoring"
+    ],
+    "sha256": {
+      "code-quality/refactoring": "2782ac78cce799a0f567280fb2f1a403152a8be861c1234d88fe9c3d88d503cf"
+    }
+  },
+  "input_files": {
+    "input/shipping.py": "93cfcbf5b2dfdaa0abda21b7ff0a097b38a575e1337ab22402b0e7d3b9e46365"
+  },
+  "executed_at": "2026-11-29T19:35:46Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "2eb6c289c3e2c4e34ac500685112ac31a725f43409bc80fa0da0a3a4ffdde5c0",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

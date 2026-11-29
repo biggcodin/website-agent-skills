@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-color-systems-001",
+    "domain": "ui-ux",
+    "title": "Contrast audit and rebuild of a palette shipped with zero contrast math and an inverted dark theme",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/color-systems"
+    ],
+    "sha256": {
+      "ui-ux/color-systems": "cef5894c091f6b0d5aba7c9b52959005c0b889cbedd9ae2709f1867bcdf9ce3a"
+    }
+  },
+  "input_files": {
+    "input/tokens.css": "0b4b2096285d61e4797cd2f476a89e08e0dc3aaf874f44f61132451e3a82d3b7",
+    "input/usage-report.md": "7740a4c74a7b7c901f98d784eb536ffa572cc06d2f14b2cb37e18cff141bc3fc"
+  },
+  "executed_at": "2026-11-29T19:42:20Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "1088ce5432734855332eb971d16dc7619f1c38f362c3293b761082fa39c8dcee",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

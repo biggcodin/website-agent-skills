@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-performance-asset-optimization-001",
+    "domain": "performance",
+    "title": "Asset pipeline audit of a landing page whose 4.2 MB LCP hero is lazy-loaded",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O4"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "performance/asset-optimization"
+    ],
+    "sha256": {
+      "performance/asset-optimization": "55dd0a7ef35bf6943b523405608cd104e529335cd1ae954edda00d998229aef9"
+    }
+  },
+  "input_files": {
+    "input/landing.html": "8d3168f1f25ba11b9be4d8b0f3711f21c340633f02b34c5b29ab0f852a12f1ef",
+    "input/transfer-inventory.md": "dd5dba49d12063e7dfc96ddc641f3dd489b060c931c34192c5b8c93e47b4cd60"
+  },
+  "executed_at": "2026-11-29T19:37:33Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "5593046395f61b88dd65587c9be3d70c3f0bb508ca1d3a4ed6fb3aed40a43a8d",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-agent-engineering-agent-evaluation-001",
+    "domain": "agent-engineering",
+    "title": "Audit of an evaluation that scored from memory, dropped its negative tasks, and shipped a single-case fix",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "agent-engineering/agent-evaluation"
+    ],
+    "sha256": {
+      "agent-engineering/agent-evaluation": "cfd04eb345fdc22c4cb32d11a28365a17ad4ded33566bbca5daf20c2d5efcdc9"
+    }
+  },
+  "input_files": {
+    "input/eval-notes.md": "054805c75b1f1a7f78e788b003c9eadfb6413a9a2c22f1c3f3c11223834f8d73"
+  },
+  "executed_at": "2026-11-29T19:34:30Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "15f7814896edbe1fcd4fadbcc752dee1ad1c05844b9e9b0df96f65e2f30cb412",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

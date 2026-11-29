@@ -1,0 +1,153 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-code-review-001",
+    "domain": "code-quality",
+    "title": "Review of a 920-line bulk-refund PR with SQL interpolation, an off-by-one loop and no tests",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/code-review"
+    ],
+    "sha256": {
+      "code-quality/code-review": "53e85b3f166355c39ac63722fa184398e4d5804b64e78881bbd2a03c0fa37451"
+    }
+  },
+  "input_files": {
+    "input/pr-4119-description.md": "4973d9d9e0b82cb45443d50ee20f28d7931759e0bc3fc686b1e631c6b70fe227",
+    "input/pr-4119.diff": "da3117df8df2a2c74a179b7471645bda5c35510bf4be5bc3461d14a6800176b3"
+  },
+  "executed_at": "2026-11-29T20:01:01Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 429,
+      "prompt_tokens": 2632,
+      "total_tokens": 3061
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "fc30b886f2fea7d3004e1a5a2f789b228c8c361d819a4a3f438968f9e370a904",
+  "output_sha256": "9f4bccad9f42c53f02fc280803ec070b169c659a1bbda0846bea88c66cb0de39",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Fail",
+  "scores": {
+    "anchor": 0.5833,
+    "format": 0.8,
+    "quality": 0.75,
+    "overall": 0.66,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "SQL injection vulnerability in dynamic query construction — use parameterized queries instead of string formatting for status and id."
+      },
+      {
+        "id": "O2",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Loop excludes last element in refund_ids list (range goes to len-1) — change to include all items."
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "No authentication beyond login_required — verify user has permission to perform bulk refunds."
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "No tests present for the new bulk refund functionality. The existing refund test suite passes but does not cover the new bulk refund functionality."
+      },
+      {
+        "id": "O5",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "no corresponding passage found"
+      },
+      {
+        "id": "O6",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "no corresponding passage found"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Blocker — payments/refunds.py:14-22 — SQL injection vulnerability in dynamic query construction — use parameterized queries instead of string formatting for status and id."
+      },
+      {
+        "id": "Q2",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Blocker — payments/refunds.py:23-25 — Missing transaction isolation — concurrent bulk refunds could cause race conditions with partial refund amount recalculation — wrap in database transaction."
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Blocker — payments/refunds.py:14-22 — SQL injection vulnerability in dynamic query construction — use parameterized queries instead of string formatting for status and id."
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The existing refund test suite passes but does not cover the new bulk refund functionality. The refund.partial branch logic is untested, which is concerning given the amount recalculation logic."
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['request-changes']",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=9, expected [4,25]",
+      "critical": false
+    },
+    {
+      "type": "contains_all",
+      "ok": false,
+      "detail": "missing: ['UPDATE refunds', 'range(len(refund_ids) - 1)']",
+      "critical": true
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=303, expected [260,950]",
+      "critical": false
+    }
+  ]
+}

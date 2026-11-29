@@ -1,0 +1,23 @@
+{
+  "name": "storefront-web",
+  "version": "3.9.2",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "moment-business-days": "^1.5.0",
+    "image-sharp-magic": "^3.2.1",
+    "old-soap-client": "^1.4.0",
+    "lodash.merge": "^4.17.21",
+    "string-left-pad": "^1.0.3",
+    "fancy-widgets": "latest"
+  },
+  "devDependencies": {
+    "test-data-factory": "^0.9.0",
+    "eslint": "^8.57.0"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-geo-geo-content-001",
+    "domain": "geo",
+    "title": "Rewrite an unsourced slotting guide into claim-evidence passages with provenance",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O2",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "geo/geo-content"
+    ],
+    "sha256": {
+      "geo/geo-content": "9e87a8156c4b35802289f2b328423decd5d13edb75819147f1a24bd6bbd84614"
+    }
+  },
+  "input_files": {
+    "input/slotting-draft.md": "841433b4d703fd4c51da77046d5141956757884800ceb15579cbfae2dcb127c3"
+  },
+  "executed_at": "2026-11-29T19:37:03Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "7c540834a0286ee4660e2a3c24d58a489ecd652ecfc2e40d7489771c7dac3881",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

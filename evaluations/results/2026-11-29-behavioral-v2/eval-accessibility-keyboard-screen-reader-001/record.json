@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-accessibility-keyboard-screen-reader-001",
+    "domain": "accessibility",
+    "title": "Fix six keyboard and screen reader bugs from a manual QA bug list",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O2",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "accessibility/keyboard-screen-reader"
+    ],
+    "sha256": {
+      "accessibility/keyboard-screen-reader": "ac9f27ba9fb43b3a91d2fd4727ad455445406bfd1641e1bd5d4051570da552de"
+    }
+  },
+  "input_files": {
+    "input/bug-reports.md": "466be48adf3cfa886530c20f828ab3685bc6299d525375967cf6e35693b70905"
+  },
+  "executed_at": "2026-11-29T19:33:36Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1173,
+      "prompt_tokens": 3113,
+      "total_tokens": 4286
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "093cf1e4daed921a1cd71f557002abdc05fd7aac07cbfdaae364f299717d3c6a",
+  "output_sha256": "d655d3d49e8e5506ba1601e98a142bdd447396c35c10bfe264b6825933e7f4e7",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 0.875,
+    "overall": 0.975,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Replace global focus reset with visible focus indicators: /* Replace with: */ :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Implement focus trap for dialog: if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); } else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Add persistent live region: <div id=\"settings-status\" role=\"status\" aria-live=\"polite\" style=\"visibility: hidden;\"></div>"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Add accessible name to preview button: <button type=\"button\" class=\"icon-btn preview\" aria-label=\"Preview changes\">"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Remove custom tabindex values and adjust sticky toolbar: /* Remove tabindex attributes from quick link tiles */ <div class=\"quick-link\">Link 1</div>"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Add skip link as first focusable element: <a href=\"#main-settings\" class=\"skip-link\">Skip to main settings</a>"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Every logged bug is addressed exactly as reported: BUG-311 through BUG-316 each have specific findings and corresponding fixes."
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Fixes use the skill's canonical solutions: :focus-visible not bare outline removal, trap + restore or native dialog, persistent status region replaced in place, skip link first."
+      },
+      {
+        "id": "Q3",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Re-test plan is executable keyboard-only: 'Reload page, press Tab from address bar - first stop must be skip link, activate it, focus moves to #main-settings'"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "SC mapping is correct per bug: 'BUG-311: No visible focus indicators in settings area violates WCAG 2.2 SC 2.4.7 (Focus Visible)'"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['keydown', 'focus()']",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Escape",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "skip link",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=161, expected [40,200]",
+      "critical": false
+    }
+  ]
+}

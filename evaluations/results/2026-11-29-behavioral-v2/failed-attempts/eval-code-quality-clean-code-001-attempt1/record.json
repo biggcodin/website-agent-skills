@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-clean-code-001",
+    "domain": "code-quality",
+    "title": "Clean-up of a CRM sync script with vague names, a bare except, dead code and 4-level nesting",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/clean-code"
+    ],
+    "sha256": {
+      "code-quality/clean-code": "27fdb38791bea7e012ebaaa04f5e25491749bee5deb96e48994244c61c165e29"
+    }
+  },
+  "input_files": {
+    "input/sync_subscriptions.py": "6248ec510a4e896a496c849bd07fc07ebb6949dc7e89c8a3ff3492575f3bec57"
+  },
+  "executed_at": "2026-11-29T19:35:19Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "bb408a2310414d44090408e0ce883b334ffb0940679d5cd060e2609bdb0bf685",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

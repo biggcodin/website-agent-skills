@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-design-patterns-001",
+    "domain": "code-quality",
+    "title": "Pattern audit of a notification module with a noise factory, 2-field builder and Singleton config",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/design-patterns"
+    ],
+    "sha256": {
+      "code-quality/design-patterns": "781712cacec91ea9c2847b03acf68164e163473b953773c29447e62156c925c8"
+    }
+  },
+  "input_files": {
+    "input/notification_service.py": "842c74808c1ea02533f203564e3cfc5846eb220582c596b64b6fd5438380d444"
+  },
+  "executed_at": "2026-11-29T19:35:34Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "40680546feed6822e82542866cb210254e346166a95a83b726c9169352a0eba4",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

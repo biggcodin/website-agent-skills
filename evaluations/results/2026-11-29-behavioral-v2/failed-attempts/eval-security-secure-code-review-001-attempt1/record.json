@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "id": "eval-security-secure-code-review-001",
+    "domain": "security",
+    "title": "Security review of PR #412 — export router mounted before auth middleware, SQLi, fail-open role check",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/secure-code-review"
+    ],
+    "sha256": {
+      "security/secure-code-review": "b74b792faf1d4fe9c2ebb7e14f9a41fd985c8dd275df99eb96b0d5066c260c04"
+    }
+  },
+  "input_files": {
+    "input/pr-412.diff": "6d83348fb0a80290c1d3301d3298942a37df39e6d4bd72e282d86cffe2bde60b",
+    "input/pr-context.md": "2ffa2ac2ec8acd521cd5f36928f1f4c12f05e0fdbce6cec262a7d8f3a2a929bc"
+  },
+  "executed_at": "2026-11-29T19:38:37Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "d4eeb949f70998d2056b61e493602a27dac91e7630868a38f1519bbd499a7350",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

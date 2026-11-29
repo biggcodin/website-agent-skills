@@ -1,0 +1,45 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-001",
+    "domain": "code-quality",
+    "title": "Code review and refactoring plan for a smell-heavy function",
+    "version": "1.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": []
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/code-review",
+      "code-quality/refactoring"
+    ],
+    "sha256": {
+      "code-quality/code-review": "53e85b3f166355c39ac63722fa184398e4d5804b64e78881bbd2a03c0fa37451",
+      "code-quality/refactoring": "2782ac78cce799a0f567280fb2f1a403152a8be861c1234d88fe9c3d88d503cf"
+    }
+  },
+  "input_files": {
+    "input/process_orders.py": "b659d3a156a105dfc6ff41903d7ea580eba35637bc072266d834cedab81f1efa"
+  },
+  "executed_at": "2026-11-29T19:35:16Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "0a87ba44d1757854ffa2486622e5a2b86860fca13ed3c0e1620edd6bbb855f4f",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

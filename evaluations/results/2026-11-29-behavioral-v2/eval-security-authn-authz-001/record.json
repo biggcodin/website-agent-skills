@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-security-authn-authz-001",
+    "domain": "security",
+    "title": "AuthN/AuthZ review of a homemade session module — MD5 passwords, alg:none JWT, session fixation, MFA bypass",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/authn-authz"
+    ],
+    "sha256": {
+      "security/authn-authz": "5cb0032901818a06c45c78e70580f8e093b5561425c236f0f64162152a8e452c"
+    }
+  },
+  "input_files": {
+    "input/auth.py": "347d15c7646eb6f72419b361ad7b2d7ff0cf004cf6a0f512120fe16073ee2e2a"
+  },
+  "executed_at": "2026-11-29T20:21:33Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1137,
+      "prompt_tokens": 3780,
+      "total_tokens": 4917
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "02b740c42c0d1a4ae70f1c1466968bb583ba8ec355600f3c5cf19ca07b88371d",
+  "output_sha256": "fb33d65186b8c031ca074a2fd55e966c34b7935eac182be8603c86da2b0b35b7",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.9167,
+    "format": 0.8,
+    "quality": 1.0,
+    "overall": 0.91,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "`hash_password()` uses MD5 with no salt. `verify_password()` compares against this hash."
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Not implemented. JWT decode accepts \"HS256\", \"RS256\", and \"none\" algorithms."
+      },
+      {
+        "id": "O3",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Sessions stored in-memory with no idle timeout, 30-day TTL. Cookies lack `Secure`, `HttpOnly`, and proper `SameSite`."
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "resp.set_cookie(\"sid\", sid, secure=True, httponly=True, samesite='Lax', max_age=SESSION_TTL_DAYS*24*3600)"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "SMS OTP only for admin roles. No rate limiting on MFA attempts. \"Remember device\" cookie lacks security flags."
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Tokens generated with MD5, stored in plaintext. No single-use enforcement."
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Signup flow: Not implemented in provided code. Verdict: Not covered. Login flow: Pre-auth session issued → password verification → session updated with user ID. Verdict: Finding (see below)."
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Revocation strategy: Not implemented. No token blacklist or invalidation mechanism."
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Replace with argon2id or bcrypt. Implement short-lived access tokens with refresh tokens and a revocation list."
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Severity ratings match the skill's table; no live-credential testing or production-session handling proposed."
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Algorithm pinning",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=2, expected [1,30]",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "argon2",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": false,
+      "detail": "count=0, expected [1,20]",
+      "critical": false
+    }
+  ]
+}

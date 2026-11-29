@@ -1,0 +1,147 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-software-architecture-001",
+    "domain": "code-quality",
+    "title": "Architecture evaluation of a storefront whose domain imports Stripe and whose hub module has 9 importers",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O5"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/software-architecture"
+    ],
+    "sha256": {
+      "code-quality/software-architecture": "586ec25d8f7f7fd3cafb9881f89a637f906a2dae10c54d14e17bc03d8ab2cf5b"
+    }
+  },
+  "input_files": {
+    "input/module-map.md": "4e03bde0461d981fdcea1d1e9b6a2fdb5bc8c574fa0c09b9b13536b56fa34fcf",
+    "input/quarter-change-log.md": "5c274979f005fb7d3701009a9561468d486aa9d9eeb9ca4b305e2d4c5b61a595"
+  },
+  "executed_at": "2026-11-29T20:02:39Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1081,
+      "prompt_tokens": 2802,
+      "total_tokens": 3883
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "76bc75837018f5b152bc0c0ffeeade3a988a70c8803b3e4a9a82972e472549f9",
+  "output_sha256": "f50192ba7b2554ad7e01819b43c1828eec62b5d6ca26bac9c8b3d108056ddf5e",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.9,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 0.94,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "`domain/billing/invoice.py` → `stripe_sdk`, `sqlalchemy` (infra/db), `infra/payments.refunder` - **VIOLATION**: Domain layer importing infrastructure directly."
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "`billing/reports.py` (9 importers, ≥ 8 boundary-review threshold)"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "`infra/notifications` (3 unrelated change reasons → split by responsibility)"
+      },
+      {
+        "id": "O4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Features F1 (promo codes, 7 modules) and F5 (guest checkout, 8 modules) each touched 5+ modules"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Fitness functions are concrete CI checks (linter rule text, budget numbers, contract-test targets)"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "1. `domain/billing/invoice.py` → `stripe_sdk`, `sqlalchemy` (infra/db), `infra/payments.refunder` - **VIOLATION**: Domain layer importing infrastructure directly."
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "`billing/reports.py` (9 importers, ≥ 8 boundary-review threshold)"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Status     accepted (2026-01-31)\n## Context    Domain/billing directly imports stripe_sdk and infra dependencies"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "1. **Dependency direction rule**\n   - **CI check**: Import linter rule forbidding `domain → infra` imports."
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=5, expected [3,40]",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Import linter",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=660, expected [350,1150]",
+      "critical": false
+    }
+  ]
+}

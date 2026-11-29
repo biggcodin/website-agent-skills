@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-frontend-semantic-html-001",
+    "domain": "frontend",
+    "title": "Converting a div-soup landing template with fake buttons, skipped headings, and unlabeled inputs",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "frontend/semantic-html"
+    ],
+    "sha256": {
+      "frontend/semantic-html": "1d6c689c50f23bfd5a37cd2480a0265dc97b9bc3c23e0fc15fd2ed138e1e6180"
+    }
+  },
+  "input_files": {
+    "input/landing-page.html": "6fe387867f702a7c2992a642b9cb20d49e8479815bc3d334c584b2e9e6a11e5f"
+  },
+  "executed_at": "2026-11-29T19:36:40Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "2e073262a69abaf1c4333332f83f41d3dfb2fb9d42630e9d81d2711c34ced70b",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

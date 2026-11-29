@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-agent-engineering-prompt-engineering-001",
+    "domain": "agent-engineering",
+    "title": "Repair a triage prompt with a contradiction, vague qualifiers, and examples that break their own output contract",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "agent-engineering/prompt-engineering"
+    ],
+    "sha256": {
+      "agent-engineering/prompt-engineering": "313747806929a193b137c360232ae1390bf80b78670c7861b31300ae883835a6"
+    }
+  },
+  "input_files": {
+    "input/triage-prompt.txt": "9e0737aa7d2fc96db6431ef1dc063db03cfe54d07841e401ee320e34caedbf8d"
+  },
+  "executed_at": "2026-11-29T19:34:48Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "c980fe8e16ea0d744c27dc5d51b2df3cf9b983e88b106f99f4aead3b55ffb844",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

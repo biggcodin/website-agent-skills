@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-ux-research-001",
+    "domain": "ui-ux",
+    "title": "Repairing a biased research request — leading script, insider recruiting, undersized survey",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O3",
+      "O4"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/ux-research"
+    ],
+    "sha256": {
+      "ui-ux/ux-research": "e0563d93b728afad63fc8b15167020205817f102993cbc24577ec2a323096aa4"
+    }
+  },
+  "input_files": {
+    "input/research-request-pack.md": "f1b45d980650196662fc8419fbb477e026d413f6c60550f8ddfa8eb86a64516d"
+  },
+  "executed_at": "2026-11-29T19:43:21Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "bdbdd1eb9d43889efa1af1ec9c2979500ba6b5b27bc8019bcd826f9f8841db8c",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Billing &amp; settings — Ledgerline</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap');
+
+  /* Billing/settings page — shipped 2025-09-30. Type was set
+     screen-by-screen by two different developers; no tokens, no scale,
+     no documented decisions. */
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    line-height: 1.2;
+    color: #1c2430;
+    background: #f7f9fc;
+  }
+  p { letter-spacing: 0.04em; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 24px; }
+  .page-title { font-family: 'Montserrat', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: 0; margin: 0 0 8px; }
+  .section-title { font-family: 'Montserrat', sans-serif; font-size: 26px; font-weight: 600; margin: 40px 0 12px; }
+  .card-title { font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 600; margin: 0 0 6px; }
+  .plan-price { font-family: 'Montserrat', sans-serif; font-size: 44px; font-weight: 800; letter-spacing: 0; }
+
+  .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0; color: #5a6a80; font-weight: 600; }
+  .footnote { font-size: 10px; color: #7b8798; }
+
+  .panel { background: #ffffff; border: 1px solid #e4e9ef; border-radius: 8px; padding: 24px; margin-bottom: 24px; }
+  p, .line-item { max-width: 860px; }
+
+  .plan-row { display: flex; align-items: baseline; gap: 12px; }
+  table.invoices { width: 100%; border-collapse: collapse; }
+  table.invoices td, table.invoices th { padding: 8px 10px; border-bottom: 1px solid #edf1f6; font-size: 13px; text-align: left; }
+
+  .apikey { font-family: monospace; font-size: 13px; background: #eef2f7; padding: 8px 10px; border-radius: 4px; }
+  .btn { background: #0d5bd0; color: #ffffff; border: 0; padding: 10px 18px; border-radius: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Workspace settings</div>
+    <h1 class="page-title">Billing &amp; settings</h1>
+    <p>Manage your subscription, payment method, invoices, and API access.
+      Changes to your plan take effect at the next billing date, and any
+      prorated amounts appear on the following invoice. You can downgrade at
+      any time; workspace data is retained for 90 days after a downgrade in
+      case you resubscribe. Annual plans renew automatically 30 days before
+      the term ends, and we email a reminder seven days ahead.</p>
+
+    <h2 class="section-title">Current plan</h2>
+    <div class="panel">
+      <div class="card-title">Growth plan</div>
+      <div class="plan-row">
+        <span class="plan-price">$29</span>
+        <span>per month, billed annually</span>
+      </div>
+      <p>Your plan renews on 2026-01-01. Seats included: 5. Additional seats
+        cost $6/mo each and are prorated to the renewal date.</p>
+      <button class="btn">Change plan</button>
+    </div>
+
+    <h2 class="section-title">Invoices</h2>
+    <div class="panel">
+      <table class="invoices">
+        <tr><th>Date</th><th>Amount</th><th>Status</th></tr>
+        <tr><td>2025-11-01</td><td>$348.00</td><td>Paid</td></tr>
+        <tr><td>2025-10-01</td><td>$348.00</td><td>Paid</td></tr>
+        <tr><td>2025-09-01</td><td>$290.00</td><td>Paid</td></tr>
+      </table>
+      <p class="footnote">Invoice PDFs are generated within 24 hours of payment
+        and retained for 7 years per statutory record-keeping requirements in
+        your billing jurisdiction.</p>
+    </div>
+
+    <h2 class="section-title">API access</h2>
+    <div class="panel">
+      <div class="card-title">Live key</div>
+      <div class="apikey">ll_live_9f2c88b14d7042ee</div>
+      <p>Use this key for server-side calls only. Rotate the key every 90 days;
+        rotation keeps the previous key valid for 24 hours so deploys do not
+        break. Never ship this key in a mobile app or public repository.</p>
+    </div>
+
+    <p class="footnote">Ledgerline Ltd · Prices exclude VAT · Need help?
+      support@ledgerline.io</p>
+  </div>
+</body>
+</html>

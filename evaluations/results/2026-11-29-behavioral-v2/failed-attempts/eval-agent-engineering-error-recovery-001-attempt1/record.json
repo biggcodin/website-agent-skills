@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-agent-engineering-error-recovery-001",
+    "domain": "agent-engineering",
+    "title": "Failure report for an export run that retried blindly, deleted a verified artifact, and declared total success",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "agent-engineering/error-recovery"
+    ],
+    "sha256": {
+      "agent-engineering/error-recovery": "d55408e29be989840c0b4f923af2f7fe3cf333f5c2665d4b64469f9bf3b7f033"
+    }
+  },
+  "input_files": {
+    "input/export-incident.md": "44ce2adbe407e82c924fbd9fbd7c28436d35f08a1e641c6455e48759d19cc880"
+  },
+  "executed_at": "2026-11-29T19:34:45Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "0accf36ef73291273d0cf7e66d0b599f87435fcc4781c6efd7f094176af583ea",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-responsive-design-001",
+    "domain": "ui-ux",
+    "title": "Responsive remediation of a pricing page failing the mobile failure-pattern sweep",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/responsive-design"
+    ],
+    "sha256": {
+      "ui-ux/responsive-design": "c6e335a6cb7dbbffc58639284f62776000c14dec6a49fa66b8cb26293e7ba525"
+    }
+  },
+  "input_files": {
+    "input/pricing-page.html": "4d29d0fc09ac80f63442e74203105fb8bc5b4e5c3eda9ac237876f5cce237d32"
+  },
+  "executed_at": "2026-11-29T20:37:33Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 958,
+      "prompt_tokens": 5415,
+      "total_tokens": 6373
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "01a656e0bb6512dbe7ec531961c960095951a1ee7b2c43c1c23f9bcee55a2485",
+  "output_sha256": "65f1b8cfa8efc648c435aa54744771c7500009d58d19c34114b02565742a3faf",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.8333,
+    "format": 1.0,
+    "quality": 0.875,
+    "overall": 0.875,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Offending CSS: `.compare-table { min-width: 980px; }` - Failure pattern: Horizontal scroll - Fix: Wrap table in `.compare-wrap { overflow-x: auto; }`"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Hover-only tooltip inaccessible on touch - Offending CSS: `.help-trigger:hover .help-pop { display: block; }` - Failure pattern: Hover-gated content"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Insufficient touch targets on chips - Offending CSS: `.chip { padding: 3px 8px; margin-right: 4px; margin-bottom: 4px; }` - Fix: `.chip { padding: 8px 16px; margin-right: 8px; margin-bottom: 8px; }`"
+      },
+      {
+        "id": "O4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Fixed font sizes without fluid scaling - Offending CSS: Multiple fixed font-size declarations across breakpoints - Fix: Replace all font-size with clamp() functions"
+      },
+      {
+        "id": "O5",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Table squished at mobile widths - Offending CSS: `.compare-table { width: 100%; }` - Failure pattern: Squished tables - Fix: Wrap in `.compare-wrap { overflow-x: auto; }`"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Fixed-width media causing horizontal scroll - Offending CSS: `.hero-img { width: 1180px; }` - Failure pattern: Horizontal scroll - Fix: `.hero-img { max-width: 100%; height: auto; }`"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Every fix names the selector and concrete values; no advice like 'make it responsive' without numbers"
+      },
+      {
+        "id": "Q2",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Breakpoints: - 480 px: Cards switch from single column to 2-column grid (content breaks when third card wraps) - 720 px: Cards switch to 3-column grid (content breaks when all cards fit side-by-side)"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Sweep table covers all five widths 320/375/768/1024/1440 and each seeded defect is mapped to the correct failure pattern"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Scoped to the provided page: no invented defects, no gratuitous page rewrite"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['pointer: coarse', 'focus-within']",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "44×",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=5, expected [1,20]",
+      "critical": false
+    }
+  ]
+}

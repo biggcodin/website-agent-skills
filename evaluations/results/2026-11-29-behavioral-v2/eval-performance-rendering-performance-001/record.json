@@ -1,0 +1,153 @@
+{
+  "scenario": {
+    "id": "eval-performance-rendering-performance-001",
+    "domain": "performance",
+    "title": "Main-thread fixes for a dashboard with forced reflows, a 5,000-row table, and 1.9 s hydration",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "performance/rendering-performance"
+    ],
+    "sha256": {
+      "performance/rendering-performance": "294c3911f68ffad13c4a957de2937d966b8c51cea7fc2fa83a5c6ac8f8d3aa40"
+    }
+  },
+  "input_files": {
+    "input/trace-findings.md": "dee8b61bd47301e8a2778274b1e5621d01ae3f4b601655176e17881b00e3979a",
+    "input/dashboard-code.js": "39bd79f54c23fb0fbcedee22bd810370a980e9626870d8d21128a77bb2600b87"
+  },
+  "executed_at": "2026-11-29T20:16:28Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1284,
+      "prompt_tokens": 3045,
+      "total_tokens": 4329
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "1ed56ee3ce7149a6606b6b35ee7a47cf8c7d5181986dd04e3bb03e09a51d9b5c",
+  "output_sha256": "21c3c4d5ee089296e5b02b6dc85d68a6ec8764bccb9607acba6986d666aa3ca2",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 0.8,
+    "quality": 1.0,
+    "overall": 0.96,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Replace the interleaved read/write pattern with a batched approach: // Batch all reads first // Then batch all writes"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Implement windowing to render only visible rows: import { FixedSizeList as List } from 'react-window';"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Move JSON parsing to a Web Worker: const worker = new Worker(new URL('./parse-catalog.worker.js', import.meta.url));"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Implement deferred hydration for below-fold components: function DeferredHydration({ children }) { const [hydrated, setHydrated] = useState(false);"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Fix keys and memoization for ProductRow: // Use stable ID from row data instead of index <ProductRow key={row.id} row={row} />"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Split the filter application into chunks to prioritize input: // Yield to prioritize input if ('scheduler' in window && 'yield' in scheduler) { await scheduler.yield(); } else { await new Promise((r) => setTimeout(r, 0)); }"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "| Task | Before | After | Target | | hydrateRoot | 1,900 ms | ~500 ms | < 1,000 ms | | parseCatalog | 612 ms | N/A (off-thread) | N/A | | applyFilters | 240 ms | < 50 ms | < 50 ms | | renderTable | 180 ms | < 50 ms | < 50 ms |"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Batched layout reads/writes for applyFilters: // Batch all reads first // Then batch all writes"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The output follows the three required sections; fixes include code or exact API names, not intentions"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Post-fix trace targets: - Forced reflows during applyFilters: 39 → 0 - DOM node count during scroll: ~31,000 → ~500 (only visible rows) - TBT: 890 ms → < 200 ms"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['Worker', 'web worker']",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "offsetHeight",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=3, expected [3,6]",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": false,
+      "detail": "words=131, expected [15,120]",
+      "critical": false
+    }
+  ]
+}

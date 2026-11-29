@@ -1,0 +1,1198 @@
+{
+  "run_id": "2026-11-29-behavioral-v2",
+  "generated_at": "2026-11-29T20:43:35Z",
+  "totals": {
+    "scenarios_defined": 104,
+    "scenarios_executed": 104,
+    "skills_total": 80,
+    "skills_tested": 80,
+    "skills_untested": 0,
+    "status_counts": {
+      "Pass": 79,
+      "Fail": 9,
+      "Partial": 16
+    },
+    "adapter_calls": 208,
+    "total_tokens": 456437
+  },
+  "judge_independence": {
+    "summary": {
+      "unavailable: same model identity served": 104
+    },
+    "identities": [
+      "requested=glm-4.5-air served=glm-4-plus"
+    ]
+  },
+  "skills": [
+    {
+      "skill": "accessibility/accessibility-testing",
+      "name": "accessibility-testing",
+      "description": "Sets up a layered accessibility regression strategy: automated axe checks in CI and unit tests (jest-axe concept), a scripted manual keyboard pass, a screen rea",
+      "scenarios": [
+        "eval-accessibility-accessibility-testing-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.975,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "accessibility/accessible-components",
+      "name": "accessible-components",
+      "description": "Implements accessible interactive widgets with correct ARIA: the first rule of ARIA (prefer native elements), state and property usage such as aria-expanded, ar",
+      "scenarios": [
+        "eval-accessibility-accessible-components-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.95,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "accessibility/accessible-forms",
+      "name": "accessible-forms",
+      "description": "Builds accessible form controls and error flows: programmatic label association, fieldsets and legends, aria-describedby hints, aria-invalid plus the error summ",
+      "scenarios": [
+        "eval-accessibility-accessible-forms-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.9,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "accessibility/accessible-html",
+      "name": "accessible-html",
+      "description": "Builds and audits the semantic HTML layer of a page: landmarks, heading hierarchy, lists, data tables with scoped headers, figure/figcaption, descriptive links,",
+      "scenarios": [
+        "eval-accessibility-accessible-html-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.975,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "accessibility/keyboard-screen-reader",
+      "name": "keyboard-screen-reader",
+      "description": "Verifies and fixes keyboard operability and screen reader output: tab order, focus management and trapping in modals, skip links, visible focus indicators, name",
+      "scenarios": [
+        "eval-accessibility-keyboard-screen-reader-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.975,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "accessibility/wcag-audit",
+      "name": "wcag-audit",
+      "description": "Performs a WCAG 2.2 AA conformance audit of a web page or component: automated scanning with axe-core plus a structured manual pass covering keyboard, contrast,",
+      "scenarios": [
+        "eval-accessibility-wcag-audit-001",
+        "eval-accessibility-wcag-audit-H01"
+      ],
+      "executed": 2,
+      "status": "Fail",
+      "avg_overall": 0.922,
+      "critical_misses": [],
+      "failed_critical_checks": [
+        "eval-accessibility-wcag-audit-H01:contains_all (missing: ['partial'])"
+      ]
+    },
+    {
+      "skill": "aeo/aeo-content",
+      "name": "aeo-content",
+      "description": "Optimizes content for direct answers and answer engines: question-first headings, 40-60 word direct answers under each heading, FAQ page architecture, question ",
+      "scenarios": [
+        "eval-aeo-aeo-content-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.875,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "aeo/aeo-structured-data",
+      "name": "aeo-structured-data",
+      "description": "Implements answer-oriented structured data: FAQPage, QAPage, HowTo, and Article with the experimental speakable concept, plus Question/Answer property rules, va",
+      "scenarios": [
+        "eval-aeo-aeo-structured-data-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.875,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "aeo/featured-snippets",
+      "name": "featured-snippets",
+      "description": "Wins and defends featured snippets: identifying snippet opportunities, matching the existing snippet format (paragraph, list, table, video), structuring content",
+      "scenarios": [
+        "eval-aeo-featured-snippets-001",
+        "eval-aeo-featured-snippets-H01"
+      ],
+      "executed": 2,
+      "status": "Fail",
+      "avg_overall": 0.91,
+      "critical_misses": [],
+      "failed_critical_checks": [
+        "eval-aeo-featured-snippets-001:word_count_between (words=37, expected [40,60])",
+        "eval-aeo-featured-snippets-H01:regex_count (count=2, expected [1,1])"
+      ]
+    },
+    {
+      "skill": "agent-engineering/agent-evaluation",
+      "name": "agent-evaluation",
+      "description": "Evaluates agent and skill performance: defines success criteria before running, builds a golden task set, scores with a correctness/completeness/ efficiency/saf",
+      "scenarios": [
+        "eval-agent-engineering-agent-evaluation-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 1.0,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "agent-engineering/agent-workflow-design",
+      "name": "agent-workflow-design",
+      "description": "Designs multi-phase agent workflows: phase decomposition, artifact contracts between phases, decision gates, fan-out/fan-in parallel workers with fresh contexts",
+      "scenarios": [
+        "eval-agent-engineering-agent-workflow-design-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.9,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "agent-engineering/context-management",
+      "name": "context-management",
+      "description": "Manages the agent's context window as a budget: load information progressively, summarize at checkpoints, hand off state between phases in a fixed format, persi",
+      "scenarios": [
+        "eval-agent-engineering-context-management-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.975,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "agent-engineering/error-recovery",
+      "name": "error-recovery",
+      "description": "Recovers from agent task failures: classifies the failure type from a taxonomy (tool failure, bad input, ambiguous instruction, stale context, exceeded scope), ",
+      "scenarios": [
+        "eval-agent-engineering-error-recovery-001"
+      ],
+      "executed": 1,
+      "status": "Partial",
+      "avg_overall": 0.9,
+      "critical_misses": [
+        "eval-agent-engineering-error-recovery-001:O1"
+      ],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "agent-engineering/prompt-engineering",
+      "name": "prompt-engineering",
+      "description": "Designs instructions for agents and LLMs: specificity techniques, output format contracts, constraint phrasing that favors positive rules, layered instruction h",
+      "scenarios": [
+        "eval-agent-engineering-prompt-engineering-001",
+        "eval-agent-engineering-prompt-engineering-H01"
+      ],
+      "executed": 2,
+      "status": "Pass",
+      "avg_overall": 0.96,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "agent-engineering/skill-selection",
+      "name": "skill-selection",
+      "description": "Discovers and activates the right skills for a task: reads the skill catalog, matches task requirements against skill descriptions, resolves ambiguity between s",
+      "scenarios": [
+        "eval-agent-engineering-skill-selection-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.95,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "agent-engineering/task-planning",
+      "name": "task-planning",
+      "description": "Decomposes complex engineering tasks into ordered, verifiable subtasks with dependencies, success criteria, and parallelization opportunities. Use when a task s",
+      "scenarios": [
+        "eval-agent-engineering-task-planning-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.875,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "agent-engineering/tool-orchestration",
+      "name": "tool-orchestration",
+      "description": "Selects, sequences, and verifies tool calls: choose tools by capability fit, cost, and reliability; validate inputs before invocation; check outputs after each ",
+      "scenarios": [
+        "eval-agent-engineering-tool-orchestration-001"
+      ],
+      "executed": 1,
+      "status": "Partial",
+      "avg_overall": 0.825,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "code-quality/clean-code",
+      "name": "clean-code",
+      "description": "Improves code readability: precise naming, single-level-of-abstraction functions with early returns, why-not-what comments, dead code elimination, cyclomatic co",
+      "scenarios": [
+        "eval-code-quality-clean-code-001"
+      ],
+      "executed": 1,
+      "status": "Fail",
+      "avg_overall": 0.935,
+      "critical_misses": [],
+      "failed_critical_checks": [
+        "eval-code-quality-clean-code-001:contains_all (missing: ['def sync_subscribers'])"
+      ]
+    },
+    {
+      "skill": "code-quality/code-review",
+      "name": "code-review",
+      "description": "Reviews code changes for correctness, security, clarity, and test coverage, producing severity-tagged findings (blocker/major/minor/nit/question) and a clear ve",
+      "scenarios": [
+        "eval-code-quality-code-review-001"
+      ],
+      "executed": 1,
+      "status": "Fail",
+      "avg_overall": 0.66,
+      "critical_misses": [],
+      "failed_critical_checks": [
+        "eval-code-quality-code-review-001:contains_all (missing: ['UPDATE refunds', 'range(len(refund_ids) - 1)'])"
+      ]
+    },
+    {
+      "skill": "code-quality/dependency-analysis",
+      "name": "dependency-analysis",
+      "description": "Audits project dependencies: inventory generation per package manager, risk scoring by maintenance activity, CVE lookup, license checks, and transitive depth; u",
+      "scenarios": [
+        "eval-code-quality-dependency-analysis-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.935,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "code-quality/design-patterns",
+      "name": "design-patterns",
+      "description": "Selects design patterns by matching the problem shape to pattern intent: creation (factory, builder), structural (adapter, decorator, facade), and behavioral (s",
+      "scenarios": [
+        "eval-code-quality-design-patterns-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.975,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "code-quality/documentation-practices",
+      "name": "documentation-practices",
+      "description": "Decides what documentation code needs and keeps it accurate: README vs reference vs ADR choices, docstring standards for public APIs, example-driven docs with v",
+      "scenarios": [
+        "eval-code-quality-documentation-practices-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.975,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "code-quality/refactoring",
+      "name": "refactoring",
+      "description": "Applies safe refactoring: characterization tests first, small mechanical steps with green commits, expand-contract (parallel change) for risky interface changes",
+      "scenarios": [
+        "eval-code-quality-refactoring-001",
+        "eval-code-quality-refactoring-H01"
+      ],
+      "executed": 2,
+      "status": "Partial",
+      "avg_overall": 0.91,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "code-quality/software-architecture",
+      "name": "software-architecture",
+      "description": "Evaluates and documents software architecture: module boundaries, dependency direction, coupling and cohesion assessment, architecture decision records (ADR for",
+      "scenarios": [
+        "eval-code-quality-software-architecture-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.94,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "code-quality/technical-debt",
+      "name": "technical-debt",
+      "description": "Manages technical debt deliberately: inventory and quadrant classification (deliberate vs inadvertent, PR-avoidable vs strategic), interest-rate estimation, deb",
+      "scenarios": [
+        "eval-code-quality-technical-debt-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.96,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "frontend/component-architecture",
+      "name": "component-architecture",
+      "description": "Structures UI components: granularity rules for splitting, composition over configuration, props design, headless vs presentational separation, and error bounda",
+      "scenarios": [
+        "eval-frontend-component-architecture-001"
+      ],
+      "executed": 1,
+      "status": "Fail",
+      "avg_overall": 0.785,
+      "critical_misses": [],
+      "failed_critical_checks": [
+        "eval-frontend-component-architecture-001:regex_count (count=0, expected [2,1000000000])"
+      ]
+    },
+    {
+      "skill": "frontend/css-engineering",
+      "name": "css-engineering",
+      "description": "Manages CSS at scale: cascade layers, specificity budgets, design tokens via custom properties, modern layout with grid/subgrid/container queries, naming conven",
+      "scenarios": [
+        "eval-frontend-css-engineering-001"
+      ],
+      "executed": 1,
+      "status": "Partial",
+      "avg_overall": 0.75,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "frontend/frontend-architecture",
+      "name": "frontend-architecture",
+      "description": "Designs frontend application structure: rendering strategy selection, module boundaries, data flow, and code organization for maintainable web apps. Use when st",
+      "scenarios": [
+        "eval-frontend-frontend-architecture-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 1.0,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "frontend/frontend-debugging",
+      "name": "frontend-debugging",
+      "description": "Systematically debugs frontend issues: reproduce, bisect, instrument, fix, verify. Covers devtools workflows (breakpoints, network, performance panel), source m",
+      "scenarios": [
+        "eval-frontend-frontend-debugging-001",
+        "eval-frontend-frontend-debugging-H01"
+      ],
+      "executed": 2,
+      "status": "Pass",
+      "avg_overall": 1.0,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "frontend/frontend-testing",
+      "name": "frontend-testing",
+      "description": "Structures frontend test suites: test pyramid ratios, component testing patterns, accessibility role-based queries, mocking boundaries, visual regression, and f",
+      "scenarios": [
+        "eval-frontend-frontend-testing-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 1.0,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "frontend/semantic-html",
+      "name": "semantic-html",
+      "description": "Chooses correct HTML elements: document outline, landmarks, heading hierarchy, buttons vs links, lists, tables, figures, and form semantics. Use when writing or",
+      "scenarios": [
+        "eval-frontend-semantic-html-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.925,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "frontend/state-management",
+      "name": "state-management",
+      "description": "Classifies frontend state (server cache, client UI, URL, form) and chooses placement: local state, context, or a store library. Covers normalization, cache inva",
+      "scenarios": [
+        "eval-frontend-state-management-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.925,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "frontend/typescript-practices",
+      "name": "typescript-practices",
+      "description": "Applies TypeScript correctly: strict mode, type narrowing, discriminated unions, generics constraints, unknown vs any, type guards, and runtime validation at bo",
+      "scenarios": [
+        "eval-frontend-typescript-practices-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.925,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "geo/geo-content",
+      "name": "geo-content",
+      "description": "Makes content citable by generative engines: claim-evidence writing format, extractable 40-60 word answer passages, entity definition blocks, statistics and quo",
+      "scenarios": [
+        "eval-geo-geo-content-001",
+        "eval-geo-geo-content-H01"
+      ],
+      "executed": 2,
+      "status": "Partial",
+      "avg_overall": 0.85,
+      "critical_misses": [
+        "eval-geo-geo-content-001:O2"
+      ],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "geo/geo-foundations",
+      "name": "geo-foundations",
+      "description": "Explains and assesses generative-engine optimization (GEO): how AI answer engines retrieve, ground, and cite content, how citation differs from classic ranking,",
+      "scenarios": [
+        "eval-geo-geo-foundations-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 1.0,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "geo/geo-monitoring",
+      "name": "geo-monitoring",
+      "description": "Measures AI-search visibility: builds a prompt test set, runs a manual probe procedure across answer engines (ChatGPT, Perplexity, AI Overviews, Copilot, Claude",
+      "scenarios": [
+        "eval-geo-geo-monitoring-001"
+      ],
+      "executed": 1,
+      "status": "Fail",
+      "avg_overall": 0.895,
+      "critical_misses": [],
+      "failed_critical_checks": [
+        "eval-geo-geo-monitoring-001:contains_all (missing: ['4/10 = 40%', '2/10 = 20%'])"
+      ]
+    },
+    {
+      "skill": "geo/geo-technical",
+      "name": "geo-technical",
+      "description": "Configures technical access for AI crawlers and answer engines: robots.txt directives for AI agents (GPTBot, ClaudeBot, PerplexityBot and other vendor-documente",
+      "scenarios": [
+        "eval-geo-geo-technical-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.96,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "performance/asset-optimization",
+      "name": "asset-optimization",
+      "description": "Runs the asset pipeline audit: converts images to modern formats with compression targets and responsive srcset/sizes, lazy loads below-fold media with reserved",
+      "scenarios": [
+        "eval-performance-asset-optimization-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 1.0,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "performance/caching-strategies",
+      "name": "caching-strategies",
+      "description": "Designs and debugs HTTP and service worker caching: Cache-Control directive selection, ETag vs Last-Modified validation, stale-while- revalidate, CDN and browse",
+      "scenarios": [
+        "eval-performance-caching-strategies-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.91,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "performance/core-web-vitals",
+      "name": "core-web-vitals",
+      "description": "Diagnoses and fixes Core Web Vitals regressions metric by metric: LCP element discovery and phase breakdown, INP long-task and interaction analysis, and CLS shi",
+      "scenarios": [
+        "eval-performance-core-web-vitals-001",
+        "eval-performance-core-web-vitals-H01"
+      ],
+      "executed": 2,
+      "status": "Partial",
+      "avg_overall": 0.868,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "performance/rendering-performance",
+      "name": "rendering-performance",
+      "description": "Improves runtime rendering performance: main-thread long-task analysis, task splitting with requestAnimationFrame and scheduler.yield, hydration cost reduction,",
+      "scenarios": [
+        "eval-performance-rendering-performance-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.96,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "performance/web-performance-analysis",
+      "name": "web-performance-analysis",
+      "description": "Diagnoses web performance with a measurement-first method: separates field data from lab data, reads waterfalls and request priorities, locates the true bottlen",
+      "scenarios": [
+        "eval-performance-web-performance-analysis-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.92,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "security/agent-security",
+      "name": "agent-security",
+      "description": "Reviews AI agent systems for agent-specific threats: direct and indirect prompt injection, tool abuse and privilege escalation, confused deputy, data exfiltrati",
+      "scenarios": [
+        "eval-security-agent-security-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.925,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "security/api-security",
+      "name": "api-security",
+      "description": "Reviews REST and GraphQL APIs for security defects: per-endpoint authentication, object-level authorization (BOLA/IDOR), rate limiting, input validation, mass a",
+      "scenarios": [
+        "eval-security-api-security-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.925,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "security/authn-authz",
+      "name": "authn-authz",
+      "description": "Reviews authentication and authorization design: password policy, MFA, credential stuffing defense, session management (cookie flags, rotation, expiry), RBAC/AB",
+      "scenarios": [
+        "eval-security-authn-authz-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.91,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "security/privacy-engineering",
+      "name": "privacy-engineering",
+      "description": "Applies privacy engineering to systems and features: personal data inventory, data minimization, retention and deletion design, consent signals, GDPR/CCPA-aware",
+      "scenarios": [
+        "eval-security-privacy-engineering-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.85,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "security/secrets-management",
+      "name": "secrets-management",
+      "description": "Manages secret hygiene end to end: inventories secrets in code and CI, runs scanner-based detection (gitleaks/trufflehog concepts), defines the storage hierarch",
+      "scenarios": [
+        "eval-security-secrets-management-001",
+        "eval-security-secrets-management-H01"
+      ],
+      "executed": 2,
+      "status": "Fail",
+      "avg_overall": 0.943,
+      "critical_misses": [],
+      "failed_critical_checks": [
+        "eval-security-secrets-management-001:regex_count (count=1, expected [0,0])"
+      ]
+    },
+    {
+      "skill": "security/secure-code-review",
+      "name": "secure-code-review",
+      "description": "Performs evidence-based manual security review of source code and diffs: entry points first, authorization on every route, injection sinks, crypto misuse, and s",
+      "scenarios": [
+        "eval-security-secure-code-review-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.925,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "security/secure-coding",
+      "name": "secure-coding",
+      "description": "Applies language-agnostic secure coding patterns to new or changed code: input validation, output encoding, parameterized queries, safe deserialization, error h",
+      "scenarios": [
+        "eval-security-secure-coding-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.975,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "security/security-architecture-review",
+      "name": "security-architecture-review",
+      "description": "Audits an implemented system's security architecture: trust boundary audit, defense in depth evaluation, fail-safe defaults, least privilege across services, ne",
+      "scenarios": [
+        "eval-security-security-architecture-review-001"
+      ],
+      "executed": 1,
+      "status": "Partial",
+      "avg_overall": 0.825,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "security/security-headers",
+      "name": "security-headers",
+      "description": "Audits and constructs HTTP security response headers: CSP (nonce/hash based), HSTS, X-Content-Type-Options, frame options and embedding controls, Referrer-Polic",
+      "scenarios": [
+        "eval-security-security-headers-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 1.0,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "security/supply-chain-security",
+      "name": "supply-chain-security",
+      "description": "Reviews software supply chain risk: dependency CVEs, abandoned packages, install scripts, typosquatting, lockfile discipline, SBOM generation, CI/CD pipeline ha",
+      "scenarios": [
+        "eval-security-supply-chain-security-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 1.0,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "security/threat-modeling",
+      "name": "threat-modeling",
+      "description": "Runs structured STRIDE threat modeling on a system design, feature spec, or codebase: builds data flow diagrams, identifies trust boundaries, produces a priorit",
+      "scenarios": [
+        "eval-security-threat-modeling-001"
+      ],
+      "executed": 1,
+      "status": "Partial",
+      "avg_overall": 0.76,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "security/vulnerability-assessment",
+      "name": "vulnerability-assessment",
+      "description": "Runs a structured vulnerability assessment workflow: scope authorization, asset inventory, automated scanning plus manual verification, false positive triage, C",
+      "scenarios": [
+        "eval-security-vulnerability-assessment-001"
+      ],
+      "executed": 1,
+      "status": "Partial",
+      "avg_overall": 0.9,
+      "critical_misses": [
+        "eval-security-vulnerability-assessment-001:O2"
+      ],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "security/web-vulnerabilities",
+      "name": "web-vulnerabilities",
+      "description": "Reviews web applications for the OWASP Top 10 vulnerability classes: XSS (reflected, stored, DOM), SQL injection, CSRF, SSRF, insecure file upload, open redirec",
+      "scenarios": [
+        "eval-security-web-vulnerabilities-001",
+        "eval-security-web-vulnerabilities-H01"
+      ],
+      "executed": 2,
+      "status": "Partial",
+      "avg_overall": 0.907,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "seo/content-optimization",
+      "name": "content-optimization",
+      "description": "Aligns existing page content with search intent and strengthens quality signals: scanning-friendly structure, E-E-A-T evidence (author, sources, first-hand expe",
+      "scenarios": [
+        "eval-seo-content-optimization-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.975,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "seo/crawl-index-management",
+      "name": "crawl-index-management",
+      "description": "Controls what search engines crawl and index: robots.txt authoring rules, XML sitemap generation best practices, crawl budget concepts, noindex/nofollow/canonic",
+      "scenarios": [
+        "eval-seo-crawl-index-management-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.9,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "seo/keyword-research",
+      "name": "keyword-research",
+      "description": "Builds a keyword map for a site: intent classification (informational, navigational, commercial, transactional), keyword clustering into page-level targets, dif",
+      "scenarios": [
+        "eval-seo-keyword-research-001"
+      ],
+      "executed": 1,
+      "status": "Partial",
+      "avg_overall": 0.675,
+      "critical_misses": [
+        "eval-seo-keyword-research-001:O2"
+      ],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "seo/on-page-seo",
+      "name": "on-page-seo",
+      "description": "Optimizes individual pages for search: title tags, meta descriptions, heading hierarchy, URL structure, image alt text, keyword placement, and internal linking ",
+      "scenarios": [
+        "eval-seo-on-page-seo-001",
+        "eval-seo-on-page-seo-H01"
+      ],
+      "executed": 2,
+      "status": "Pass",
+      "avg_overall": 0.98,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "seo/seo-audit",
+      "name": "seo-audit",
+      "description": "Orchestrates a full SEO audit combining technical, crawl/index, on-page, content, and structured-data checks into one prioritized report with a 0-100 score, sev",
+      "scenarios": [
+        "eval-seo-seo-audit-001"
+      ],
+      "executed": 1,
+      "status": "Partial",
+      "avg_overall": 0.875,
+      "critical_misses": [
+        "eval-seo-seo-audit-001:O1"
+      ],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "seo/structured-data",
+      "name": "structured-data",
+      "description": "Implements and validates schema.org structured data as JSON-LD: type selection per page purpose, required vs recommended properties, Rich-Results-style validati",
+      "scenarios": [
+        "eval-seo-structured-data-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 1.0,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "seo/technical-seo",
+      "name": "technical-seo",
+      "description": "Audits technical SEO infrastructure: crawlability, indexability, rendering, canonicalization, redirects, hreflang, robots.txt, sitemaps, and indexing controls. ",
+      "scenarios": [
+        "eval-seo-technical-seo-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.96,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "testing/debugging-methodology",
+      "name": "debugging-methodology",
+      "description": "Systematic debugging: reproduce reliably, form and rank hypotheses, instrument minimally, bisect history with git bisect, separate root cause from symptom with ",
+      "scenarios": [
+        "eval-testing-debugging-methodology-001",
+        "eval-testing-debugging-methodology-H01"
+      ],
+      "executed": 2,
+      "status": "Partial",
+      "avg_overall": 0.9,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "testing/e2e-testing",
+      "name": "e2e-testing",
+      "description": "Builds dependable end-to-end tests: critical-journey scope selection, stable selector strategy, explicit waiting without arbitrary sleeps, test data setup and t",
+      "scenarios": [
+        "eval-testing-e2e-testing-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.975,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "testing/qa-process",
+      "name": "qa-process",
+      "description": "Designs and tunes the QA process itself: definition-of-done gates, test environment management, release checklists, defect triage with a severity/priority matri",
+      "scenarios": [
+        "eval-testing-qa-process-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.935,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "testing/regression-testing",
+      "name": "regression-testing",
+      "description": "Builds and operates a regression suite: tiered suite construction, automate- vs-manual decisions, diff-based risk selection for large suites, visual regression ",
+      "scenarios": [
+        "eval-testing-regression-testing-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.96,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "testing/test-planning",
+      "name": "test-planning",
+      "description": "Produces a test strategy and test plan from requirements: scope and risk assessment, test-level allocation, entry/exit criteria, test case design with equivalen",
+      "scenarios": [
+        "eval-testing-test-planning-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.885,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "testing/unit-integration-testing",
+      "name": "unit-integration-testing",
+      "description": "Writes reliable unit and integration tests: AAA structure, parameterized cases, a fakes-vs-mocks policy, integration scoping with contract tests and database te",
+      "scenarios": [
+        "eval-testing-unit-integration-testing-001"
+      ],
+      "executed": 1,
+      "status": "Fail",
+      "avg_overall": 0.96,
+      "critical_misses": [],
+      "failed_critical_checks": [
+        "eval-testing-unit-integration-testing-001:regex_count (count=2, expected [0,0])"
+      ]
+    },
+    {
+      "skill": "ui-ux/color-systems",
+      "name": "color-systems",
+      "description": "Builds color systems: primary, neutral, and semantic palette construction, WCAG contrast math with the luminance formula, 60-30-10 usage rules, dark mode deriva",
+      "scenarios": [
+        "eval-ui-ux-color-systems-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 1.0,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "ui-ux/conversion-design",
+      "name": "conversion-design",
+      "description": "Runs conversion rate optimization: hypothesis formation from evidence, ICE prioritization, A/B test design with sample size awareness and one-variable disciplin",
+      "scenarios": [
+        "eval-ui-ux-conversion-design-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.9,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "ui-ux/dashboard-design",
+      "name": "dashboard-design",
+      "description": "Designs data dashboards: actionable KPI selection versus vanity metrics, information density management, progressive disclosure layers, a chart type selection t",
+      "scenarios": [
+        "eval-ui-ux-dashboard-design-001",
+        "eval-ui-ux-dashboard-design-H01"
+      ],
+      "executed": 2,
+      "status": "Pass",
+      "avg_overall": 0.98,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "ui-ux/design-systems",
+      "name": "design-systems",
+      "description": "Designs and governs design systems: three-tier token architecture (primitive to semantic to component), component API design with props, variants, and states, c",
+      "scenarios": [
+        "eval-ui-ux-design-systems-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.975,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "ui-ux/interaction-design",
+      "name": "interaction-design",
+      "description": "Specifies interaction patterns for interfaces: affordances, feedback loops, constraints, state changes, microcopy rules, form interaction design, error preventi",
+      "scenarios": [
+        "eval-ui-ux-interaction-design-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 1.0,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "ui-ux/landing-page-design",
+      "name": "landing-page-design",
+      "description": "Designs landing pages section by section: hero, social proof, benefits, how-it-works, objection handling, pricing, and final CTA, governed by a conversion hiera",
+      "scenarios": [
+        "eval-ui-ux-landing-page-design-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.875,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "ui-ux/responsive-design",
+      "name": "responsive-design",
+      "description": "Applies a mobile-first responsive method: deriving breakpoints from content instead of devices, fluid grids and fluid type, container queries, touch target sizi",
+      "scenarios": [
+        "eval-ui-ux-responsive-design-001",
+        "eval-ui-ux-responsive-design-H01"
+      ],
+      "executed": 2,
+      "status": "Pass",
+      "avg_overall": 0.938,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "ui-ux/typography-systems",
+      "name": "typography-systems",
+      "description": "Constructs typography systems: modular type scales with named ratios, line-height and letter-spacing rules, font pairing method, responsive type with clamp form",
+      "scenarios": [
+        "eval-ui-ux-typography-systems-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.925,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "ui-ux/ui-ux-critique",
+      "name": "ui-ux-critique",
+      "description": "Runs structured design reviews: heuristic evaluation based on Nielsen's ten usability heuristics, consistency inspection across screens, implementation versus d",
+      "scenarios": [
+        "eval-ui-ux-ui-ux-critique-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.91,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "ui-ux/user-journey-mapping",
+      "name": "user-journey-mapping",
+      "description": "Builds current-state and future-state journey maps, service blueprints, and user flows with entry points, decision points, emotion curves, and drop-off hypothes",
+      "scenarios": [
+        "eval-ui-ux-user-journey-mapping-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.925,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "ui-ux/ux-research",
+      "name": "ux-research",
+      "description": "Plans and conducts lightweight UX research: research plans, interview and survey design, usability test scripts, affinity synthesis, personas, and jobs-to-be-do",
+      "scenarios": [
+        "eval-ui-ux-ux-research-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.9,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    },
+    {
+      "skill": "ui-ux/visual-hierarchy",
+      "name": "visual-hierarchy",
+      "description": "Establishes visual hierarchy using focal points, size, contrast, position, and whitespace levers, 12-column layout grids, 4/8px spacing scales, Z and F scan pat",
+      "scenarios": [
+        "eval-ui-ux-visual-hierarchy-001"
+      ],
+      "executed": 1,
+      "status": "Pass",
+      "avg_overall": 0.86,
+      "critical_misses": [],
+      "failed_critical_checks": []
+    }
+  ],
+  "domain_level_scenarios": [
+    {
+      "id": "eval-accessibility-001",
+      "skills": [
+        "accessibility/wcag-audit",
+        "accessibility/accessible-forms"
+      ],
+      "status": "Pass"
+    },
+    {
+      "id": "eval-aeo-001",
+      "skills": [
+        "aeo/featured-snippets",
+        "aeo/aeo-content"
+      ],
+      "status": "Partial"
+    },
+    {
+      "id": "eval-agent-engineering-001",
+      "skills": [
+        "agent-engineering/prompt-engineering",
+        "agent-engineering/task-planning"
+      ],
+      "status": "Pass"
+    },
+    {
+      "id": "eval-code-quality-001",
+      "skills": [
+        "code-quality/code-review",
+        "code-quality/refactoring"
+      ],
+      "status": "Pass"
+    },
+    {
+      "id": "eval-frontend-001",
+      "skills": [
+        "frontend/semantic-html",
+        "frontend/component-architecture"
+      ],
+      "status": "Pass"
+    },
+    {
+      "id": "eval-geo-001",
+      "skills": [
+        "geo/geo-content"
+      ],
+      "status": "Pass"
+    },
+    {
+      "id": "eval-performance-001",
+      "skills": [
+        "performance/core-web-vitals",
+        "performance/web-performance-analysis"
+      ],
+      "status": "Pass"
+    },
+    {
+      "id": "eval-security-001",
+      "skills": [
+        "security/secure-code-review",
+        "security/web-vulnerabilities"
+      ],
+      "status": "Partial"
+    },
+    {
+      "id": "eval-seo-001",
+      "skills": [
+        "seo/on-page-seo",
+        "seo/content-optimization"
+      ],
+      "status": "Pass"
+    },
+    {
+      "id": "eval-testing-001",
+      "skills": [
+        "testing/test-planning",
+        "testing/unit-integration-testing"
+      ],
+      "status": "Pass"
+    },
+    {
+      "id": "eval-ui-ux-001",
+      "skills": [
+        "ui-ux/ui-ux-critique",
+        "ui-ux/visual-hierarchy"
+      ],
+      "status": "Partial"
+    }
+  ],
+  "unexecuted": []
+}

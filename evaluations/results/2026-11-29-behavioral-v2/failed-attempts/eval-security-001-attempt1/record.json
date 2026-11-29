@@ -1,0 +1,45 @@
+{
+  "scenario": {
+    "id": "eval-security-001",
+    "domain": "security",
+    "title": "Defensive code review of a Flask service with five seeded vulnerabilities",
+    "version": "1.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": []
+  },
+  "skills_under_test": {
+    "names": [
+      "security/secure-code-review",
+      "security/web-vulnerabilities"
+    ],
+    "sha256": {
+      "security/secure-code-review": "b74b792faf1d4fe9c2ebb7e14f9a41fd985c8dd275df99eb96b0d5066c260c04",
+      "security/web-vulnerabilities": "1bbf3fe1c9821158828939b206c2d0a7193f45d7a85999cd5ea24686e8f73269"
+    }
+  },
+  "input_files": {
+    "input/app.py": "f13bebbbbb27cf10283ebe25599a8adca1e1ebc0e1928edc63ef548c77401b36"
+  },
+  "executed_at": "2026-11-29T19:38:03Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "8e6b5586d8dba2fa0c3f86016fcc980c735ae2fca1813890c0992201bed7476d",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

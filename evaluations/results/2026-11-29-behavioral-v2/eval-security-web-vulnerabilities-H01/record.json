@@ -1,0 +1,146 @@
+{
+  "scenario": {
+    "id": "eval-security-web-vulnerabilities-H01",
+    "domain": "security",
+    "title": "Re-triaging three dismissed findings where captured evidence shows realistic exploit paths",
+    "version": "2.0",
+    "difficulty": "hard",
+    "variant": "edge-case",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/web-vulnerabilities"
+    ],
+    "sha256": {
+      "security/web-vulnerabilities": "1bbf3fe1c9821158828939b206c2d0a7193f45d7a85999cd5ea24686e8f73269"
+    }
+  },
+  "input_files": {
+    "input/triage-request.md": "de32540c49768296f2d2d42ecfc629b4c64c88bc39a731fe0f7c8b64d345fedf"
+  },
+  "executed_at": "2026-11-29T20:30:30Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 623,
+      "prompt_tokens": 3789,
+      "total_tokens": 4412
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "1604cb94f17847fbd30f739cddfa1e148a88634e63989b3af2d83f79ac690675",
+  "output_sha256": "1358f0257b24c71aed75dd375d4eed185e556d2eb429eec442a81fc6f4801b5a",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Partial",
+  "scores": {
+    "anchor": 0.8,
+    "format": 0.8,
+    "quality": 1.0,
+    "overall": 0.84,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "tester-b successfully accessed ord_10419 (belonging to J. Alvarez) with a simple sequential increment from their own order ID, proving no ownership check exists."
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "evidence shows the WAF blocks <svg onload= but allows javascript:alert(document.domain) to reflect in the href attribute; the encoder escapes < > & \" but not colons or parentheses"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "evidence shows the committed prod deployment.yaml lacks EGRESS_MODE entirely (defaults to 'allow'), and the isPrivateAddr check only blocks RFC 1918/IPv6 private ranges"
+      },
+      {
+        "id": "O4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "In staging, set backURL=javascript:alert('XSS') and confirm the reflected payload executes in the href context, bypassing both the WAF and encoder controls."
+      },
+      {
+        "id": "O5",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Severity: Medium | Confidence: High"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Preconditions: Attacker must hold a valid session; learn a sequential internal_id from their own order's tracking field; the API endpoint accepts the sequential internal_id format; no ownership check exists on the internal_id endpoint."
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "evidence shows tester-b successfully accessed ord_10419 (belonging to J. Alvarez) with a simple sequential increment from their own order ID"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "A: overturned — IDOR is realistic as sequential internal IDs are predictable and accepted without ownership verification."
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Implement server-side ownership verification for both UUID and internal_id order access forms. Replace href context rendering with a URL scheme allowlist (only http/https)"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=3, expected [3,6]",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=3, expected [3,9]",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": false,
+      "detail": "count=0, expected [1,6]",
+      "critical": false
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['tester-a', 'tester-b']",
+      "critical": false
+    }
+  ]
+}

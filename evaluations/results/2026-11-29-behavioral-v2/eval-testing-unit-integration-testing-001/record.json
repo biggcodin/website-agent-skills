@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-testing-unit-integration-testing-001",
+    "domain": "testing",
+    "title": "Rewriting weak user-service tests with zero assertions, mock-order checks, and an integration tour",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O2",
+      "O5"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "testing/unit-integration-testing"
+    ],
+    "sha256": {
+      "testing/unit-integration-testing": "d1208ba9ed7a9a43f023344b7997bd132aae52f1208d58fa66c4632df74487df"
+    }
+  },
+  "input_files": {
+    "input/user_service_tests.py": "a196b9f88fec1b88585b391f0db07ebb7efb0d38048079407b6319df212aa688"
+  },
+  "executed_at": "2026-11-29T19:41:07Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1640,
+      "prompt_tokens": 2684,
+      "total_tokens": 4324
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "b30692e0a27daa287ebd960cc5e721f996326dd4d95b5da28299afdfd3380f3e",
+  "output_sha256": "a4d4f98ab56e4ffc50c2635da8d2b7d303936b77cb5ef9d575d716779c3190ed",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Fail",
+  "scores": {
+    "anchor": 1.0,
+    "format": 0.8,
+    "quality": 1.0,
+    "overall": 0.96,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "`test_export_generates_file` (line 19) | No assertions - zero-assertion test | Audit assertion quality | Add assertions on observable outcomes or remove test"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "`test_signup_internal_order` (line 40) | Mock-verification of internal call sequence | Fakes-vs-mocks policy | Remove or replace with outcome-based test"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "All email validation tests (lines 26-34) | Copy-pasted variations | Parameterized cases | Consolidate into parameterized test"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "`test_user_lifecycle_tour` (line 57) | Full integration tour against shared DB | Integration scoping | Narrow to single integration point per test"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "`mailer = Mock(Mailer)` in `test_signup_sends_welcome_email` | Keep | Observable interaction that is the requirement (email sending)"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "- **Target branches**: The error branches in `validate_email` and `export` function, as indicated by the low branch coverage (41%)."
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Rewritten tests follow AAA, one behavior per test, and the test_<subject>_<scenario>_<expected> naming pattern"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The fake repo in the rewritten signup test is a working in-memory implementation, and assertions target what the caller observes"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Every finding maps to the correct skill rule (assertion quality, fakes-vs-mocks, parameterization, integration scoping, flake)"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Wall-clock dependency addressed with fixed clock injection in test_trial_expires_with_fixed_clock"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=4, expected [3,1000000000]",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "parametrize",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": false,
+      "detail": "count=2, expected [0,0]",
+      "critical": true
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=815, expected [300,1500]",
+      "critical": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-agent-engineering-tool-orchestration-001",
+    "domain": "agent-engineering",
+    "title": "Orchestration review of a dependency-refresh run with a hallucinated write path, empty-output pass-through, and no fallback chain",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "agent-engineering/tool-orchestration"
+    ],
+    "sha256": {
+      "agent-engineering/tool-orchestration": "69369f918ead70411e4ab0e5c215d2fd2218227eec95374b449047277eedb119"
+    }
+  },
+  "input_files": {
+    "input/run-log.md": "3c6d25e5851121e87edefe0e455f7286b07ff106639ce429dd1b02d4e329e7e9"
+  },
+  "executed_at": "2026-11-29T19:35:08Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "327b8a4d47733b6ff13325b3df7b72d68ae861ffa7d474d3ac3feea625a421b3",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

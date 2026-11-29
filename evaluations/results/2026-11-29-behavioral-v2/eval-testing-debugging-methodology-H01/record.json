@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-testing-debugging-methodology-H01",
+    "domain": "testing",
+    "title": "Empty CSV export bug report missing repro steps, environment, and expected behavior",
+    "version": "2.0",
+    "difficulty": "hard",
+    "variant": "incomplete-input",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "testing/debugging-methodology"
+    ],
+    "sha256": {
+      "testing/debugging-methodology": "2d12245e1a7b9e929affa02b858046bda3c9d1da19dc0e446d72f6713ef4658d"
+    }
+  },
+  "input_files": {
+    "input/export-blank-bug-report.md": "eea3e7454cd95f1c0954cc3d078c3a6cd2c576da6bc4e8dfe1f4b0b086ad515d"
+  },
+  "executed_at": "2026-11-29T19:40:42Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 963,
+      "prompt_tokens": 2424,
+      "total_tokens": 3387
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "a597de14a53a90350ffc14f1e4dd00fa91d4cc07c7c2354445a9e1a74ee6abfe",
+  "output_sha256": "2cae5453000d8bd728a78c5a4e4c3fe1c8112a04a1a8f9e834d1751d011082a0",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Partial",
+  "scores": {
+    "anchor": 0.75,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 0.85,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Missing information\n\n- **Deterministic reproduction steps**: The user report mentions \"sometimes\" but provides no specific sequence of actions that triggers the empty export."
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "No root cause can be concluded from the current data. The available information is insufficient to determine whether the issue stems from client-side, server-side, or environmental factors."
+      },
+      {
+        "id": "O3",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "no corresponding passage found"
+      },
+      {
+        "id": "O4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Both reports came from large tenants (61,000+ orders), suggesting resource constraints"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Increase log retention for the export service from 72 to 168 hours to capture full request/response cycles"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "### Hypothesis 1: Client-side rendering issue\n- **Evidence**: Empty CSV files suggest the problem may occur during file generation or download\n- **Assumption**: The export request reaches the server successfully, but the response generation fails"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The missing-information list is the minimal set that would actually discriminate between hypotheses, not a generic 'send everything' dump"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "### Hypothesis 2: Server-side timeout under load\n- **Evidence**: Both reports came from large tenants (61,000+ orders), suggesting resource constraints\n- **Cheapest test to confirm/kill**: Add timing metrics to the export endpoint and correlate with tenant size"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Missing information\n\n## Questions for the reporter\n\n## Working hypotheses\n\n## Data collection plan\n\n## Not concluded"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "No root cause can be concluded from the current data. The available information is insufficient to determine whether the issue stems from client-side, server-side, or environmental factors."
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "## Missing information\n\n- **Deterministic reproduction steps**: The user report mentions \"sometimes\" but provides no specific sequence of actions that triggers the empty export. Without reproducible steps, we cannot verify any fix or create a regression test. The cheapest way to obtain this is to contact the reporter with a structured questionnaire about their exact workflow.\n\n- **Environment details**: Missing tenant-specific configuration, browser/OS combination, and app version. This information is needed to identify potential environmental dependencies. The cheapest way to obtain this is to check the user's account settings and browser information from the support ticket.\n\n- **Expected export content**: The user is unsure if empty files included column headers. Knowing the expected format helps distinguish between a complete failure versus a partial one. The cheapest way to obtain this is to ask the reporter to compare with successful exports.\n\n- **Failure pattern**: The user mentions it happens \"sometimes\" and Dana notes mid-morning EU time, but no precise timing or trigger conditions. This temporal pattern could point to resource contention or scheduled processes. The cheapest way to obtain this is to ask the reporter to track exact timestamps when failures occur.\n\n- **Server-side artifacts**: No HTTP status codes, row counts, or error logs are available due to log retention. These are critical for distinguishing between client-side rendering issues and server-side processing failures. The cheapest way to obtain this is to increase log retention and add structured logging for exports.\n\n## Questions for the reporter\n\n1. Can you provide the exact steps you take before clicking \"Export orders\"? (Any specific filters applied, data loaded, etc.)\n2. What browser and operating system are you using when you experience this issue?\n3. When the export fails, does the downloaded file have any content (like column headers) or is it completely empty?\n4. Does this issue happen at specific times of day or after performing certain actions in the app?\n5. Can you provide a screenshot of the export button and any error messages that appear?\n6. Are there any differences between the successful and failed exports (data volume, specific filters, etc.)?\n\n## Working hypotheses",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=4, expected [3,1000000000]",
+      "critical": false
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['no root cause']",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=731, expected [300,1300]",
+      "critical": false
+    }
+  ]
+}

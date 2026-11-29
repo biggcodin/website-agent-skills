@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-security-secrets-management-H01",
+    "domain": "security",
+    "title": "Leaked payments token with unknown scopes, consumers, and window — revoke-first runbook under partial facts",
+    "version": "2.0",
+    "difficulty": "hard",
+    "variant": "incomplete-input",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/secrets-management"
+    ],
+    "sha256": {
+      "security/secrets-management": "99bddae2ae36e775d04c4caec363e8acec890f7a019cff452770d50d1759790f"
+    }
+  },
+  "input_files": {
+    "input/incident-handoff.md": "a2d46950412deaad52a50cea1b1cb7ece58dfa9a56cdf007a0f96b0b6aeedbf0"
+  },
+  "executed_at": "2026-11-29T19:38:34Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "644e1c881779a1fb5e4a86194a0f56eb57140c2571f77571bd1d9591daa2d907",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

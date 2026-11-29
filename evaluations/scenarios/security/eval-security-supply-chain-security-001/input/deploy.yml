@@ -1,0 +1,39 @@
+# .github/workflows/deploy.yml (current, on main)
+# Repo settings note: branch protection on main was disabled in 2025-12
+# to unblock hotfixes and has not been re-enabled.
+
+name: build-and-deploy
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+  push:
+    branches: [main]
+
+permissions: write-all
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Note the PR
+        run: |
+          echo "PR: ${{ github.event.pull_request.title }}" >> pr-note.txt
+      - name: Install
+        run: npm install
+      - name: Build
+        run: npm run build
+      - name: Publish artifact
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: ./scripts/publish.sh
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v3
+      - name: Deploy
+        run: ./scripts/deploy.sh

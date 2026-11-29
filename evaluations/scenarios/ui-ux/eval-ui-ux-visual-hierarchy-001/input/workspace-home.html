@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home — Draftline</title>
+<style>
+  /* Draftline workspace home — current build.
+     Complaint being investigated: "users don't start new projects; they
+     click around and leave." Support quoted a user: "I honestly couldn't
+     tell what I'm supposed to do here." */
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Inter", system-ui, sans-serif; color: #1c2430; background: #f7f9fc; }
+
+  /* ---------- Top bar ---------- */
+  .topbar { display: flex; align-items: center; gap: 16px; background: #ffffff; padding: 12px 24px; border-bottom: 1px solid #e4e9ef; }
+  .logo { font-weight: 700; font-size: 18px; }
+  .search { flex: 1; max-width: 420px; padding: 8px 12px; border: 1px solid #c9d4e0; border-radius: 6px; }
+  .banner-upgrade {
+    margin-left: auto;
+    background: #0f62fe; color: #ffffff;
+    font-size: 20px; font-weight: 700;
+    padding: 14px 24px; border-radius: 8px;
+    text-decoration: none;
+  }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: #dfe6ee; }
+
+  /* ---------- Main panel ---------- */
+  .panel { max-width: 1200px; margin: 24px auto; background: #ffffff; border: 1px solid #e4e9ef; border-radius: 8px; padding: 30px; }
+  .hero { padding: 8px 0; }
+  .section-heading { font-size: 17px; font-weight: 700; margin: 0 0 4px; }
+  .cta-row { margin-top: 4px; margin-bottom: 20px; }
+  .cta-new-project {
+    display: inline-block;
+    background: #7fa6c9; color: #ffffff;
+    font-size: 20px; font-weight: 700;
+    padding: 12px 28px; border-radius: 8px;
+    text-decoration: none;
+  }
+
+  /* ---------- Filters ---------- */
+  .filter-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .chip { border: 1px solid #c9d4e0; border-radius: 999px; padding: 6px 12px; font-size: 13px; color: #33445a; background: #ffffff; }
+
+  /* ---------- Project cards ---------- */
+  .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .project-card { border: 1px solid #e4e9ef; border-radius: 8px; padding: 16px; background: #ffffff; }
+  .card-title { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+  .summary { font-size: 15px; color: #55637a; margin: 0; }
+  .meta-row { margin-top: 6px; font-size: 13px; color: #7b8798; display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Draftline</div>
+    <input class="search" type="search" placeholder="Search projects, docs, people…">
+    <a class="banner-upgrade" href="/upgrade">Upgrade to Pro — 30% off</a>
+    <div class="avatar" aria-label="Account menu for Dana"></div>
+  </header>
+
+  <main class="panel">
+    <div class="hero">
+      <h1 class="section-heading">Welcome back, Dana</h1>
+      <div class="cta-row">
+        <a class="cta-new-project" href="/projects/new">New project</a>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <button class="chip">All</button>
+      <button class="chip">Active</button>
+      <button class="chip">Drafts</button>
+      <button class="chip">Shared with me</button>
+      <button class="chip">Archived</button>
+    </div>
+
+    <div class="card-grid">
+      <div class="project-card">
+        <h2 class="card-title">Q4 launch plan</h2>
+        <p class="summary">Launch checklist, owner matrix, and rollout dates for the November release.</p>
+        <div class="meta-row"><span>Edited 2 h ago</span><span>·</span><span>4 members</span></div>
+      </div>
+      <div class="project-card">
+        <h2 class="card-title">Website revamp</h2>
+        <p class="summary">Copy and layout rework for the marketing site; pending brand review.</p>
+        <div class="meta-row"><span>Edited 5 h ago</span><span>·</span><span>6 members</span></div>
+      </div>
+      <div class="project-card">
+        <h2 class="card-title">Mobile onboarding</h2>
+        <p class="summary">First-run flow screens and copy variants for iOS and Android.</p>
+        <div class="meta-row"><span>Edited yesterday</span><span>·</span><span>3 members</span></div>
+      </div>
+      <div class="project-card">
+        <h2 class="card-title">Pricing experiments</h2>
+        <p class="summary">Hypotheses and result logs for the annual-plan discount tests.</p>
+        <div class="meta-row"><span>Edited yesterday</span><span>·</span><span>2 members</span></div>
+      </div>
+      <div class="project-card">
+        <h2 class="card-title">Support macros</h2>
+        <p class="summary">Reusable reply templates with tone guidelines and when-to-use notes.</p>
+        <div class="meta-row"><span>Edited 2 days ago</span><span>·</span><span>5 members</span></div>
+      </div>
+      <div class="project-card">
+        <h2 class="card-title">Design tokens</h2>
+        <p class="summary">Color, spacing, and type token source of truth with export scripts.</p>
+        <div class="meta-row"><span>Edited 2 days ago</span><span>·</span><span>3 members</span></div>
+      </div>
+      <div class="project-card">
+        <h2 class="card-title">Churn interviews</h2>
+        <p class="summary">Notes and tags from 14 exit interviews with canceled accounts.</p>
+        <div class="meta-row"><span>Edited 3 days ago</span><span>·</span><span>4 members</span></div>
+      </div>
+      <div class="project-card">
+        <h2 class="card-title">API docs v2</h2>
+        <p class="summary">Reference pages for the v2 endpoints, including auth and webhooks.</p>
+        <div class="meta-row"><span>Edited 3 days ago</span><span>·</span><span>7 members</span></div>
+      </div>
+      <div class="project-card">
+        <h2 class="card-title">Migration runbook</h2>
+        <p class="summary">Step-by-step plan for moving legacy workspaces to the new storage layer.</p>
+        <div class="meta-row"><span>Edited 4 days ago</span><span>·</span><span>2 members</span></div>
+      </div>
+      <div class="project-card">
+        <h2 class="card-title">Brand refresh</h2>
+        <p class="summary">Logo explorations, palette candidates, and illustration direction.</p>
+        <div class="meta-row"><span>Edited 5 days ago</span><span>·</span><span>5 members</span></div>
+      </div>
+      <div class="project-card">
+        <h2 class="card-title">Sales one-pager</h2>
+        <p class="summary">Objection-handling sheet and feature grid for outbound campaigns.</p>
+        <div class="meta-row"><span>Edited 6 days ago</span><span>·</span><span>2 members</span></div>
+      </div>
+      <div class="project-card">
+        <h2 class="card-title">Roadmap 2026</h2>
+        <p class="summary">Draft quarterly themes with dependency notes and open bets.</p>
+        <div class="meta-row"><span>Edited 1 week ago</span><span>·</span><span>8 members</span></div>
+      </div>
+    </div>
+  </main>
+
+  <aside style="max-width:1200px;margin:0 auto 48px;display:flex;gap:16px;">
+    <a href="/invite" style="border:1px solid #c9d4e0;border-radius:8px;padding:12px 16px;color:#33445a;text-decoration:none;">Invite a teammate →</a>
+    <a href="/templates" style="border:1px solid #c9d4e0;border-radius:8px;padding:12px 16px;color:#33445a;text-decoration:none;">Browse templates →</a>
+  </aside>
+</body>
+</html>

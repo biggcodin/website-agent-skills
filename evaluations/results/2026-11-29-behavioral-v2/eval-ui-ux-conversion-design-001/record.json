@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-conversion-design-001",
+    "domain": "ui-ux",
+    "title": "CRO plan for a signup page carrying three banned patterns, a 44% drop-off form, and seven competing stakeholder ideas",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O5"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/conversion-design"
+    ],
+    "sha256": {
+      "ui-ux/conversion-design": "d15d648c0d65c66db56d2c5806215e37590b0c1173c355b88652bad45660ee59"
+    }
+  },
+  "input_files": {
+    "input/signup-funnel-brief.md": "6ca3669e41155770977fb4463778c4bb508399521a54303dbe49ddab42fe9102"
+  },
+  "executed_at": "2026-11-29T19:41:35Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1262,
+      "prompt_tokens": 3910,
+      "total_tokens": 5172
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "e3f7a4827969bc4b5cd4c24899f346a0928a7be21a1b991961bb98a1bc2d8795",
+  "output_sha256": "1b5b8e23a3d00007e5ea705838b9cbd82a1cc213900635ceded1358cf73d87ee",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.8333,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 0.9,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Fake scarcity/timers | \"Trial pricing expires in 04:59\". Dev note: timer resets to 04:59 on every page load"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Confirm-shaming | \"No thanks, I don't want 20% off\" | Confirm-shaming | Change to neutral decline: \"No thanks\""
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Pre-checked opt-ins | Newsletter checkbox is pre-checked | Pre-checked opt-ins | Uncheck newsletter checkbox by default"
+      },
+      {
+        "id": "O4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Form defects planted: 9 fields with phone required and no explanation, two-column layout, placeholder-as-label for fields 4/7/8"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The largest measured drop-off is step 3 → submit at 44% (vs 12% and 31% upstream)"
+      },
+      {
+        "id": "O6",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "For 80% power and 95% significance, we need ~1,000 conversions per variant | At current rate, this requires ~5 weeks per variant"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Because 38% of abandoners hover over the promo code field and 7 user quotes mention confusion, we believe collapsing the promo code field"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "ICE scores are internally consistent with ordering following scores, each row has a one-line evidence-tied rationale"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The dark-pattern audit maps every planted pattern to the banned list with an ethical alternative; the recommended plan contains zero banned patterns"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Sample-size math is shown explicitly (conversions/week, per-variant requirement, resulting duration) and the stop rule is written before launch"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=4, expected [3,15]",
+      "critical": false
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=2, expected [1,25]",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=278, expected [100,600]",
+      "critical": false
+    }
+  ]
+}

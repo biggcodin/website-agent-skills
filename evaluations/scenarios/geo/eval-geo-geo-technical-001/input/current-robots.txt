@@ -1,0 +1,29 @@
+# robots.txt for plainsignal.com
+# — changelog —
+# v1 (2022-03): initial launch file (Platform team)
+# v2 (2022-11): added /internal-demo/ and /search disallows after the demo leak
+# v3 (2023-06): "Block all AI bots" per legal memo PL-118 (GPTBot, ClaudeBot,
+#   Google-Extended)
+# v3 note: AI crawlers execute JavaScript anyway, so this is mostly symbolic.
+# v3 note: Blocking Google-Extended also protects our Google rankings from AI
+#   mode.
+# Ownership: Platform team; robots.txt changes require Platform review since
+#   the 2023 incident. Growth must request, not push.
+# Reminder from legal (2024-01): any new agent group needs a memo reference.
+# — current rules —
+
+User-agent: *
+Disallow: /private/
+Disallow: /internal-demo/
+Disallow: /search
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+Sitemap: https://plainsignal.com/sitemap.xml

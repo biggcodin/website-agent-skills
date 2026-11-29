@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Homepage template — Northwind Outfitters summer sale relaunch,
+     shipped to production 2026-11-18 as build 2026.11.18-r3.
+     The comments record production transfer sizes measured in DevTools
+     (gzip) so the audit can be done from this fragment alone. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Northwind Outfitters — Summer Sale</title>
+
+  <!-- 92 KB gzip, single file, render-blocking.
+       Coverage tab: 61% of its rules are unused on this route. -->
+  <link rel="stylesheet" href="/css/main.css">
+
+  <!-- 45 KB gzip, executed synchronously in <head> -->
+  <script src="/vendor/analytics.js"></script>
+
+  <!-- 180 KB gzip, synchronous, render-blocking on 4G -->
+  <script src="https://cdn.chatvendor.com/widgets/chat-widget.js"></script>
+
+  <!-- 11 woff files across 3 families (Playfair Display, Lato,
+       Montserrat), 412 KB total, none subset, no preload,
+       font-display defaults to auto (invisible text while loading) -->
+  <link rel="stylesheet" href="/fonts/playfair.css">
+  <link rel="stylesheet" href="/fonts/lato.css">
+  <link rel="stylesheet" href="/fonts/montserrat.css">
+</head>
+<body>
+  <header class="site-nav">
+    <!-- 12 navigation icons shipped as individual PNGs, ~6 KB each -->
+    <img src="/img/icon-cart.png" alt="Cart">
+    <img src="/img/icon-search.png" alt="Search">
+    <img src="/img/icon-account.png" alt="Account">
+    <img src="/img/icon-deals.png" alt="Deals">
+    <img src="/img/icon-stores.png" alt="Stores">
+    <img src="/img/icon-support.png" alt="Support">
+    <img src="/img/icon-returns.png" alt="Returns">
+    <img src="/img/icon-gift.png" alt="Gift cards">
+    <img src="/img/icon-truck.png" alt="Shipping">
+    <img src="/img/icon-flag.png" alt="Region">
+    <img src="/img/icon-star.png" alt="Wishlist">
+    <img src="/img/icon-menu.png" alt="Menu">
+  </header>
+
+  <!-- LCP element. 3840x2160 PNG, 4.2 MB (4,201,344 bytes) on the wire,
+       displayed at 1440 CSS px wide. No width/height, no srcset, and it
+       is lazy-loaded even though it sits above the fold. -->
+  <section class="hero">
+    <img class="hero-img"
+         src="/img/hero-summer-sale.png"
+         alt="Summer sale — 40% off trail jackets"
+         loading="lazy" decoding="async">
+    <a class="cta" href="/sale">Shop the sale</a>
+  </section>
+
+  <!-- Below-fold gallery: 6 photos, 480-900 KB each as JPEG,
+       no width/height attributes, not lazy-loaded -->
+  <section class="gallery">
+    <img src="/img/gallery-1.jpg" alt="Trail jacket detail">
+    <img src="/img/gallery-2.jpg" alt="Hiker at sunrise">
+    <img src="/img/gallery-3.jpg" alt="Campsite overview">
+    <img src="/img/gallery-4.jpg" alt="Boots on granite">
+    <img src="/img/gallery-5.jpg" alt="Packing list flat-lay">
+    <img src="/img/gallery-6.jpg" alt="Rain shell in wind">
+  </section>
+
+  <footer>
+    <p>© 2026 Northwind Outfitters</p>
+  </footer>
+
+  <!-- Initial bundle: 1.9 MB (1,912 KB gzip) single file shared by every
+       route. Contains full moment.js (all locales) and full lodash.
+       No dynamic import(); no route-level splitting. -->
+  <script src="/js/bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+/* Meridian Helpdesk — product palette v0.3 (draft, unreviewed)
+   Assembled from the brand refresh deck by the growth team.
+   No contrast math was run on any of these values (PR #412 note:
+   "colors look right, shipping as-is"). */
+
+:root {
+  /* brand */
+  --brand: #7FB3D5;           /* "sky" — primary buttons, links, active tab */
+  --brand-medium: #5E92B8;    /* button hover */
+  --brand-lightish: #A9CCE3;  /* chips, selected table rows */
+
+  /* text */
+  --text-body: #999999;       /* paragraphs, table cells, form labels */
+  --text-heading: #333333;    /* page and card titles */
+
+  /* surfaces */
+  --bg-page: #FFFFFF;
+  --bg-card: #FDFEFE;
+
+  /* status (used as banner text on white, and as 10% alpha tints) */
+  --error: #FF6B6B;
+  --warning: #FFD166;
+  --success: #06D6A0;
+  --info: #118AB2;
+}
+
+[data-theme="dark"] {
+  /* "just invert it" — shipped 2026-01-27, never reviewed */
+  --bg-page: #000000;
+  --bg-card: #111111;
+  --text-body: #FFFFFF;
+  --text-heading: #FFFFFF;
+  --brand: #7FB3D5;           /* carried over unchanged */
+  --brand-medium: #5E92B8;
+  --brand-lightish: #A9CCE3;
+  --error: #FF6B6B;
+  --warning: #FFD166;
+  --success: #06D6A0;
+  --info: #118AB2;
+}
+
+/* grep summary 2026-02-09 (frontend guild):
+   --brand          61 files (buttons, tabs, links, focus ring)
+   --brand-medium   12 components import this primitive directly
+   --brand-lightish  9 components import this primitive directly
+   --text-body      48 files
+   --error          22 files (banner text on a 10% --error tint)
+   focus ring       hard-coded "1px solid var(--brand)" in forms.css
+*/

@@ -1,0 +1,49 @@
+# HTTP response captures — staging.acme-shop.example
+# Captured 2026-02-18 by the web team (authorized pre-launch pass).
+# Commands used:
+#   curl -sD - -o /dev/null https://staging.acme-shop.example/
+#   curl -sD - -o /dev/null https://staging.acme-shop.example/dashboard
+#   curl -sD - -o /dev/null -H "Origin: https://acme-shop.example" \
+#        https://staging.acme-shop.example/api/items
+
+=== GET / ===
+HTTP/1.1 200 OK
+Server: nginx/1.24.0
+Content-Type: text/html; charset=utf-8
+X-Frame-Options: DENY
+X-Frame-Options: SAMEORIGIN
+X-Powered-By: Express
+Cache-Control: public, max-age=300
+
+<!-- response body (head excerpt) -->
+<script>window.__BOOTSTRAP = {"cartId":"c-9931","currency":"usd"};</script>
+<script src="/static/app.js?v=214"></script>
+<script>analytics.init("UA-4471-2");</script>
+
+=== GET /dashboard (authenticated HTML, test session) ===
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Cache-Control: public, max-age=0
+Set-Cookie: sid=8f31c9d2e7a1; Path=/; SameSite=None; Domain=.acme-shop.example
+Set-Cookie: prefs=theme%3Ddark; Path=/; Expires=Tue, 01 Jan 2026 00:00:00 GMT
+X-Frame-Options: DENY
+
+(no CSP, no Strict-Transport-Security, no X-Content-Type-Options, and no
+ Referrer-Policy observed on any captured route)
+
+=== GET /api/items (JSON, includes customer records) ===
+HTTP/1.1 200 OK
+Content-Type: application/json
+Cache-Control: private
+X-Frame-Options: SAMEORIGIN
+
+[{"id":4412,"email":"ana.t@example.com","city":"Utrecht","total":"212.40"}]
+
+=== Team notes ===
+- status.acme-shop.example (vendor-hosted status page) still serves plain
+  HTTP; it is a subdomain of acme-shop.example.
+- The home page ships its three inline scripts on every release; app.js is
+  the only external file.
+- Headers are emitted in two places: Express middleware and the nginx edge.
+  The duplicated X-Frame-Options values come from those two layers.
+- /api/items is called by the dashboard with the session cookie.

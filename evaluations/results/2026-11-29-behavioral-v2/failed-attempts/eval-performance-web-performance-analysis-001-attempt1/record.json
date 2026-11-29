@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-performance-web-performance-analysis-001",
+    "domain": "performance",
+    "title": "Field-first bottleneck localization for a slow confirmation page with a misleading Lighthouse score",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O5"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "performance/web-performance-analysis"
+    ],
+    "sha256": {
+      "performance/web-performance-analysis": "243b131a8ace2ed1fe8cd67df0f696a1b8de4232f6932dd6c35c8f98d43e4816"
+    }
+  },
+  "input_files": {
+    "input/analysis-pack.md": "246aeb905c1c7bb4072d6c0042883b31f7e5fd2f59b3f98f3af62bede144042b"
+  },
+  "executed_at": "2026-11-29T19:37:56Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "b4aa6ae179d3eb451863f331685b8785ae95c7b2c77bbc85ecb7309493febc62",
+  "error": "generation failed: adapter failed after 3 attempts: adapter exit 1: ",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

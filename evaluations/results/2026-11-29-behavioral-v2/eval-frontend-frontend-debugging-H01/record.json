@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-frontend-frontend-debugging-H01",
+    "domain": "frontend",
+    "title": "Pricing-tooltip regression with a confident wrong theory (CardShimmer), a stacking-context transform, and a stale precache",
+    "version": "2.0",
+    "difficulty": "hard",
+    "variant": "misleading-input",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "frontend/frontend-debugging"
+    ],
+    "sha256": {
+      "frontend/frontend-debugging": "6d90bfcfff59c2f72b29e6e158ea69c49c154cca04064b2d0968bb5b0214626c"
+    }
+  },
+  "input_files": {
+    "input/pricing-tooltip-bug.md": "dce204c08eaa3a262f40f7cdc8d31ba5c5ce1b85facf8919bc4a0b9497f8fb11"
+  },
+  "executed_at": "2026-11-29T20:04:39Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 580,
+      "prompt_tokens": 2971,
+      "total_tokens": 3551
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v2",
+  "prompt_sha256": "f8dc97c76056dc38cea8afc07d6cf0d559245e480830b260b18c5a00ceae1e24",
+  "output_sha256": "450e5c1d1e24695dc491e449192c6a113ad43855cb4069be9715f3bceecc1851",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 1.0,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The reporter's CardShimmer theory is contradicted by the route audit showing zero CardShimmer imports in the pricing route, and by the symptom pattern which doesn't match an animation-specific issue"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "This class adds `transform: translateZ(0)` and `will-change: transform` to create a new stacking context/containing block for each card."
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The fact that the last card's tooltip renders correctly is the discriminating evidence - it has no following card to interfere with its tooltip's stacking context."
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The stale service-worker precache explains why repro seemed intermittent and why dev machines \"cannot reproduce\" - the old CSS was being served from cache while the new JS was live"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Remove or re-scope the `.u-elevate` transform from pricing cards. The Safari repaint fix should be applied more narrowly using `@supports` or browser-specific targeting"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Toggle `.pricing-card` to remove `.u-elevate` (set `transform: none`) and observe the tooltip now renders correctly above the following card."
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "When tooltips (with `position: fixed`) are rendered inside these cards, they become contained within their card's stacking context rather than relative to the viewport."
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "(a) The reporter's CardShimmer theory is contradicted by the route audit... (b) The stale service-worker precache explains why repro seemed intermittent..."
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "1. Make the bundle deterministic: Open Chrome DevTools > Application > Service Worker > \"Unregister\" to bypass SW cache, then hard reload the page to ensure the current CSS is loaded."
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Remove or re-scope the `.u-elevate` transform from pricing cards... Additionally, include a computed-style assertion that `.pricing-card` elements do not have `transform` properties..."
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "u-elevate",
+      "critical": true
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['stacking context', 'containing block']",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=4, expected [1,9]",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=437, expected [400,1500]",
+      "critical": false
+    }
+  ]
+}
