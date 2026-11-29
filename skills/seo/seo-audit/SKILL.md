@@ -60,7 +60,10 @@ them.
      sample.
 4. **Deduplicate findings.** One root cause = one finding with the full
    affected-URL count (e.g., "template X self-canonicals to parameterized
-   URL — 1,240 URLs"), not 1,240 rows.
+   URL — 1,240 URLs"), not 1,240 rows. The same mechanism hitting several
+   templates or sections is still ONE root cause: merge the rows, cite
+   each source row, and state the summed URL scope of all affected
+   sections — never split one mechanism into per-section findings.
 5. **Score** per the convention in
    [seo-standards.md](../../../standards/seo-standards.md):
    `Category = 100 − Σ(penalties)`; critical 25 / major 10 / minor 3.

@@ -88,13 +88,18 @@ competes with itself. No third-party rank-tracker APIs assumed.
    Rules: exactly one primary cluster per URL; one URL per cluster;
    transactional clusters map to product/category pages, informational to
    guides; a difficulty-5 cluster maps to a new pillar page only with a
-   supporting subcluster plan.
+   supporting subcluster plan. When a cluster moves off an existing URL,
+   cite that URL's current impressions/position from the export and state
+   the cross-link between the old and new page.
 8. **Detect cannibalization** from the Search Console export: group rows by
-   query; flag any query where two+ URLs of the site both earned impressions.
-   For each conflict: pick the winner (higher impressions/position, stronger
-   match to the cluster map), then either `301`/consolidate the loser, or
-   re-angle it to a distinct cluster — and re-point its internal anchors to
-   the winner.
+   query; flag any query where two+ URLs of the site both earned impressions
+   — that is the only thing the conflicts table lists. A single URL ranking
+   for a query whose intent mismatches the page is a map decision (step 7),
+   not a conflict row. For each conflict: cite each competing URL's
+   impressions/position, pick the winner (higher impressions/position,
+   stronger match to the cluster map), then either `301`/consolidate the
+   loser, or re-angle it to a distinct cluster — and re-point its internal
+   anchors to the winner.
 9. Store the map with a date; it is the input contract for `on-page-seo` and
    `content-optimization`.
 
@@ -113,6 +118,8 @@ competes with itself. No third-party rank-tracker APIs assumed.
 
 - Every cluster in the map has exactly one target URL; no URL carries two
   primary clusters.
+- Every re-mapping and conflict resolution cites impressions/positions
+  from the provided export; no invented volumes or rankings.
 - Re-run the cannibalization query grouping after consolidation: one URL per
   conflicting query.
 - Spot-check 5 clusters against live SERPs: intent labels match what ranks.

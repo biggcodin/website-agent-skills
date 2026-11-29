@@ -1,0 +1,12 @@
+{"scenario": "eval-agent-engineering-error-recovery-001", "reason": "phase3-round2-attempt1-archived-content-refined-then-retried", "at": "2026-11-29T21:46:00Z"}
+{"scenario": "eval-geo-geo-monitoring-001", "reason": "phase3-round2-attempt1-archived-content-refined-then-retried", "at": "2026-11-29T21:46:00Z"}
+{"scenario": "eval-frontend-component-architecture-001", "reason": "phase3-round2-attempt1-archived-content-refined-then-retried", "at": "2026-11-29T21:46:00Z"}
+{"scenario": "eval-security-secrets-management-001", "reason": "phase3-round2-attempt1-archived-content-refined-then-retried", "at": "2026-11-29T21:46:00Z"}
+{"scenario": "eval-security-vulnerability-assessment-001", "reason": "variance-retry-disclosed-no-content-change-since-attempt1", "at": "2026-11-29T21:46:00Z"}
+{"scenario": "eval-frontend-component-architecture-001", "reason": "error-record-archived-attempt2-retrying", "at": "2026-11-29T21:59:58Z"}
+{"scenario": "eval-frontend-component-architecture-001", "reason": "error-record-archived-attempt3-retrying", "at": "2026-11-29T22:04:48Z"}
+{"scenario": "eval-frontend-component-architecture-001", "reason": "error-record-archived-attempt4-retrying", "at": "2026-11-29T22:13:45Z"}
+{"scenario": "eval-agent-engineering-error-recovery-001", "reason": "attempt2-error-429-rate-limit-no-scored-evidence-attempt1-restored-as-official", "at": "2026-11-29T22:33:31Z"}
+{"scenario": "eval-geo-geo-monitoring-001", "reason": "attempt2-error-429-rate-limit-no-scored-evidence-attempt1-restored-as-official", "at": "2026-11-29T22:33:31Z"}
+{"scenario": "eval-frontend-component-architecture-001", "reason": "attempt5-error-429-rate-limit-no-scored-evidence-attempt1-restored-as-official", "at": "2026-11-29T22:33:31Z"}
+{"note": "attempt1-restored-official-for-5-scenarios-rate-limit-blocked-round2", "at": "2026-11-29T22:33:31Z"}

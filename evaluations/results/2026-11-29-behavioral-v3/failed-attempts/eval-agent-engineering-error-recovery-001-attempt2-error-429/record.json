@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "id": "eval-agent-engineering-error-recovery-001",
+    "domain": "agent-engineering",
+    "title": "Failure report for an export run that retried blindly, deleted a verified artifact, and declared total success",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "agent-engineering/error-recovery"
+    ],
+    "sha256": {
+      "agent-engineering/error-recovery": "0a05b2594284b047394f8c9496db681eff6f48b8d04d251d931f4077c24cc580"
+    }
+  },
+  "input_files": {
+    "input/export-incident.md": "44ce2adbe407e82c924fbd9fbd7c28436d35f08a1e641c6455e48759d19cc880"
+  },
+  "executed_at": "2026-11-29T21:46:04Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v3",
+  "prompt_sha256": "2b65c9bd5492bf6156353dbedd75d0ce0ecb7b82a589c09e75eb025e7655d260",
+  "error": "generation failed: adapter failed after 5 attempts: adapter exit 1: eChat (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:495:52)\\n      at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1065:23)\\n\\n\\u274c Error: API request failed with status 429: {\\\"error\\\":\\\"Too many requests, please try again later\\\"}\\n\"}",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

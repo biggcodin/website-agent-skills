@@ -82,14 +82,19 @@ under enforceable limits — with formatting owned by tools, not humans.
    - 6-10: acceptable; prefer extracting branches over accepting.
    - > 10: refactor before adding behavior (guard clauses, tables, or
      polymorphism — see `refactoring`).
+7. **Honor the caller's contract.** If the task prescribes exact names,
+   signatures, or output shapes, apply them verbatim — your own naming
+   preferences never override a caller-specified name. Before delivering,
+   re-read the prescription and confirm each item appears exactly
+   (e.g. a prescribed function name exists as `def <name>`).
    Function length guide: ~20 lines reads at one screen; > 50 needs
    written justification.
-7. **Standardize error handling.** One team style:
+8. **Standardize error handling.** One team style:
    - Fail fast on programmer errors: assert invariants, raise.
    - Handle only errors you can act on; never catch-and-swallow — fix,
      wrap with context and re-raise, or translate to a domain error.
    - Validate at boundaries (I/O, user input); trust internals.
-8. **Delegate formatting and imports to tools.** Formatter on save, import
+9. **Delegate formatting and imports to tools.** Formatter on save, import
    sorter, whitespace — enforced in CI. Zero manual formatting debates;
    review time goes to meaning, not spaces.
 
@@ -111,6 +116,10 @@ under enforceable limits — with formatting owned by tools, not humans.
   exception.
 - Zero commented-out code and unused declarations in touched files
   (linter clean).
+- Every input-dependent branch of the original is enumerated and preserved
+  in the revision: each flag/parameter keeps its meaning and is never
+  hardcoded to make a branch unreachable.
+- Any prescribed renames/shapes appear verbatim in the revised module.
 - Spot-check 5 comments: each answers "why".
 - Formatter and linter pass in CI; no diff between formatted and committed
   code.

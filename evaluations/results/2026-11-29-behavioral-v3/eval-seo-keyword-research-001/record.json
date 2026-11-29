@@ -1,0 +1,154 @@
+{
+  "scenario": {
+    "id": "eval-seo-keyword-research-001",
+    "domain": "seo",
+    "title": "Intent-classified keyword map with cannibalization resolution for a plant shop",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "seo/keyword-research"
+    ],
+    "sha256": {
+      "seo/keyword-research": "8311f8aa1875ac0f2ac9dc83d8f78eace66cba5ba5e1b1690ad641a85a60588a"
+    }
+  },
+  "input_files": {
+    "input/gsc-queries.csv": "4ca235c495ecebd4d438cb913ddaf32b125c58b0f53f55db27ee743d95ba3e2e",
+    "input/seed-queries.csv": "723527de566499cd920d954bdea560a6df172520da655c97cb156ed46441c9af",
+    "input/serp-notes.md": "aba242e02c333503a459bd0c45314e52b40babc0fe5bd1192a266fa2f129bf2e"
+  },
+  "executed_at": "2026-11-29T21:32:54Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1640,
+      "prompt_tokens": 3825,
+      "total_tokens": 5465
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v3",
+  "prompt_sha256": "bb1c0dae911c70e455f9c92fae27701163d3122123ee1bc8f33f7fa4754b2495",
+  "output_sha256": "19e08ebdd9e2e9e6806fcaf17cc8454edebe14a2983e96995afc51f92fa2b5b7",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Partial",
+  "scores": {
+    "anchor": 0.5,
+    "format": 1.0,
+    "quality": 0.625,
+    "overall": 0.625,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "pothos propagation | /blog/pothos-propagation, /plant-care/pothos-propagation-steps | /blog/pothos-propagation | 301 redirect /plant-care/pothos-propagation-steps to /blog/pothos-propagation"
+      },
+      {
+        "id": "O2",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "no corresponding passage found"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "snake plant watering | snake plant watering, how often to water snake plant, snake plant watering schedule | Informational | 2"
+      },
+      {
+        "id": "O4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "best low light plants | Commercial | 5 (+2 exact title matches, +1 3+ SERP features, +1 freshness requirement)"
+      },
+      {
+        "id": "O5",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "pothos care | /blog/plant-care-hub | No action needed; this is a valid hub page targeting multiple plant care queries"
+      },
+      {
+        "id": "O6",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "best low light plants | Commercial | 5 (+2 exact title matches, +1 3+ SERP features, +1 freshness requirement) | Shopping carousel, featured snippet"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Every key query carries exactly one intent label consistent with the recorded SERP shape"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Difficulty scores show explicit modifier reasoning (+2/+1/-1) and are treated as ordinal heuristics"
+      },
+      {
+        "id": "Q3",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "The cluster-to-URL map has exactly one primary cluster per URL and no URL carries two clusters"
+      },
+      {
+        "id": "Q4",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "no corresponding passage found"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Difficulty",
+      "critical": false
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['301']",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=97, expected [25,400]",
+      "critical": false
+    }
+  ]
+}

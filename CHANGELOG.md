@@ -3,6 +3,54 @@
 All notable changes to this repository. Format: Keep a Changelog;
 versioning: semver on the library level.
 
+## [1.3.0] — Phase 3: evidence-based remediation of weak skills
+
+### Added
+
+- **Root-cause discipline**: every v2 weak skill was audited end-to-end
+  (SKILL.md, scenario, verbatim model output, judge evidence) and its
+  weakness classified as content, rule-application, or model limitation
+  (`evaluations/results/2026-11-29-behavioral-v3/phase3-remediation-report.md`).
+- **16 skill content fixes**, all general (no test-tailoring): verbatim
+  construct evidence in findings (code-review), severity calibration for
+  silent data loss, contract-compliance + behavior-preservation checks
+  (clean-code), measured self-checks for extractable blocks and exactly-once
+  misinformation quoting (featured-snippets), variant-API shape rules
+  (component-architecture), SoV recompute-after-corrections discipline
+  (geo-monitoring), statement-of-partial-conformance wording (wcag-audit),
+  canonical masked credential references + delivery self-scan
+  (secrets-management), encoded-echo false-positive pattern
+  (vulnerability-assessment), retry accounting in failure reports
+  (error-recovery), identity-model threat prompt (threat-modeling), vendor
+  CSS layering (css-engineering), evidence-citing re-maps and strict conflict
+  definition (keyword-research), orphan-pronoun self-scan (geo-content),
+  cross-template root-cause merging (seo-audit), and a no-identical-retry
+  plan check (tool-orchestration).
+- **Phase-3 verification run** `2026-11-29-behavioral-v3`: 20 scenarios on
+  byte-identical inputs (hash-verified), append-only, prior runs untouched;
+  with `failed-attempts/` + `skips.jsonl` attempt ledger and a machine
+  checked before/after comparison
+  (`evaluations/harness/compare_phase3.py`, `make compare-v3`).
+- Makefile targets `evaluate-v3-fixes`, `report-v3`, `compare-v3`.
+
+### Changed
+
+- Outcomes on the re-run set: 6 skills improved to Pass (tool-orchestration,
+  threat-modeling, css-engineering, seo-audit, wcag-audit,
+  unit-integration-testing), code-review improved Fail→Partial; persistent
+  failures are reported with classified causes; one variance regression
+  (vulnerability-assessment) disclosed with its targeted anchor improved.
+- v2 numerical audit: 9 Fail verdicts = 8 unique skills (14 remediation
+  scenarios across 13 backlog skills) — units reconciled in the phase-3
+  report.
+
+### Disclosed limitations
+
+- An API rate limit (HTTP 429) blocked round-2 re-execution of 5 scenarios;
+  their official v3 records are attempt-1 measurements and four skills carry
+  one applied-but-unmeasured further refinement (documented in the phase-3
+  report and skips.jsonl).
+
 ## [1.2.0] — Phase 2: per-skill behavioral coverage, strict scoring, independent judge
 
 ### Added

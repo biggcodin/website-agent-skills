@@ -87,7 +87,11 @@ playbook.
    test-fixture / false positive (format collision). Confirmed = finding at
    Critical if the secret is live and has access; suppress false positives
    via an explicit allowlist file committed to the repo, never by disabling
-   the scanner.
+   the scanner. Give each credential ONE canonical masked reference string
+   (name + last-4) at first mention and reuse that exact string everywhere
+   in the deliverable — headings, rotation steps, tables, code blocks.
+   Never place a full value or any longer-than-last-4 fragment in a
+   heading, parenthetical, or step label.
 4. **Assign storage tiers.** Decision table:
 
    | Tier | Use for | Examples |
@@ -159,6 +163,10 @@ playbook.
 - Inventory lists every credential with tier, owner, and last rotation.
 - No secret value appears in the report, logs, or ticket text (masked
   last-4 only).
+- Final self-scan before delivery: mechanically search the report for
+  every secret value seen in the inputs — zero full values may appear
+  anywhere, including headings, tables, rotation steps, and code fences;
+  credentials are referenced by name + location + last-4 only.
 - Post-rotation: old credentials return 401/revoked state; consumers
   healthy.
 - CI workflows verified: no fork-accessible secrets, no logged values.

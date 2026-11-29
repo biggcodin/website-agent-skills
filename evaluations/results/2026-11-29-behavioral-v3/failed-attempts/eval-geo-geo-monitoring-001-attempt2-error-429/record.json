@@ -1,0 +1,48 @@
+{
+  "scenario": {
+    "id": "eval-geo-geo-monitoring-001",
+    "domain": "geo",
+    "title": "Audit a flawed AI-visibility probe log and rebuild the prompt set and share of voice",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O3",
+      "O4"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "geo/geo-monitoring"
+    ],
+    "sha256": {
+      "geo/geo-monitoring": "3d599318ad5acedaea60f3ba527bbd3f700d5fc03d3997950fc12a023d14ba09"
+    }
+  },
+  "input_files": {
+    "input/prompt-set-v2-draft.md": "62573373af5d98db103a8a8ee8d4e597525ad75a966b65ef4583facc9885d39b",
+    "input/probe-log-2025-02-03.csv": "a06acc8860efcb88e41f8642474ca41942920933e44aaf55be8f6ec6569d8155",
+    "input/cycle-report-request.md": "536965469823cb5876b117a38c296c7c3a970f8262673987a6d3bc8aa7a19d42"
+  },
+  "executed_at": "2026-11-29T21:49:50Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-29-behavioral-v3",
+  "prompt_sha256": "66da5bf7744c292407adda72e6cf44aa67639fc18d4d32a866e1ce48f87c9850",
+  "error": "generation failed: adapter failed after 5 attempts: adapter exit 1: eChat (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:495:52)\\n      at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1065:23)\\n\\n\\u274c Error: API request failed with status 429: {\\\"error\\\":\\\"Too many requests, please try again later\\\"}\\n\"}",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}

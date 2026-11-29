@@ -97,6 +97,10 @@ register feeds design review, sprint planning, and downstream security work
    | Elevation of privilege | Can a caller obtain more rights than intended? |
 
    Not every letter applies to every element; skip with a one-line note.
+   Model the identity model per entry point: per-user accounts vs
+   shared/generic credentials — a shared password defeats attribution and
+   enables impersonation; when one is present, record it as a spoofing
+   (and repudiation) threat with per-user identity as the control.
 5. **Score each threat.** Likelihood (Low/Medium/High from attacker
    motivation, required access, public tooling) x Impact (Low/Medium/High
    from data class and blast radius) using this matrix:

@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-frontend-component-architecture-001",
+    "domain": "frontend",
+    "title": "Refactoring a boolean-explosion summary panel with drilled props, index keys, and misplaced error boundaries",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O3"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "frontend/component-architecture"
+    ],
+    "sha256": {
+      "frontend/component-architecture": "9c139cd06d9c035ee60e50452076a11aae007ccfed61c99efc7bddeb48dcdf7e"
+    }
+  },
+  "input_files": {
+    "input/OrderSummaryPanel.tsx": "90cbad12c0dfa874caa5f5541345ebb4a0abc6f5e1416196ee7be04492b9190b"
+  },
+  "executed_at": "2026-11-29T21:33:16Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1116,
+      "prompt_tokens": 2870,
+      "total_tokens": 3986
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v3",
+  "prompt_sha256": "e2cbe29e0fbb5454d73348db76eb7c22161bc72ddd0304b0f9fbe764d8b5e34a",
+  "output_sha256": "a474039fbdb74968ff00da24b7cba753465f1f3d7dd784fc98473704ece575c7",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Fail",
+  "scores": {
+    "anchor": 1.0,
+    "format": 0.8,
+    "quality": 0.625,
+    "overall": 0.885,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The component accepts 6 boolean props: `compact`, `showPromoBanner`, `editable`, `isHighlighted`, `isLoading`, and `hideActions`. This exceeds the ≥ 5 boolean threshold."
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The `footerText`, `footerIcon`, and `footerAlign` trio is replaced with a `footer` slot that accepts React nodes and optional alignment/icon props."
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Key by stable ID (`key={item.id}`) since the list is reorderable and items can be inserted/removed. This resolves the bug where the quantity spinner of the first row keeps the previous row's local edit state after reordering."
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The `onDelete` prop is drilled from Panel → Section → LineItemRow → ActionCell (3 levels), which meets the ≥ 3 levels threshold."
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Around the `RecommendationWidget` (third-party widget that has crashed in production). The boundary should be placed at the route level and around the RecommendationWidget."
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Do NOT extract a shared `<SummaryPanel />` into the shared ui/ library at this time. The skill's \"rule of two\" requires at least two consumers before promoting to shared ui/"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Split along state boundaries: The child would own the `expandedSection` state and handle section expansion/collapse logic."
+      },
+      {
+        "id": "Q2",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "The variant API makes impossible states unrepresentable — combinations that cannot co-occur today (editable + hideActions) become unreachable variants."
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The corrected key strategy: Key by stable ID (`key={item.id}`) since the list is reorderable and items can be inserted/removed."
+      },
+      {
+        "id": "Q4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Verification is concrete: removed props surface as compile errors at call sites, a reorder test proves key correctness, and a kill-child test proves boundary isolation."
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "regex_count",
+      "ok": false,
+      "detail": "count=0, expected [2,1000000000]",
+      "critical": true
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "key={item.id}",
+      "critical": false
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=1, expected [1,1000000000]",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=700, expected [350,1400]",
+      "critical": false
+    }
+  ]
+}

@@ -44,7 +44,10 @@ newly scaffolded components that pass the verification checklist below.
 
 ## Procedure
 
-1. **Measure before splitting.** Extract the component's props list. Splitting
+1. **Measure before splitting.** Extract the component's props list and
+   state the measured numbers explicitly — count them, never estimate:
+   boolean count, drilling depth (each hop where a prop is forwarded
+   unused). Splitting
    triggers: > 200 lines including JSX, ≥ 5 booleans in props, ≥ 3 levels of
    prop drilling to reach a leaf, or `useEffect` count > 2 with unrelated
    concerns.
@@ -53,8 +56,12 @@ newly scaffolded components that pass the verification checklist below.
    passes today. Do not split purely for file size.
 3. **Replace boolean-prop explosions with variants.** If you find
    `<Button primary large loading outline />`, switch to a discriminated
-   variant API (see code pattern) and cap simultaneous booleans at 1 per
-   component.
+   variant API (see code pattern). Shape rules: one discriminant field
+   named `variant` (the naming the pattern below uses); every arm carries
+   literal-type fields or
+   slots — never standalone booleans, which recreate the explosion inside
+   the union; at most one boolean may remain on the whole component, only
+   with a stated reason.
 4. **Compose instead of configuring.** When adding a prop to accommodate new
    content (e.g. `footerText`, `footerIcon`, `footerAlign`), replace the trio
    with a `footer` slot (children/prop taking nodes) first.
@@ -100,6 +107,8 @@ function Button(props: ButtonProps) { /* … */ }
 
 - Each refactored component: prop count reduced or documented, no component
   with ≥ 2 independent booleans.
+- The split assessment's measured numbers match the source; every proposed
+  split names the concrete state the child owns or the props it drops.
 - TypeScript compiles with `strict`; removed props produce compile errors at
   every call site (proof no dead props remain).
 - Test by reordering a mutable list in the component test: input state stays

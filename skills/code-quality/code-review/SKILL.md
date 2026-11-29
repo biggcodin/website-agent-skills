@@ -67,7 +67,9 @@ signal what must change, and a verdict that follows rules instead of mood.
    - *Coverage*: do tests assert the new behavior plus at least one edge?
      Missing tests are findings, not suggestions.
 5. **Tag every finding with a severity** (definitions below). One topic,
-   one comment — never repeat the same finding per line.
+   one comment — never repeat the same finding per line. Each finding
+   quotes the exact offending construct from the diff — a paraphrase is
+   not evidence.
 6. **Apply the verdict rules** (table below). The verdict is computed from
    open severities, not from impression.
 7. **Write the report** (format below) when reviewing outside a PR system;
@@ -84,6 +86,10 @@ signal what must change, and a verdict that follows rules instead of mood.
 | Minor    | Clarity, small duplication, naming                 | Fix if trivial, else follow-up    |
 | Nit      | Style/formatting the formatter should own          | Optional                          |
 | Question | Genuine uncertainty about intent or behavior       | Must be answered; may not block   |
+
+Calibration: a bug that silently skips, corrupts, or miscalculates data
+on valid input (e.g. an off-by-one that drops the last record of a bulk
+operation) is a Blocker — silent data loss, not a Minor.
 
 ### Verdict rules
 
@@ -123,7 +129,12 @@ signal what must change, and a verdict that follows rules instead of mood.
 
 ## Verification
 
-- Every finding has severity, location, and a concrete suggestion.
+- Every finding has severity, location, a concrete suggestion, and quotes
+  the exact construct; findings trace to the diff, description, or CI
+  output — a suspicion you cannot locate in the change is a Question,
+  not a Major.
+- Loop bounds and iteration completeness on touched collections were
+  traced by hand (first and last iteration) before grading severity.
 - Verdict follows the rules table, and the applied rule is stated.
 - Questions were answered or ticketed before merge.
 - CI green at approval time; approval not older than the last push

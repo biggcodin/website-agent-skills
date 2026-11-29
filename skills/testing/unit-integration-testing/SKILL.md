@@ -86,7 +86,10 @@ details and break on every harmless change.
      (OpenAPI/Pact-style), run against a recorded spec in CI.
    - *Database tests*: throwaway schema per test (transaction rollback) or
      an ephemeral container; seed a small fixture; assert on query results,
-     never on ORM internals.
+     never on ORM internals. The test drives the integration point's
+     public API (repository or service method); it does not reach into the
+     ORM session directly — raw `session.query(...)` in a rewritten test
+     is itself the anti-pattern being removed.
    - One query or one endpoint per test; no "integration tour" tests.
 6. **Interpret coverage correctly.** Coverage is a gap detector, not a goal:
    - Chase uncovered *branches* in risk-heavy logic, not line percentages.
@@ -100,6 +103,9 @@ details and break on every harmless change.
 8. **Audit assertion quality.** Assert on what the caller observes (return
    value, state change, emitted event), not internals. Zero-assertion
    tests, snapshot-only tests, and assertions on mocks are findings to fix.
+9. **Self-scan the rewrite.** Before delivering, scan the rewritten block
+   for the exact anti-patterns the review forbids (mock-order assertions,
+   raw ORM session queries, snapshot asserts) — none may remain.
 
 ## Decision guidance
 

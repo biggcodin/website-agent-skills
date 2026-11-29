@@ -107,6 +107,7 @@ Severity model:
 | axe `needs review` item | Verify manually; report only if confirmed |
 | Two scanners disagree | Manual reproduction wins over tool score |
 | Finding maps to best-practice only | Log as advisory; not an AA conformance failure |
+| Unmodifiable third-party content blocks conformance | Classify out of control, document the exclusion + vendor issue, and issue a statement of partial conformance (the WCAG wording for third-party content) — never a silent exclusion and never a full-conformance claim |
 | Single-page app with many states | Scan each route AND each interactive state |
 | Very large site (100+ templates) | Audit each template type, not every URL |
 

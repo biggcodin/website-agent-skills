@@ -107,6 +107,9 @@ guarantees.
 ## Verification
 
 - Each target claim has a 40–60-word self-contained passage in raw HTML.
+- Scan every delivered passage for bare demonstrative subjects ("This…",
+  "It…", "These…") and phrases like "as mentioned above" — replace each
+  with the named entity so the sentence quotes cleanly out of context.
 - Every statistic on the page names source + date; every quote names a real
   person.
 - Entity definition block present within the first ~200 words of key pages.

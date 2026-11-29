@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-clean-code-001",
+    "domain": "code-quality",
+    "title": "Clean-up of a CRM sync script with vague names, a bare except, dead code and 4-level nesting",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/clean-code"
+    ],
+    "sha256": {
+      "code-quality/clean-code": "911fe3922585d921dbeb0d84cf41388c37567e5e4eac37da47e1af8476bad0ba"
+    }
+  },
+  "input_files": {
+    "input/sync_subscriptions.py": "6248ec510a4e896a496c849bd07fc07ebb6949dc7e89c8a3ff3492575f3bec57"
+  },
+  "executed_at": "2026-11-29T21:33:34Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 958,
+      "prompt_tokens": 2464,
+      "total_tokens": 3422
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v3",
+  "prompt_sha256": "d60fa893daa0b9795910b1ae0d921f4c73e05ca6496ec59a8e13c96465155d13",
+  "output_sha256": "584195bbd177b8df55f492412109cf5ffd047655bbbacf0db4e3ce8ce64a238a",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Fail",
+  "scores": {
+    "anchor": 1.0,
+    "format": 0.8,
+    "quality": 0.875,
+    "overall": 0.935,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Parameter name `d` in `process(d, flag, timeout=30)` is unclear. Fix: Remove unused parameter `d` as it's not used in the function."
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Bare except clause `except:` catches all errors silently. Fix: Replace with specific error handling or re-raise with context."
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Commented-out function `process_v1` is dead code. Fix: Remove the commented function."
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Deep nested conditionals in pricing calculation. Fix: Use early continue statements to flatten the structure."
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Comment \"# increment counter\" states what the code does. Fix: Remove as it's self-explanatory."
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Function `process` mixes high-level operations with low-level details. Fix: Extract pricing calculation into separate function."
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Every defect class from the skill's procedure (naming, abstraction level, nesting/guards, comments, dead code, error handling) is found and evidenced with a verbatim quote"
+      },
+      {
+        "id": "Q2",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "The revised module preserves behavior exactly: same pricing rules (12.0 premium, 10% bulk discount over 5 seats with flag, 9.0 with flag otherwise, 4.0 standard, trial 0), same record fields, same output file"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Revised naming is precise (units and predicates) without over-fragmenting into 3-line functions"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Verification notes give concrete complexity counts and a comment spot-check result, not vague claims"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": false,
+      "detail": "missing: ['def sync_subscribers']",
+      "critical": true
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "guard clause",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "complexity count",
+      "critical": false
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=465, expected [320,1100]",
+      "critical": false
+    }
+  ]
+}

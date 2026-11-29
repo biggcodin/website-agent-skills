@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-seo-seo-audit-001",
+    "domain": "seo",
+    "title": "Merge five-track audit notes into one deduplicated scored P0-P2 report",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "seo/seo-audit"
+    ],
+    "sha256": {
+      "seo/seo-audit": "6416f8ba98e1e4d336996cfa89cb51cdfef73d9bb11b6d67618e4db793d15ffd"
+    }
+  },
+  "input_files": {
+    "input/findings-raw.md": "ee52ad79c3b55090e0789f08ff64136e6fc0674ab2a2ef87a6ea067e13c17fb0"
+  },
+  "executed_at": "2026-11-29T21:41:24Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 2179,
+      "prompt_tokens": 3413,
+      "total_tokens": 5592
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v3",
+  "prompt_sha256": "d5b3c94e4b142eaa4e6c28fdc255a6cc293958a2b2289f6ad985b77b43f03d36",
+  "output_sha256": "acf11afd6301d81a9e73159c06b40d2e6d600e4a526e45add7ff160916bec582",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.9167,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 0.95,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Row 11: Product template canonical tag references staging host on 456 URLs<br>Row 14: Category template canonical tag references staging host on 1,203 URLs<br>Row 15: Blog template canonical tag references staging host on 88 URLs"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Gate check criticals: 1. robots.txt returning 503 Service Unavailable (row 1) 2. Canonical tags pointing to staging domain across product, category, and blog templates (rows 11, 14, 15)"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Penalties: critical (503) 25, critical (canonical to staging) 25, major (conflicting noindex) 10 — Score: 100 - (25 + 25 + 10) = 40"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "P0 (this week): Fix robots.txt 503 error, Update canonical tags to production domain, Resolve conflicting noindex directives"
+      },
+      {
+        "id": "O5",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Baseline metrics: robots.txt returns 200, Canonical tags on all templates point to production domain, Sitemap contains only 200-status URLs"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Monitoring checklist: robots.txt returns 200, Canonical tags point to production domain, Sitemap only has 200-status URLs, No staging pages indexed"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Canonical tags on product, category, and blog templates point to staging domain instead of production — Update template code to use production domain in canonical tags across all affected templates (1,747 URLs total)"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Severity: Critical (robots.txt returns 503), Critical (Canonical tags point to staging), Critical (conflicting noindex), Major (broken sitemap), Major (redirect chains)"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Overall (weighted mean): (40 × 0.30) + (60 × 0.15) + (90 × 0.25) + (90 × 0.20) + (87 × 0.10) = 12 + 9 + 22.5 + 18 + 8.7 = 70.2"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Scope and gate check ## Findings ## Scores ## Roadmap ## Measurement plan ## Monitoring checklist"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "| # | Severity | Category | Finding | Evidence | Fix |",
+      "critical": true
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "1,747",
+      "critical": true
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['0.30']",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Baseline",
+      "critical": false
+    }
+  ]
+}

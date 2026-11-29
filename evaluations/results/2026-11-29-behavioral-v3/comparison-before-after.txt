@@ -1,0 +1,48 @@
+v2 records: 104; v3 records: 20; compared: 20
+
+Input-hash mismatches: none — all scenario inputs identical to v2
+Skills whose content hash changed v2->v3: 16
+v3 record hashes matching CURRENT SKILL.md on disk: ['accessibility/wcag-audit', 'aeo/featured-snippets', 'agent-engineering/tool-orchestration', 'code-quality/clean-code', 'code-quality/code-review', 'frontend/css-engineering', 'geo/geo-content', 'security/threat-modeling', 'security/vulnerability-assessment', 'seo/keyword-research', 'seo/seo-audit', 'testing/unit-integration-testing']
+NOTE — skills with further unmeasured refinements after their measured attempt: ['agent-engineering/error-recovery', 'frontend/component-architecture', 'geo/geo-monitoring', 'security/secrets-management']
+
+scenario                                         skill                                      before    after     score         failed-after / miss-after
+eval-accessibility-wcag-audit-H01                accessibility/wcag-audit                   Fail      Pass      0.96->1.00    - / -
+eval-security-secrets-management-H01             security/secrets-management                Pass      Pass      0.97->1.00    - / -
+eval-testing-unit-integration-testing-001        testing/unit-integration-testing           Fail      Pass      0.96->1.00    - / -
+eval-seo-seo-audit-001                           seo/seo-audit                              Partial   Pass      0.88->0.95    - / -
+eval-geo-geo-content-H01                         geo/geo-content                            Pass      Pass      0.93->0.93    - / -
+eval-accessibility-wcag-audit-001                accessibility/wcag-audit                   Pass      Pass      0.89->0.92    - / -
+eval-agent-engineering-tool-orchestration-001    agent-engineering/tool-orchestration       Partial   Pass      0.82->0.91    - / -
+eval-aeo-featured-snippets-001                   aeo/featured-snippets                      Fail      Pass      0.86->0.88    - / -
+eval-frontend-css-engineering-001                frontend/css-engineering                   Partial   Pass      0.75->0.88    - / -
+eval-security-threat-modeling-001                security/threat-modeling                   Partial   Pass      0.76->0.85    - / -
+eval-agent-engineering-error-recovery-001        agent-engineering/error-recovery           Partial   Partial   0.90->0.90    - / O1
+eval-geo-geo-content-001                         geo/geo-content                            Partial   Partial   0.78->0.80    - / O2
+eval-code-quality-code-review-001                code-quality/code-review                   Fail      Partial   0.66->0.72    - / -
+eval-seo-keyword-research-001                    seo/keyword-research                       Partial   Partial   0.68->0.62    - / O2
+eval-aeo-featured-snippets-H01                   aeo/featured-snippets                      Fail      Fail      0.96->0.96    word_count_between (words=35, expected [40,60]) / -
+eval-security-secrets-management-001             security/secrets-management                Fail      Fail      0.91->0.96    regex_count (count=6, expected [0,0]) / -
+eval-code-quality-clean-code-001                 code-quality/clean-code                    Fail      Fail      0.94->0.94    contains_all (missing: ['def sync_subscribers']) / -
+eval-frontend-component-architecture-001         frontend/component-architecture            Fail      Fail      0.79->0.89    regex_count (count=0, expected [2,1000000000]) / -
+eval-geo-geo-monitoring-001                      geo/geo-monitoring                         Fail      Fail      0.90->0.88    contains_all (missing: ['6/20 = 30%', '4/10 = 40%', '2/10 = 20%']) / -
+eval-security-vulnerability-assessment-001       security/vulnerability-assessment          Partial   Fail      0.90->0.66    regex_count (count=0, expected [2,12]) / -
+
+Per-skill before/after (worst-status):
+  accessibility/wcag-audit                   Pass      -> Pass      (same)
+  aeo/featured-snippets                      Fail      -> Fail      (same)
+  agent-engineering/error-recovery           Partial   -> Partial   (same)
+  agent-engineering/tool-orchestration       Partial   -> Pass      (improved)
+  code-quality/clean-code                    Fail      -> Fail      (same)
+  code-quality/code-review                   Fail      -> Partial   (improved)
+  frontend/component-architecture            Fail      -> Fail      (same)
+  frontend/css-engineering                   Partial   -> Pass      (improved)
+  geo/geo-content                            Partial   -> Partial   (same)
+  geo/geo-monitoring                         Fail      -> Fail      (same)
+  security/secrets-management                Fail      -> Fail      (same)
+  security/threat-modeling                   Partial   -> Pass      (improved)
+  security/vulnerability-assessment          Partial   -> Fail      (regressed)
+  seo/keyword-research                       Partial   -> Partial   (same)
+  seo/seo-audit                              Partial   -> Pass      (improved)
+  testing/unit-integration-testing           Fail      -> Pass      (improved)
+
+Improved: 6, same: 9, regressed: 1

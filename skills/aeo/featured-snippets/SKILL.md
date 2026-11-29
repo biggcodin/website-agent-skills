@@ -72,7 +72,8 @@ guarantee placement [best practice, not confirmed behavior].
      a one-sentence takeaway caption above or below.
 4. **Position the block**: answer block immediately after the matching
    heading and before narrative depth; the target query phrase appears in
-   the heading [best practice].
+   the heading [best practice]. When the page's existing heading lacks the
+   query phrase, log the heading fix as part of the block's action.
 5. **Publish and wait**: snippets update on re-crawl + re-selection cycles
    (days to weeks). Record the publish date; do not churn the block weekly.
 6. **Win procedure** (competitor holds it): match format → put a tighter,
@@ -84,6 +85,14 @@ guarantee placement [best practice, not confirmed behavior].
    out-build. Avoid rewriting a winning block into a different format.
 8. **Log outcomes** per query: date, held/won/lost, format, evidence
    screenshot or SERP note — feed monthly review per the shared standard.
+9. **Self-check extractable blocks** before delivery: count the words of
+   each paragraph block against the 40–60 window, count the steps against
+   the 5–9 range, and confirm an ordered list appears only where the
+   format requires it — measure, never eyeball.
+10. **Misinformation hygiene**: when auditing or flagging a false claim,
+    quote it verbatim exactly once; everywhere else refer to it
+    indirectly ("the draft's wait time") — never repeat the wrong figure
+    as a bare fact.
 
 ## Decision guidance
 

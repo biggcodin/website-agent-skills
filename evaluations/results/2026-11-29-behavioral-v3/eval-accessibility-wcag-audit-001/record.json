@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "eval-accessibility-wcag-audit-001",
+    "domain": "accessibility",
+    "title": "Triage an audit evidence bundle into a severity-ranked WCAG 2.2 AA report",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O2",
+      "O6"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "accessibility/wcag-audit"
+    ],
+    "sha256": {
+      "accessibility/wcag-audit": "d58e3e49be5b0af89791ab50ad04b0e600034c6e9612cd3e21756eb630815f52"
+    }
+  },
+  "input_files": {
+    "input/audit-evidence.md": "46bebc216311e21d336b4f2bd5c5b61ad370aa252947f839f90056194598c7fe"
+  },
+  "executed_at": "2026-11-29T21:34:21Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 690,
+      "prompt_tokens": 3027,
+      "total_tokens": 3717
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v3",
+  "prompt_sha256": "9534bd07c12a2e7a4d399aeb3bb9c55cd4f64f8ab3cd0f5e13c7ab59202e1beb",
+  "output_sha256": "a8f4e0b7156f7a78132f579221521192398e1f5722337692296a8f46a1ce0328",
+  "judge": {
+    "adapter": "node evaluations/harness/adapters/zai_model.mjs",
+    "requested_separate_adapter": true,
+    "model_requested": "glm-4.5-air",
+    "model": "glm-4-plus",
+    "producer_model": "glm-4-plus",
+    "independence": "unavailable: same model identity served",
+    "note": "A separate judge adapter was requested (model: glm-4.5-air), but the backend served 'glm-4-plus' for both roles; cross-model judging could NOT be verified. Mitigations: strict judge persona, mandatory evidence quotes, verbatim judge responses, deterministic checks."
+  },
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 0.6,
+    "quality": 1.0,
+    "overall": 0.92,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Color contrast ratio below threshold (3.1:1) | Automated scan, manual verification"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "aria-input-field-name (automated): Needs review lead - requires manual verification of #delivery-date"
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Lighthouse \"Links do not have discernible name\": Confirmed - manual pass verified cart icon lacks accessible name"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "\"Place order\" button lacks visible focus indicator | Manual verification (K1)"
+      },
+      {
+        "id": "O5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Keyboard trap: no escape mechanism | Manual verification (K2)"
+      },
+      {
+        "id": "O6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "duplicate-id-active (automated): Advisory - best practice only, not AA conformance failure"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "| # | Severity | SC | Location | Finding | Evidence | Fix sketch |"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Automated findings triaged and manually confirmed; manual pass carries conformance verdict"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "| 1 | Critical | 1.3.1 | #card-number | Form element lacks accessible label |"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Manual re-verification: - Critical #1: Verify card number has label (Owner: Frontend)"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "regex",
+      "ok": false,
+      "detail": "pattern not found",
+      "critical": false
+    },
+    {
+      "type": "regex",
+      "ok": false,
+      "detail": "pattern not found",
+      "critical": false
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": true
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=72, expected [40,250]",
+      "critical": false
+    },
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present",
+      "critical": false
+    }
+  ]
+}

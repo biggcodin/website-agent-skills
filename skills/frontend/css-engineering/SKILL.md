@@ -56,6 +56,11 @@ plus enforceable lint rules.
    treat unlayered CSS as "last-resort override" and count its lines. */
 ```
 
+   Third-party/vendor CSS included: it never lands unlayered in the global
+   stylesheet — wrap it in its own layer (e.g. `@layer vendor`), scope it
+   to its widget root, and treat the vendor file as immutable (override
+   via layers, not edits).
+
 2. **Set the specificity budget**: max `0-2-0` inside `components`
    (single class + one pseudo-class), max `0-1-0` in `base`. Zero
    `!important` except inside `utilities` to win over layered styles.

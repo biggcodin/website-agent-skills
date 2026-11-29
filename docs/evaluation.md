@@ -208,3 +208,36 @@ results are committed as history instead (see
 `evaluations/results/`). If you want scheduled evaluations, run the
 harness from a scheduled environment with your adapter of choice and
 commit the resulting run directory.
+
+## 6d. Phase-3 operations: evidence-based remediation of weak skills
+
+Phase 3 closes the loop: the v2 report's remediation backlog (13 skills =
+8 Fail + 5 Partial with a fully-missed critical anchor, plus 3 score-driven
+Partials with identified content gaps) was root-caused per skill — SKILL.md,
+scenario, verbatim model output, judge evidence — and classified as
+**content** (rule missing), **rule-application** (rule exists, self-check
+missing), or **model** (instruction-following/variance; disclosed, never
+"fixed" by test-tailoring).
+
+16 skills were edited with minimal, general fixes (verbatim-evidence rules,
+measured self-checks, contract compliance, evidence-citation, encoded-echo
+FP pattern, vendor-CSS layering, shared-credential threat prompt, SoV
+recompute-after-corrections discipline, and more — see the per-skill table
+in the run's `phase3-remediation-report.md`).
+
+Re-verification (`2026-11-29-behavioral-v3`): the 20 affected scenarios were
+re-executed on **byte-identical inputs** (hash-verified), as an append-only
+run; v1/v2 runs remain untouched. `make compare-v3` prints the machine
+checked before/after table (input hashes, per-skill content-hash deltas,
+verdict and score deltas). Outcomes: 6 skills improved to Pass, code-review
+improved Fail→Partial; persistent failures are reported honestly with their
+classified root cause; one regression (vulnerability-assessment) is
+disclosed as run variance with its targeted anchor improved.
+
+Operations:
+
+```make
+make evaluate-v3-fixes   # rerun the 20 affected scenarios (append-only)
+make report-v3           # aggregate the run into report.md + coverage.json
+make compare-v3          # before/after comparison vs v2 records
+```

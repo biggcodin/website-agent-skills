@@ -139,6 +139,9 @@ Serial (dependent):              run tests → only if exit 0 → commit
   justifying it.
 - Every failure has a recorded trace: one adjusted retry, then fallback, or
   an honest report line.
+- The written plan contains no retry with identical arguments — every
+  retry step states the parameter adjusted, or hands off to the
+  pre-declared fallback chain.
 - Final artifacts trace back to verified tool output, never assumed output.
 
 ## Failure handling

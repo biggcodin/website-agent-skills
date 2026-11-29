@@ -102,10 +102,17 @@ acceptable report line.
    - What was attempted: <actions + parameters>
    - Failure type: <taxonomy type — evidence>
    - Preserved results: <list with verified/unverified status>
-   - Recovery applied: <move + outcome>
+   - Recovery applied: <move + outcome — include every retry the run
+     performed (count, and whether arguments were adjusted or identical),
+     every workaround, and every deletion; unlisted retries are invisible
+     violations>
    - Still broken / degraded: <exact remaining gap>
    - Options: <recommended next action + alternatives>
    ```
+   Evaluate every recorded recovery move against the bounded-retry rule
+   (one adjusted retry, then the fallback chain — never identical-
+   argument retries) and the preserve-first rule; name each violation
+   explicitly in the report.
 7. **Escalate when criteria are met** (see decision table below). Escalation
    message: what you need, what you tried, the decision required — one
    message, answerable with one reply.

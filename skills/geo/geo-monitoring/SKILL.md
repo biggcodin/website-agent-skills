@@ -73,6 +73,15 @@ voice.
    - `SoV = cited prompts / total prompts` overall, per engine, and per
      category.
    - Competitor SoV: same computation with their domain in `cited_url`.
+   - Recompute only from the corrected sheet: apply every correction
+     (dedupe, relabel, missed/unavailable cells) BEFORE counting, and show
+     the per-engine and overall arithmetic as `cited/total = pct%`.
+     Denominators count probed cells only — cells logged "probe missed" or
+     "unavailable" stay in the sheet but are excluded from cited/total, and
+     the excluded count is stated. If a
+     stakeholder-supplied figure exists, reconcile it line by line: name
+     the corrections that change it and why the old figure does not
+     reproduce.
    - Trend: compare cycles of the identical prompt-set version — never mix
      versions in one trendline.
 5. **Entity consistency check** (site-side, machine-checkable):
@@ -108,7 +117,10 @@ voice.
 
 - Sheet rows exist for every prompt × engine × cycle cell — gaps are logged
   as "probe missed", not silently dropped.
-- SoV arithmetic reproduces from the sheet columns.
+- SoV arithmetic reproduces from the corrected sheet row by row; every
+  number shown traces to named rows.
+- A rebuilt prompt set states the resulting category share next to each
+  target share, adjusted until within a few points.
 - Entity check prints matches on every tested page; mismatches itemized.
 - Report cites probe dates and engine versions/interfaces used.
 
