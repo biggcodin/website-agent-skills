@@ -3,6 +3,19 @@
 All notable changes to this repository. Format: Keep a Changelog;
 versioning: semver on the library level.
 
+## [1.0.1] — CI enabled
+
+### Changed
+
+- **CI activated**: `docs/ci-workflow.yml` moved to
+  `.github/workflows/validate.yml` so GitHub Actions now runs the
+  validator, the test suite, and the catalog-freshness check on every
+  push to `main` and every pull request. The job runs with least
+  privilege (`permissions: contents: read`). Enabled after the
+  repository token was upgraded with the `workflows` scope.
+- Documentation updated to reference the live workflow path
+  (README, docs/architecture.md, docs/validation.md).
+
 ## [1.0.0] — initial release
 
 ### Added
@@ -69,7 +82,8 @@ versioning: semver on the library level.
 - **CI recipe**: docs/ci-workflow.yml (install to
   `.github/workflows/validate.yml` to enable CI — kept out of that path in
   this commit because the repository token lacked the `workflow` scope;
-  see docs/validation.md).
+  see docs/validation.md). Installed as `.github/workflows/validate.yml`
+  in 1.0.1.
 - **Documentation**: README, CONTRIBUTING, SECURITY, this changelog,
   docs/architecture.md, docs/source-mapping.md (research record for all 12
   mandated sources), docs/attribution.md, docs/validation.md,

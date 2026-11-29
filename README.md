@@ -90,8 +90,8 @@ python3 -m unittest discover -s tests -v  # validator test suite
 The validator checks spec compliance, naming, descriptions, body quality,
 links, duplicates, content overlap, script safety, documentation presence,
 and catalog freshness. Details: [docs/validation.md](docs/validation.md).
-A ready-made CI recipe ([docs/ci-workflow.yml](docs/ci-workflow.yml)) runs
-everything on push/PR once installed to `.github/workflows/`.
+A CI workflow ([.github/workflows/validate.yml](.github/workflows/validate.yml))
+runs everything on every push to `main` and every pull request.
 
 ## Licensing and attribution
 

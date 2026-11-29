@@ -10,7 +10,7 @@ to run everything locally.
 | Structural validation | `scripts/validate_skills.py` | every skill passes spec + repo rules |
 | Unit tests | `tests/test_validate_skills.py` (15 tests) | the validator itself works, fixtures prove happy + failure paths |
 | Full-suite test | real skills validated as test data | the live library is clean |
-| CI | `docs/ci-workflow.yml` (installable) | recipe for running all of the above on push/PR |
+| CI | `.github/workflows/validate.yml` | runs all of the above on every push to `main` and every PR |
 | Manual review | human/maintainer | judgment calls: quality of prose, ethics framing, architecture fit |
 
 Automated validation proves structure and consistency — not that content is
@@ -82,20 +82,18 @@ using both is fine and recommended for releases.
 ## Validation results record
 
 Validation runs are recorded in CHANGELOG.md entries for meaningful changes.
-CI runs on every push and pull request once installed; a red main-branch
+CI runs on every push and pull request; a red main-branch
 check is treated as a stop-the-line event per the engineering standards.
 
-## Enabling CI
+## Continuous integration
 
-The repository token used at initial publication lacked the GitHub
-`workflow` scope, so the pipeline ships as an installable recipe rather
-than a live workflow file:
+CI is installed at `.github/workflows/validate.yml` and runs the
+validator, the test suite, and a catalog-freshness check on every push
+to `main` and every pull request. The job runs with least privilege
+(`permissions: contents: read`) — no write access to the repository is
+granted to the workflow token.
 
-```bash
-cp docs/ci-workflow.yml .github/workflows/validate.yml
-git add .github/workflows/validate.yml && git commit -m "Enable CI"
-git push
-```
-
-The recipe runs the validator, the test suite, and a catalog-freshness
-check on every push and PR.
+Originally the pipeline shipped as an installable recipe
+(`docs/ci-workflow.yml`) because the repository token used at initial
+publication lacked the GitHub `workflows` scope; once the token was
+upgraded, the recipe was installed at the standard path (v1.0.1).

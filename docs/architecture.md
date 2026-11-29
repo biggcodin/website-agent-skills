@@ -42,7 +42,7 @@ Repo-level directories:
 | `scripts/` | `validate_skills.py` (validator), `generate_catalog.py` |
 | `tests/` | unit tests for the validator + fixtures (valid and intentionally invalid) |
 | `docs/` | architecture (this file), research mapping, attribution, validation guide, generated catalog, usage guide |
-| `docs/ci-workflow.yml` | installable CI recipe: validation + tests + catalog freshness on every push/PR (see docs/validation.md) |
+| `.github/workflows/validate.yml` | CI workflow: validation + tests + catalog freshness on every push/PR (see docs/validation.md) |
 
 ## Key design decisions
 

@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
 
+# Least privilege: this job only checks out code and runs local validation
+# (validator, unit tests, catalog freshness). No write access is required.
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
