@@ -1,0 +1,82 @@
+# Changelog
+
+All notable changes to this repository. Format: Keep a Changelog;
+versioning: semver on the library level.
+
+## [1.0.0] — initial release
+
+### Added
+
+- **Library architecture**: 11 skill domains, agents/workflows/standards/
+  references/templates layers, spec-strict frontmatter policy, generated
+  catalog, validation pipeline (docs/architecture.md).
+- **80 skills** across 11 domains (see docs/skill-catalog.md for the
+  generated index with descriptions):
+  - ui-ux (12): ux-research, user-journey-mapping, interaction-design,
+    visual-hierarchy, typography-systems, color-systems, design-systems,
+    responsive-design, landing-page-design, dashboard-design,
+    conversion-design, ui-ux-critique
+  - frontend (8): frontend-architecture, component-architecture,
+    semantic-html, css-engineering, typescript-practices, state-management,
+    frontend-debugging, frontend-testing
+  - security (13): threat-modeling, secure-coding, secure-code-review,
+    web-vulnerabilities, api-security, authn-authz, security-headers,
+    secrets-management, supply-chain-security, vulnerability-assessment,
+    privacy-engineering, security-architecture-review, agent-security
+  - seo (7): technical-seo, on-page-seo, keyword-research,
+    content-optimization, structured-data, crawl-index-management, seo-audit
+  - geo (4): geo-foundations, geo-content, geo-technical, geo-monitoring
+  - aeo (3): aeo-content, featured-snippets, aeo-structured-data
+  - accessibility (6): wcag-audit, accessible-html, keyboard-screen-reader,
+    accessible-forms, accessible-components, accessibility-testing
+  - performance (5): web-performance-analysis, core-web-vitals,
+    asset-optimization, caching-strategies, rendering-performance
+  - testing (6): test-planning, unit-integration-testing, e2e-testing,
+    regression-testing, debugging-methodology, qa-process
+  - code-quality (8): code-review, refactoring, software-architecture,
+    clean-code, design-patterns, technical-debt, documentation-practices,
+    dependency-analysis
+  - agent-engineering (8): task-planning, tool-orchestration,
+    context-management, skill-selection, agent-workflow-design,
+    agent-evaluation, error-recovery, prompt-engineering
+- **15 skill-local reference files** for the deepest topics (token
+  architecture, rendering strategy matrix, CSS architecture, vulnerability
+  catalog, API checklist, supply-chain tooling, technical SEO checklist,
+  schema types guide, ARIA patterns, image formats, refactoring catalog,
+  architecture patterns, prompt patterns, landing blueprint, critique
+  rubric).
+- **8 agents**: ui-ux-design-reviewer, frontend-engineer, security-auditor,
+  accessibility-auditor, search-visibility-optimizer, qa-engineer,
+  performance-engineer, skill-architect.
+- **9 workflows**: ui-ux-design-review, frontend-build-verify,
+  security-assessment-remediation, technical-seo-audit,
+  geo-aeo-content-optimization, accessibility-audit-remediation,
+  performance-audit-optimization, code-review-refactoring,
+  comprehensive-engineering-review.
+- **9 shared standards**: engineering, security (ethics + severity scale),
+  ui-ux, accessibility, testing, code review, documentation, agent
+  operation (instruction hierarchy, truthfulness rules), seo/geo/aeo
+  (measurement + reporting).
+- **5 shared references**: OWASP Top 10 map, WCAG 2.2 quick reference,
+  Core Web Vitals thresholds, Agent Skills spec summary, skill authoring
+  checklist.
+- **5 templates**: skill, reference file, agent, workflow, audit report.
+- **Tooling**: scripts/validate_skills.py (15-check validator, stdlib-first
+  with PyYAML fallback), scripts/generate_catalog.py, Makefile.
+- **Tests**: 15 unit tests covering the validator, YAML parsing, fixtures
+  (valid / bad-name / missing-desc), the full live library, duplicate and
+  overlap checks, and catalog consistency.
+- **CI recipe**: docs/ci-workflow.yml (install to
+  `.github/workflows/validate.yml` to enable CI — kept out of that path in
+  this commit because the repository token lacked the `workflow` scope;
+  see docs/validation.md).
+- **Documentation**: README, CONTRIBUTING, SECURITY, this changelog,
+  docs/architecture.md, docs/source-mapping.md (research record for all 12
+  mandated sources), docs/attribution.md, docs/validation.md,
+  docs/usage.md, generated docs/skill-catalog.md.
+
+### Validation record (initial release)
+
+- `python3 scripts/validate_skills.py`: 80 skills, 0 issues.
+- `python3 -m unittest discover -s tests`: 15/15 passed.
+- Catalog regenerated from live metadata; consistency check passes.

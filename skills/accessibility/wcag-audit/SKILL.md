@@ -1,0 +1,151 @@
+---
+name: wcag-audit
+description: >-
+  Performs a WCAG 2.2 AA conformance audit of a web page or component:
+  automated scanning with axe-core plus a structured manual pass covering
+  keyboard, contrast, semantics, and ARIA correctness, producing a
+  prioritized conformance report with success criteria numbers, severities,
+  and a retest plan. Use when checking accessibility compliance, before
+  releases, or when users report accessibility barriers.
+license: MIT
+metadata:
+  domain: accessibility
+  version: "1.0.0"
+  author: website-agent-skills
+  tags: wcag, audit, conformance, axe, lighthouse, compliance
+  related: accessibility-testing, accessible-html, keyboard-screen-reader
+---
+
+# WCAG 2.2 AA Conformance Audit
+
+Produces a defensible conformance verdict for a page, flow, or component set
+against WCAG 2.2 Level AA. The method layers an automated scan (broad recall)
+with a manual pass (accuracy), because tools alone catch only a minority of
+failures. Output is a severity-ranked report that maps every finding to a
+success criterion (SC) and closes with a retest plan.
+
+## When to use
+
+- Pre-release or quarterly conformance check on a page, template, or flow.
+- A user or stakeholder reports a barrier: "screen reader says nothing",
+  "can't tab out of the modal", "text is unreadable".
+- After shipping new components or redesigning a template.
+- Re-running an audit after a fix cycle to show before/after deltas.
+
+## When not to use
+
+- Fixing one known issue: use accessible-html, accessible-forms, or
+  accessible-components directly instead.
+- Building permanent regression coverage: that is accessibility-testing.
+- Diagnosing speed or bundle size: performance skills own that domain.
+- Legal certification: this produces engineering evidence, not a legal opinion.
+
+## Prerequisites
+
+- Node 18+ with Chromium available (axe CLI and Lighthouse drive headless Chrome).
+- A reachable target: deployed URL or `http://localhost:3000`.
+- Test credentials for authenticated states; never audit real user accounts.
+- The WCAG 2.2 quick reference (see References) for SC numbering.
+
+## Procedure
+
+1. Define scope precisely: list URLs, viewports (320 px and 1280 px),
+   zoom levels (200%), and dynamic states to cover (modal open, error shown,
+   menu expanded). An audit without dynamic states misses half the issues.
+2. Run the automated scan for every URL and state:
+
+   ```bash
+   npx axe http://localhost:3000 --exit
+   npx axe http://localhost:3000 --tags wcag2a,wcag2aa,wcag21aa,wcag22aa --exit
+   ```
+
+   `--exit` forces a non-zero exit code on violations so the command can gate
+   a release script. Add Lighthouse as an independent second scanner:
+
+   ```bash
+   npx lighthouse http://localhost:3000 --only-categories=accessibility \
+     --output=json --output-path=./a11y-lh.json --chrome-flags="--headless=new"
+   ```
+
+3. Triage automated output: deduplicate per component, discard false
+   positives with written evidence, and treat `needs review` / `incomplete`
+   items as unverified leads, never as confirmed failures.
+4. Manual keyboard pass (full script in keyboard-screen-reader): tab order,
+   traps, visible focus indicators, skip link, modal focus in/out, no mouse.
+5. Manual contrast pass: text >= 4.5:1 (>= 3:1 for >= 24 px or 18.66 px bold)
+   and UI components/indicators >= 3:1 (SC 1.4.3, 1.4.11). Sample every text
+   style from design tokens via the devtools color picker or WebAIM contrast
+   checker; do not sample pixel by pixel.
+6. Manual semantics pass (accessible-html covers fixes): landmarks, one h1,
+   no skipped heading levels, alt text, table headers, `lang`, page title.
+7. Name/role/value pass (SC 4.1.2) on every custom widget using the devtools
+   Elements > Accessibility pane.
+8. Map every confirmed finding to SC number(s) using the quick reference,
+   assign severity per the table below, and attach evidence: CSS selector,
+   screenshot, or the command output line that surfaced it.
+9. Emit the report, one row per finding, sorted by severity:
+
+   | # | Severity | SC | Location (selector/URL) | Finding | Evidence | Fix sketch |
+
+10. Agree a retest plan: after fixes, re-run the exact scan commands, then
+    manually reproduce each Critical/Serious finding to confirm closure.
+
+Severity model:
+
+| Severity | Definition | Example |
+|----------|-----------|---------|
+| Critical | Blocks a whole user group from completing a task | Keyboard trap in checkout; unlabeled submit |
+| Serious | Major barrier with a painful workaround | Errors never announced; key fields unlabeled |
+| Moderate | Significant friction, workaround exists | 3.9:1 body contrast; illogical focus order |
+| Minor | Cosmetic or resilience gap | Redundant alt text; missing figure caption |
+
+## Decision guidance
+
+| Situation | Action |
+|-----------|--------|
+| axe violation with an obvious fix | Log with SC + severity; fix in this cycle |
+| axe `needs review` item | Verify manually; report only if confirmed |
+| Two scanners disagree | Manual reproduction wins over tool score |
+| Finding maps to best-practice only | Log as advisory; not an AA conformance failure |
+| Single-page app with many states | Scan each route AND each interactive state |
+| Very large site (100+ templates) | Audit each template type, not every URL |
+
+## Verification
+
+- `npx axe http://localhost:3000 --tags wcag2a,wcag2aa,wcag21aa,wcag22aa --exit`
+  returns exit code 0 after fixes.
+- Every report row has an SC number, a severity, and reproducible evidence.
+- Each Critical/Serious finding was manually reproduced before the fix and
+  re-tested (clean) after it.
+- A keyboard-only walkthrough of the audited flow completes end to end.
+
+## Failure handling
+
+- Target unreachable or authenticated: request staging credentials; do not
+  audit production accounts.
+- axe CLI times out on a heavy SPA: retry with `--timeout 60000`, scan route
+  by route, or fall back to the axe browser extension and import its JSON.
+- Scan returns zero findings on an obviously broken page: automation is not
+  the verdict — the manual passes (steps 4-7) are mandatory, never skipped.
+
+## Limitations
+
+- Automated tools catch roughly a third of WCAG failures; the manual passes
+  carry the conformance verdict.
+- Subjective criteria (e.g. descriptive heading quality, SC 2.4.6) get
+  heuristic checks only.
+- WCAG 2.2 AAA, native apps, and PDFs are out of scope.
+- Results expire: any template or component change invalidates affected rows.
+
+## Completion criteria
+
+- [ ] Automated scan run on every in-scope URL and state; exit codes recorded.
+- [ ] Keyboard, contrast, semantics, and name/role/value passes all performed.
+- [ ] Every finding mapped to SC number + severity with evidence attached.
+- [ ] Report delivered, sorted by severity, with fix sketches.
+- [ ] Retest plan agreed with an owner and the exact re-run command.
+
+## References
+
+- ../../../standards/accessibility-standards.md — repo accessibility rules.
+- ../../../references/wcag-2-2-quick-reference.md — SC numbers for report rows.

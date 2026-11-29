@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node (if skill scripts are developed locally)
+node_modules/
+
+# Local artifacts
+*.log
+.env
+.env.*
