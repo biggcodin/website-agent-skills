@@ -93,6 +93,23 @@ and catalog freshness. Details: [docs/validation.md](docs/validation.md).
 A CI workflow ([.github/workflows/validate.yml](.github/workflows/validate.yml))
 runs everything on every push to `main` and every pull request.
 
+## Behavioral evaluation
+
+Structure passing is not the same as working. The
+[evaluations/](evaluations/) layer measures how skills **actually perform**:
+a real model is given a skill's full SKILL.md plus a concrete task with a
+real input artifact (broken markup, vulnerable code, a weak draft...), and
+the output is scored as Pass / Partial / Fail with a full evidence record
+(verbatim outputs, deterministic format checks, judge verdicts with quotes,
+model version, hashes). One scenario per domain (11 total). Run guide and
+the committed sample run: [docs/evaluation.md](docs/evaluation.md) and
+[evaluations/results/2026-11-29-behavioral-v1/run-summary.md](evaluations/results/2026-11-29-behavioral-v1/run-summary.md).
+
+```bash
+make evaluate-list   # list scenarios
+make evaluate        # run all (requires the z-ai CLI or another adapter)
+```
+
 ## Licensing and attribution
 
 This library is **MIT-licensed** and entirely **original content**. Source

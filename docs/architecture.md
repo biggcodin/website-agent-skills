@@ -41,7 +41,8 @@ Repo-level directories:
 | `templates/` | authoring templates: skill, reference file, agent, workflow, audit report |
 | `scripts/` | `validate_skills.py` (validator), `generate_catalog.py` |
 | `tests/` | unit tests for the validator + fixtures (valid and intentionally invalid) |
-| `docs/` | architecture (this file), research mapping, attribution, validation guide, generated catalog, usage guide |
+| `evaluations/` | behavioral evaluation system (independent from structural validation): scenarios with real inputs, model adapters, evidence-based Pass/Partial/Fail records (see docs/evaluation.md) |
+| `docs/` | architecture (this file), research mapping, attribution, validation guide, behavioral evaluation guide, generated catalog, usage guide |
 | `.github/workflows/validate.yml` | CI workflow: validation + tests + catalog freshness on every push/PR (see docs/validation.md) |
 
 ## Key design decisions

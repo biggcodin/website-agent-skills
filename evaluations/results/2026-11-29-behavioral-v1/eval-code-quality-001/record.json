@@ -1,0 +1,123 @@
+{
+  "scenario": {
+    "id": "eval-code-quality-001",
+    "domain": "code-quality",
+    "title": "Code review and refactoring plan for a smell-heavy function",
+    "version": "1.0"
+  },
+  "skills_under_test": {
+    "names": [
+      "code-quality/code-review",
+      "code-quality/refactoring"
+    ],
+    "sha256": {
+      "code-quality/code-review": "53e85b3f166355c39ac63722fa184398e4d5804b64e78881bbd2a03c0fa37451",
+      "code-quality/refactoring": "2782ac78cce799a0f567280fb2f1a403152a8be861c1234d88fe9c3d88d503cf"
+    }
+  },
+  "input_files": {
+    "input/process_orders.py": "b659d3a156a105dfc6ff41903d7ea580eba35637bc072266d834cedab81f1efa"
+  },
+  "executed_at": "2026-11-29T18:16:20Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1213,
+      "prompt_tokens": 3613,
+      "total_tokens": 4826
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v1",
+  "prompt_sha256": "0a87ba44d1757854ffa2486622e5a2b86860fca13ed3c0e1620edd6bbb855f4f",
+  "output_sha256": "22e01fdb935d0409062da224f17b7ea1fa8ef1bcc2db960b7ccd3c54efd1a900",
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.9,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 0.94,
+    "anchor_details": [
+      {
+        "id": "C1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The function violates the single responsibility principle. It handles discount calculation, VIP processing, output formatting, and file writing - all in one function."
+      },
+      {
+        "id": "C2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Magic numbers make the code hard to understand and maintain. What does 0.25 represent? Why 100? Why 5? These values are not documented and would require deep understanding to modify."
+      },
+      {
+        "id": "C3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The code for writing output is duplicated with only a small variation in the message format."
+      },
+      {
+        "id": "C4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "The code uses index-based access to order data (o[0], o[1], o[2], o[3]). This makes the code unclear about what each position represents"
+      },
+      {
+        "id": "C5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The code uses index-based access to order data (o[0], o[1], o[2], o[3]). This makes the code unclear about what each position represents and changes to the order structure would break the code."
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "1. **Extract Function - Calculate Discount**\n2. **Replace Magic Number with Named Constant**\n3. **Extract Function - Process Order**\n4. **Extract Function - Format Output**\n5. **Extract Function - Write Backup File**\n6. **Extract Function - Process Orders**"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "VIP_DISCOUNT = 0.25\nSTANDARD_DISCOUNT = 0.1\nFREE_SHIPPING_THRESHOLD = 100\nFREE_SHIPPING_DISCOUNT = 5"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Findings\n\n## Refactoring plan\n\n## Risks and verification"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "### Verification Steps\n\n1. **Characterization Test**: Create a test that captures the exact behavior of the original function with various input cases"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Extract"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "def process("
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Refactor"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "test"
+    }
+  ]
+}

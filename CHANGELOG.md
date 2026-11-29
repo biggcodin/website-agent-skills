@@ -3,6 +3,47 @@
 All notable changes to this repository. Format: Keep a Changelog;
 versioning: semver on the library level.
 
+## [1.1.0] — behavioral evaluation system
+
+### Added
+
+- **`evaluations/` layer** measuring how skills actually perform when a
+  real model applies them to concrete tasks — independent from the
+  structural validator by design (no shared code, separate pipeline).
+- **Harness** (`evaluations/harness/run_evaluation.py`): scenario
+  discovery, prompt assembly from real SKILL.md content, pluggable model
+  adapters (stdin/stdout JSON protocol), deterministic format checks,
+  evidence-required LLM judging, Pass/Partial/Fail classification, and
+  full evidence records (`record.json`, verbatim `output.md`,
+  `judge-raw.md`, `prompt.md`, human-readable `evaluation.md`).
+- **Two model adapters**: `zai_cli.py` (z-ai CLI; reports the concrete
+  model name) and `openai_compat.py` (any OpenAI-compatible endpoint;
+  stdlib-only). The harness refuses to fabricate results without an
+  adapter and records Unscored/Error states honestly.
+- **11 scenarios** (one per domain) with real committed inputs and seeded,
+  technically-accurate anchors: ui-ux hero critique (6 defects), frontend
+  semantic rewrite, security defensive review of 5 vulnerabilities, SEO
+  on-page optimization with measurable title/meta limits, GEO citability
+  rewrite, AEO snippet eligibility with word-count gates, WCAG 2.2 form
+  audit (6 violations), Core Web Vitals diagnosis, discount-function test
+  planning (stacking-cap trap), code-quality review of 5 smells, and
+  prompt-engineering upgrade of an under-specified prompt.
+- **Real sample run** committed at
+  `evaluations/results/2026-11-29-behavioral-v1/`: model `glm-4-plus`,
+  all 11 domains executed with verbatim outputs and judge evidence
+  (plus a second `eval-aeo-001` smoke run retained as repeatability
+  evidence — 0.725 vs 0.80 across runs, disclosed).
+- **Docs**: docs/evaluation.md (operational guide, extension guide,
+  limitations), evaluations/README.md, evaluations/RUBRIC.md; README
+  and docs/architecture.md updated; Makefile gained `evaluate` /
+  `evaluate-list` targets.
+
+### Fixed
+
+- Makefile recipes used spaces instead of tabs, so every `make` target
+  failed with "missing separator". Recipes now use tabs (`make validate`
+  / `make test` / `make ci` verified working).
+
 ## [1.0.1] — CI enabled
 
 ### Changed

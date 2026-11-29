@@ -1,0 +1,121 @@
+{
+  "scenario": {
+    "id": "eval-geo-001",
+    "domain": "geo",
+    "title": "Rewrite an article for generative-engine citability",
+    "version": "1.0"
+  },
+  "skills_under_test": {
+    "names": [
+      "geo/geo-content"
+    ],
+    "sha256": {
+      "geo/geo-content": "9e87a8156c4b35802289f2b328423decd5d13edb75819147f1a24bd6bbd84614"
+    }
+  },
+  "input_files": {
+    "input/geo-article.md": "320274904a4229b02bdd69f2a61a4c60ba41480c82bade53b32fb9bc6a5442e4"
+  },
+  "executed_at": "2026-11-29T18:16:57Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 569,
+      "prompt_tokens": 2145,
+      "total_tokens": 2714
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v1",
+  "prompt_sha256": "afa0422e6b15b9e3abc5657d6e9b048261d1d29c690a99729395c5d5a3d5da9d",
+  "output_sha256": "a02a48e0176e7f1101359269aeaa8ae43a5f7537cc99c9f20ca1ba5281aacde3",
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.8,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 0.88,
+    "anchor_details": [
+      {
+        "id": "G1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Most healthy adults should consume approximately 2.7 liters (91 ounces) of total water per day for women and 3.7 liters (125 ounces) for men"
+      },
+      {
+        "id": "G2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The U.S. National Academies of Sciences, Engineering, and Medicine recommends that men consume approximately 3.7 liters (125 ounces) of total water daily"
+      },
+      {
+        "id": "G3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Does coffee and tea count toward my daily water intake? A: Yes, coffee and tea contribute to your daily fluid intake"
+      },
+      {
+        "id": "G4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "according to the U.S. National Academies of Sciences, Engineering, and Medicine"
+      },
+      {
+        "id": "G5",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "no corresponding passage found"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "according to the U.S. National Academies of Sciences, Engineering, and Medicine"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The U.S. National Academies of Sciences, Engineering, and Medicine recommends that men consume approximately 3.7 liters (125 ounces) of total water daily"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Direct answer ## Key facts ## FAQ ## Sources"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Q: Does coffee and tea count toward my daily water intake? A: Yes, coffee and tea contribute to your daily fluid intake"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "2.7 liter"
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=0, expected [0,1]"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "National Academies"
+    }
+  ]
+}

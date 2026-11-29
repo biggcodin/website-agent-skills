@@ -1,0 +1,129 @@
+{
+  "scenario": {
+    "id": "eval-ui-ux-001",
+    "domain": "ui-ux",
+    "title": "Hero-section critique against seeded visual-hierarchy defects",
+    "version": "1.0"
+  },
+  "skills_under_test": {
+    "names": [
+      "ui-ux/ui-ux-critique",
+      "ui-ux/visual-hierarchy"
+    ],
+    "sha256": {
+      "ui-ux/ui-ux-critique": "85b757f995e75435ada120c7d3e23d511fb44324651cd38a8c69439cd14543e3",
+      "ui-ux/visual-hierarchy": "94936990b7bd4877bb5fbe3b661dc5d9ca05c23b716bbaf1c38b58f712188e6b"
+    }
+  },
+  "input_files": {
+    "input/hero-page.html": "f90c906b61ccac01cba7b2a6dad44f49e0f5b98a28d8affc4c1ee2d720cd1a27"
+  },
+  "executed_at": "2026-11-29T18:18:10Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 983,
+      "prompt_tokens": 5454,
+      "total_tokens": 6437
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v1",
+  "prompt_sha256": "16bf354e544aa4e710932f7d438619a27cd3c8d0faee6ef38f606b1f4da2ad3a",
+  "output_sha256": "35d1889691d6fc9f51036e8e121962f77abdb8662c7a0fd6339ef1b24859ab8e",
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.8333,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 0.9,
+    "anchor_details": [
+      {
+        "id": "U1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The 'Submit' button uses #d9d4e8 text on #f5f0ff background, which has insufficient contrast (approximately 1.2:1) - well below the WCAG AA standard of 4.5:1 for text."
+      },
+      {
+        "id": "U2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The heading sizes (22px for h1, 34px for h2) do not establish a clear hierarchy, with a ratio of only 1.55x between them, below the recommended 1.2x minimum for adjacent levels."
+      },
+      {
+        "id": "U3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The paragraph uses `text-align: justify` which creates awkward word spacing and reduces readability, especially for long blocks of text."
+      },
+      {
+        "id": "U4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Both buttons have the same size and padding, with no visual distinction to indicate which is the primary call-to-action. The 'Submit' button uses a light background with light text."
+      },
+      {
+        "id": "U5",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "no corresponding passage found"
+      },
+      {
+        "id": "U6",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The padding values (40px, 24px, 37px, 12px) don't follow a consistent 4/8-based spacing scale, creating an inconsistent rhythm."
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Selector: `.hero h2` Change: Increase font size to clamp(2rem, 4vw, 2.5rem) and add `font-weight: 700` Impact: Creates a clear focal point with the main headline"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The 'Submit' button uses #d9d4e8 text on #f5f0ff background, which has insufficient contrast (approximately 1.2:1) - well below the WCAG AA standard of 4.5:1 for text."
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Critique ### Hierarchy ### Legibility ### Interaction ### Spacing ## Recommendations ## Priority summary"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The hero section lacks a clear visual hierarchy with multiple elements competing for attention. The gradient background, the heading, the paragraph, and both buttons all have similar visual weight"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "1.2:1"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "P1"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": ".btn-primary"
+    }
+  ]
+}

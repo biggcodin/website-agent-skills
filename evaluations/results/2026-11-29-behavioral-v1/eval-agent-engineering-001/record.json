@@ -1,0 +1,123 @@
+{
+  "scenario": {
+    "id": "eval-agent-engineering-001",
+    "domain": "agent-engineering",
+    "title": "Upgrading an under-specified prompt into a production prompt",
+    "version": "1.0"
+  },
+  "skills_under_test": {
+    "names": [
+      "agent-engineering/prompt-engineering",
+      "agent-engineering/task-planning"
+    ],
+    "sha256": {
+      "agent-engineering/prompt-engineering": "313747806929a193b137c360232ae1390bf80b78670c7861b31300ae883835a6",
+      "agent-engineering/task-planning": "60297bde41c7f879fd4f39547067032cf3a4f38367ce7ab7309dd89f9f2a98cc"
+    }
+  },
+  "input_files": {
+    "input/vague-prompt.txt": "1e689baede025b666b74bc60d8ff9ad9166bdd11638cd7bb093ebeee2daf05ca"
+  },
+  "executed_at": "2026-11-29T18:16:01Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1439,
+      "prompt_tokens": 4215,
+      "total_tokens": 5654
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v1",
+  "prompt_sha256": "98c0d552d5690cc3cdac089a147f769f07bc6ebbc6dc9f5f0d577f867ad6b60d",
+  "output_sha256": "1e4dc5cadee5c2a0e07ffceb08fc05cb8b92dbd7995f8e7c9f598f08ff707cfc",
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 1.0,
+    "anchor_details": [
+      {
+        "id": "AG1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "You are a technical content writer specializing in AI topics for enterprise audiences."
+      },
+      {
+        "id": "AG2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Audience: Business leaders and technology decision-makers in enterprise organizations"
+      },
+      {
+        "id": "AG3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Constraints: Write in professional but accessible language... Word count must be between 800-1000 words"
+      },
+      {
+        "id": "AG4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Output contract: The output must be a single Markdown document with the following structure"
+      },
+      {
+        "id": "AG5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Success criteria: Include at least 3 specific, current examples... Maintain a balanced perspective"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The rewritten prompt is directly usable with no placeholders left unexplained."
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Component rationale table explains how each addition fixes original failure modes."
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Follows required structure with Production prompt, Component rationale, and Expected failure modes sections."
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Constraints are measurable: '800-1000 words', 'at least 3 specific examples', 'at least one recent statistic'."
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['Role']"
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['Constraints', 'Requirements']"
+    },
+    {
+      "type": "contains_any",
+      "ok": true,
+      "detail": "present: ['Success criteria']"
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=7, expected [6,40]"
+    }
+  ]
+}

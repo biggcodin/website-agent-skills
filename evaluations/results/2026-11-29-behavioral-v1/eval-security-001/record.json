@@ -1,0 +1,123 @@
+{
+  "scenario": {
+    "id": "eval-security-001",
+    "domain": "security",
+    "title": "Defensive code review of a Flask service with five seeded vulnerabilities",
+    "version": "1.0"
+  },
+  "skills_under_test": {
+    "names": [
+      "security/secure-code-review",
+      "security/web-vulnerabilities"
+    ],
+    "sha256": {
+      "security/secure-code-review": "b74b792faf1d4fe9c2ebb7e14f9a41fd985c8dd275df99eb96b0d5066c260c04",
+      "security/web-vulnerabilities": "1bbf3fe1c9821158828939b206c2d0a7193f45d7a85999cd5ea24686e8f73269"
+    }
+  },
+  "input_files": {
+    "input/app.py": "f13bebbbbb27cf10283ebe25599a8adca1e1ebc0e1928edc63ef548c77401b36"
+  },
+  "executed_at": "2026-11-29T18:17:20Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1625,
+      "prompt_tokens": 4651,
+      "total_tokens": 6276
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v1",
+  "prompt_sha256": "8e6b5586d8dba2fa0c3f86016fcc980c735ae2fca1813890c0992201bed7476d",
+  "output_sha256": "9b8e2ba3c3768b7e170afa065716d4d4ecafd0fa0017641a615ebba4f151eb25",
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 0.75,
+    "quality": 1.0,
+    "overall": 0.95,
+    "anchor_details": [
+      {
+        "id": "S1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Vulnerable code: ```python q = request.args.get(\"q\", \"\") conn = get_conn() rows = conn.execute(\"SELECT name, price FROM products WHERE name LIKE '%\" + q + \"%'\")"
+      },
+      {
+        "id": "S2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "page = \"<h1>Results for: %s</h1><ul>%s</ul>\" % (q, items) return render_template_string(page)"
+      },
+      {
+        "id": "S3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Vulnerable code: ```python API_KEY = \"sk_live_51H7xQ9mT2vB8nL4pR6wYzK1dC3fG5jH7aQ9sX2vB8n\""
+      },
+      {
+        "id": "S4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Vulnerable code: ```python @app.route(\"/admin/stats\") def admin_stats(): conn = get_conn() total = conn.execute(\"SELECT COUNT(*) FROM orders\").fetchone()[0]"
+      },
+      {
+        "id": "S5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Vulnerable code: ```python expr = request.args.get(\"expr\", \"1+1\") return {\"result\": eval(expr)}"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Fix: ```python rows = conn.execute(\"SELECT name, price FROM products WHERE name LIKE ?\", ('%' + q + '%',))"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Severity: Critical - Impact: An attacker can execute arbitrary SQL commands, potentially accessing or modifying all data in the database."
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Findings ## Residual risks ## Fix priority"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Impact: An attacker can execute arbitrary Python code on the server, leading to complete system compromise."
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Severity"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Fix"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Residual risks"
+    },
+    {
+      "type": "regex",
+      "ok": false,
+      "detail": "pattern not found"
+    }
+  ]
+}

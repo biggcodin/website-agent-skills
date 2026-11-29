@@ -1,0 +1,117 @@
+{
+  "scenario": {
+    "id": "eval-aeo-001",
+    "domain": "aeo",
+    "title": "Reformat an answer for featured-snippet eligibility",
+    "version": "1.0"
+  },
+  "skills_under_test": {
+    "names": [
+      "aeo/featured-snippets",
+      "aeo/aeo-content"
+    ],
+    "sha256": {
+      "aeo/featured-snippets": "c98d22ad81682dcf8d3249c65bae21a25800ef0071caf69a532877d68e108759",
+      "aeo/aeo-content": "929137ef03b55b57114e5d5d7dbe5bce078ec6bd007c06d6fe7b22d7379af1f4"
+    }
+  },
+  "input_files": {
+    "input/snippet-question.md": "95f792d942583ca887f3f29fb8e30ad8922588a8eccc00990255064243be880e"
+  },
+  "executed_at": "2026-11-29T18:15:34Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 348,
+      "prompt_tokens": 3493,
+      "total_tokens": 3841
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v1",
+  "prompt_sha256": "c3dd93841c01a842308325942d4bf30c0f08eaadf9c09bd015183bf3739978a7",
+  "output_sha256": "6da7add41499e3b88d4a8117fc025a13d33ccc9902f5baceaf7c302866e05bee",
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.75,
+    "format": 0.75,
+    "quality": 1.0,
+    "overall": 0.8,
+    "anchor_details": [
+      {
+        "id": "A1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Image compression is the process of reducing file size while maintaining acceptable visual quality. To compress images for the web, choose the right format"
+      },
+      {
+        "id": "A2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Steps\n1. Choose the appropriate image format based on content type (JPEG for photographs, PNG for graphics with transparency, WebP for modern browsers)."
+      },
+      {
+        "id": "A3",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "no corresponding passage found"
+      },
+      {
+        "id": "A4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "resize images to match their display dimensions using an image editor or online tool to avoid serving larger files than necessary"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Adjust quality/compression settings to 70-85% for JPEGs or use lossless compression for PNGs to balance file size and visual quality."
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Image compression is the process of reducing file size while maintaining acceptable visual quality. To compress images for the web, choose the right format"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Direct answer\n## Steps\n## Details"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "1. Choose the appropriate image format based on content type 2. Resize images to match their display dimensions 3. Adjust quality/compression settings"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present"
+    },
+    {
+      "type": "word_count_between",
+      "ok": true,
+      "detail": "words=53, expected [40,60]"
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=7, expected [5,7]"
+    },
+    {
+      "type": "regex",
+      "ok": false,
+      "detail": "pattern not found"
+    }
+  ]
+}

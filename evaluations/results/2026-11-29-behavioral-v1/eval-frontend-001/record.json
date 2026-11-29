@@ -1,0 +1,129 @@
+{
+  "scenario": {
+    "id": "eval-frontend-001",
+    "domain": "frontend",
+    "title": "Semantic rewrite of a div-soup page with heading-order defects",
+    "version": "1.0"
+  },
+  "skills_under_test": {
+    "names": [
+      "frontend/semantic-html",
+      "frontend/component-architecture"
+    ],
+    "sha256": {
+      "frontend/semantic-html": "1d6c689c50f23bfd5a37cd2480a0265dc97b9bc3c23e0fc15fd2ed138e1e6180",
+      "frontend/component-architecture": "191c62b3b9443e8216bebf679e42831a680983ee9ca7f5b7101257afc758be31"
+    }
+  },
+  "input_files": {
+    "input/div-soup.html": "c3b6e68df5bbffe3edb4679c8fcf1c88e9ff93e7897e2b26f8719d7dcc484bb4"
+  },
+  "executed_at": "2026-11-29T18:16:41Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 772,
+      "prompt_tokens": 3400,
+      "total_tokens": 4172
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v1",
+  "prompt_sha256": "dec0df3cae44896c0236ba7a9735032a71499b7691930edd470f2dccb57ca664",
+  "output_sha256": "868ea0707a3daf0d1135b33c57e03ffaddaba8a204667a51f176c30699711091",
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.8333,
+    "format": 0.75,
+    "quality": 1.0,
+    "overall": 0.85,
+    "anchor_details": [
+      {
+        "id": "F1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Wrapped the top section in a `<header>` element to establish a landmark region"
+      },
+      {
+        "id": "F2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Wrapped navigation links in a `<nav>` element with `aria-label` for accessibility"
+      },
+      {
+        "id": "F3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Wrapped the main content area in a `<main>` element to establish the primary content landmark"
+      },
+      {
+        "id": "F4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Wrapped the footer content in a `<footer>` element to establish a landmark region"
+      },
+      {
+        "id": "F5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Changed the h4 to h2 to maintain proper heading hierarchy (never skip down from h1 to h4)"
+      },
+      {
+        "id": "F6",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "no corresponding passage found"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Added proper HTML5 document structure with `<!DOCTYPE>`, `<html>`, `<head>`, and `<body>` tags"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Converted product containers to `<article>` elements as they represent self-contained content"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Rewritten HTML\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>ShopFast - Summer Sale</title>\n</head>\n<body>\n  <header class=\"top\">\n    <div class=\"logo\">ShopFast</div>\n    <nav aria-label=\""
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Changed product headings from h4 to h3 to maintain proper heading hierarchy"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present"
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=1, expected [1,1]"
+    },
+    {
+      "type": "contains_none",
+      "ok": false,
+      "detail": "unknown check type: contains_none"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "<h2>"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "scenario": {
+    "id": "eval-testing-001",
+    "domain": "testing",
+    "title": "Test plan coverage for a discount function with planted edge cases",
+    "version": "1.0"
+  },
+  "skills_under_test": {
+    "names": [
+      "testing/test-planning",
+      "testing/unit-integration-testing"
+    ],
+    "sha256": {
+      "testing/test-planning": "c81aad26ea36414f79f88a30c9169152c50fd7100bce74cd0772495f1d509436",
+      "testing/unit-integration-testing": "d1208ba9ed7a9a43f023344b7997bd132aae52f1208d58fa66c4632df74487df"
+    }
+  },
+  "input_files": {
+    "input/discount-spec.md": "fbd83ecf180a1178c53bc3f9578b0b3991e7611d22075cace238c11ac0ac95d3"
+  },
+  "executed_at": "2026-11-29T18:17:51Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 1358,
+      "prompt_tokens": 3589,
+      "total_tokens": 4947
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v1",
+  "prompt_sha256": "42886cdb9a70f0201e1f59610f8bdb3a99eb5234997a1862c06c3ac975fc8282",
+  "output_sha256": "eefe2bd1ec7870b7f271cd5628610f0bed685f12fc025e9712e057cc82ea2382",
+  "status": "Pass",
+  "scores": {
+    "anchor": 1.0,
+    "format": 1.0,
+    "quality": 1.0,
+    "overall": 1.0,
+    "anchor_details": [
+      {
+        "id": "T1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "TC-07: (0.01, \"premium\", \"SAVE10\") → 0.01 | TC-08: (10000.00, \"standard\", \"SAVE5\") → 8550.00 | TC-14: (0.00, \"standard\", None) → ValueError | TC-15: (10000.01, \"premium\", None) → ValueError"
+      },
+      {
+        "id": "T2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "TC-01: (10.00, \"none\", None) | TC-02: (100.00, \"standard\", None) | TC-03: (200.00, \"premium\", None) | TC-12: (100.00, \"invalid_tier\", None) → ValueError"
+      },
+      {
+        "id": "T3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "TC-05: (100.00, \"premium\", \"SAVE10\") → 85.00 | TC-06: (100.00, \"premium\", \"SAVE5\") → 80.00"
+      },
+      {
+        "id": "T4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "TC-13: (50.00, \"standard\", \"INVALID_COUPON\") → ValueError"
+      },
+      {
+        "id": "T5",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "TC-10: (10.50, \"standard\", \"SAVE10\") → 8.45 | TC-09: (99.99, \"premium\", \"SAVE10\") → 84.99"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "TC-05: (100.00, \"premium\", \"SAVE10\") → 85.00 | TC-06: (100.00, \"premium\", \"SAVE5\") → 80.00"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Test cases are organized by category: Valid case, Boundary case, Edge case, Error case | Coverage rationale includes equivalence partitioning, boundary value analysis, and decision tables"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Required structure: Scope and risks / Test cases / Coverage rationale | Test cases use TC-xx ID format"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "No redundant duplicate cases; each case tests a distinct behavior | Cases deliberately left out are justified as out of scope"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "TC-01"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "boundar"
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=29, expected [10,40]"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "Coverage"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "scenario": {
+    "id": "eval-performance-001",
+    "domain": "performance",
+    "title": "Core Web Vitals diagnosis from a realistic page profile",
+    "version": "1.0"
+  },
+  "skills_under_test": {
+    "names": [
+      "performance/core-web-vitals",
+      "performance/web-performance-analysis"
+    ],
+    "sha256": {
+      "performance/core-web-vitals": "af90d34f54f41d5e8dc580dc07a26bcf181c3a5ad312f69fd86a313d5dd647e3",
+      "performance/web-performance-analysis": "243b131a8ace2ed1fe8cd67df0f696a1b8de4232f6932dd6c35c8f98d43e4816"
+    }
+  },
+  "input_files": {
+    "input/page-profile.md": "540b88ba66d1769becd3908cee77abd381c5a5ae014925c58755f1e818bc0a66"
+  },
+  "executed_at": "2026-11-29T18:17:08Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 814,
+      "prompt_tokens": 3892,
+      "total_tokens": 4706
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v1",
+  "prompt_sha256": "c1517b6d1c1620602a181c555af1dddc82c451eba66d63e53d035bf8dc9c9c8c",
+  "output_sha256": "1c4035c756ca3c027793e6323b472afabba0ae1be4ef61d7a8ab349efdd2b1b7",
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.8,
+    "format": 1.0,
+    "quality": 0.875,
+    "overall": 0.855,
+    "anchor_details": [
+      {
+        "id": "P1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The LCP element is a 2.1MB hero image with no `preload` or `fetchpriority=\"high\"` attribute"
+      },
+      {
+        "id": "P2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Three render-blocking scripts in head (total ~1.53MB)"
+      },
+      {
+        "id": "P3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Ad iframe injected at 1.8s with no reserved height"
+      },
+      {
+        "id": "P4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "No `Cache-Control` header on HTML response"
+      },
+      {
+        "id": "P5",
+        "score": 0.0,
+        "verdict": "missed",
+        "evidence": "no corresponding passage found"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Threshold judgment: Poor (>4.0s threshold)"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Root causes are traced to specific evidence in the profile"
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Follows required structure with Metric diagnosis / Remediation plan / Verification"
+      },
+      {
+        "id": "Q4",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "Prioritization is provided but not explicitly justified by user impact and effort"
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "contains_all",
+      "ok": true,
+      "detail": "all values present"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "priority"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "2.1MB"
+    },
+    {
+      "type": "regex",
+      "ok": true,
+      "detail": "defer"
+    }
+  ]
+}

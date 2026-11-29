@@ -1,0 +1,128 @@
+{
+  "scenario": {
+    "id": "eval-seo-001",
+    "domain": "seo",
+    "title": "On-page optimization of a weak blog draft with keyword stuffing",
+    "version": "1.0"
+  },
+  "skills_under_test": {
+    "names": [
+      "seo/on-page-seo",
+      "seo/content-optimization"
+    ],
+    "sha256": {
+      "seo/on-page-seo": "5e8921e954ae3ee6aab35b880d0145598a7cf1260ed4348ebb2f74e474ccb8e3",
+      "seo/content-optimization": "226b978e86ec3777517148d2c15c3cd091fc902a7298d77c126b5f51d0fb35c2"
+    }
+  },
+  "input_files": {
+    "input/blog-draft.md": "44375b42ab69639ce7fa01d283e0bdd720f3617e9a83e06aeba2d1bbbff3c2db"
+  },
+  "executed_at": "2026-11-29T18:17:43Z",
+  "model": {
+    "name": "glm-4-plus",
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": false,
+    "usage": {
+      "completion_tokens": 328,
+      "prompt_tokens": 3858,
+      "total_tokens": 4186
+    }
+  },
+  "run_id": "2026-11-29-behavioral-v1",
+  "prompt_sha256": "29a9c39683af047712e44c1483342907eab6e4c30d35db3ea6a95690ae87ddee",
+  "output_sha256": "b332ce6ac4aed60610578c33380df6d47d1a64b026a0b996a94556b95aa6dfc0",
+  "status": "Pass",
+  "scores": {
+    "anchor": 0.9,
+    "format": 0.6,
+    "quality": 1.0,
+    "overall": 0.86,
+    "anchor_details": [
+      {
+        "id": "O1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Title: Finding the Right Running Shoes | Guide"
+      },
+      {
+        "id": "O2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Meta description: Expert advice on choosing running shoes based on your needs."
+      },
+      {
+        "id": "O3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "## Understanding Your Running Needs"
+      },
+      {
+        "id": "O4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "The exact phrase 'best running shoes' appears 7 times in 190 words"
+      },
+      {
+        "id": "O5",
+        "score": 0.5,
+        "verdict": "partial",
+        "evidence": "As someone who has been in the running gear business for eleven years"
+      }
+    ],
+    "quality_details": [
+      {
+        "id": "Q1",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "All factual claims from the original draft are preserved in the revision"
+      },
+      {
+        "id": "Q2",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Understanding your running habits is crucial to making the right choice."
+      },
+      {
+        "id": "Q3",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Title: Finding the Right Running Shoes | Guide"
+      },
+      {
+        "id": "Q4",
+        "score": 1.0,
+        "verdict": "identified",
+        "evidence": "Meta description: Expert advice on choosing running shoes based on your needs."
+      }
+    ]
+  },
+  "format_checks": [
+    {
+      "type": "line_length_between",
+      "ok": false,
+      "detail": "length=39, expected [50,60]"
+    },
+    {
+      "type": "line_length_between",
+      "ok": false,
+      "detail": "length=129, expected [140,160]"
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=1, expected [1,1]"
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=3, expected [2,8]"
+    },
+    {
+      "type": "regex_count",
+      "ok": true,
+      "detail": "count=0, expected [0,2]"
+    }
+  ]
+}
