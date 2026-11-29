@@ -5,8 +5,11 @@ on:
     branches: [main]
   pull_request:
 
-# Least privilege: this job only checks out code and runs local validation
-# (validator, unit tests, catalog freshness). No write access is required.
+# Least privilege. The validate job only checks out code and runs local
+# checks (validator, unit tests, catalog freshness). The separate report
+# job records the run result on the ci-status branch and is the only job
+# granted contents: write. GITHUB_TOKEN pushes never trigger workflows,
+# so the recorder cannot cause recursive runs.
 permissions:
   contents: read
 
@@ -25,13 +28,81 @@ jobs:
         run: pip install pyyaml
 
       - name: Validate skill library
-        run: python3 scripts/validate_skills.py
+        run: |
+          set -o pipefail
+          python3 scripts/validate_skills.py 2>&1 | tee "$RUNNER_TEMP/validate.log"
 
       - name: Run test suite
-        run: python3 -m unittest discover -s tests -v
+        run: |
+          set -o pipefail
+          python3 -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/tests.log"
 
       - name: Check catalog freshness
         run: |
-          python3 scripts/generate_catalog.py
-          git diff --exit-code docs/skill-catalog.md || \
-            (echo "::error::docs/skill-catalog.md is stale — run scripts/generate_catalog.py and commit" && exit 1)
+          set -o pipefail
+          { python3 scripts/generate_catalog.py
+            git diff --exit-code docs/skill-catalog.md || \
+              (echo "::error::docs/skill-catalog.md is stale — run scripts/generate_catalog.py and commit" && exit 1)
+          } 2>&1 | tee "$RUNNER_TEMP/catalog.log"
+
+      - name: Upload step logs (used by report job when validation fails)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: step-logs
+          path: |
+            ${{ runner.temp }}/validate.log
+            ${{ runner.temp }}/tests.log
+            ${{ runner.temp }}/catalog.log
+          retention-days: 1
+          if-no-files-found: ignore
+
+  report:
+    needs: validate
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # only to append the run record on the ci-status branch
+    steps:
+      - name: Download step logs
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: step-logs
+          path: logs
+
+      - name: Record run result on ci-status branch
+        continue-on-error: true
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
+          RESULT: ${{ needs.validate.result }}
+          SHA: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${REPO}.git"
+          TS="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+          mkdir -p rec && cd rec
+          git init -q -b ci-status .
+          git config user.name "ci-recorder"
+          git config user.email "noreply@github.com"
+          git remote add origin "$REMOTE"
+          git fetch -q origin +ci-status:refs/remotes/origin/ci-status 2>/dev/null \
+            && git reset -q --hard refs/remotes/origin/ci-status || true
+
+          mkdir -p runs
+          if [ "$RESULT" != "success" ]; then
+            for f in ../logs/validate.log ../logs/tests.log ../logs/catalog.log; do
+              [ -f "$f" ] && { echo "== $(basename "$f") ==" >> "runs/${RUN_ID}.log"; tail -n 40 "$f" >> "runs/${RUN_ID}.log"; }
+            done
+          fi
+
+          printf '%s\n' "{\"run_id\":\"${RUN_ID}\",\"run_number\":\"${RUN_NUMBER}\",\"event\":\"${EVENT}\",\"branch\":\"${BRANCH}\",\"sha\":\"${SHA:0:7}\",\"validate\":\"${RESULT}\",\"at\":\"${TS}\",\"url\":\"https://github.com/${REPO}/actions/runs/${RUN_ID}\"}" >> ci-run-log.jsonl
+
+          git add -A
+          git commit -q -m "ci: run ${RUN_NUMBER} validate=${RESULT} (${SHA:0:7})"
+          git push -q origin ci-status && echo "run record pushed to ci-status"

@@ -10,9 +10,11 @@ versioning: semver on the library level.
 - **CI activated**: `docs/ci-workflow.yml` moved to
   `.github/workflows/validate.yml` so GitHub Actions now runs the
   validator, the test suite, and the catalog-freshness check on every
-  push to `main` and every pull request. The job runs with least
-  privilege (`permissions: contents: read`). Enabled after the
-  repository token was upgraded with the `workflows` scope.
+  push to `main` and every pull request. The validate job runs with
+  least privilege (`permissions: contents: read`); a separate `report`
+  job records each run's result on the `ci-status` branch (the only
+  `contents: write` in the pipeline). Enabled after the repository
+  token was upgraded with the `workflows` scope.
 - Documentation updated to reference the live workflow path
   (README, docs/architecture.md, docs/validation.md).
 

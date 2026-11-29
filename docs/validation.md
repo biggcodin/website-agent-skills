@@ -89,9 +89,18 @@ check is treated as a stop-the-line event per the engineering standards.
 
 CI is installed at `.github/workflows/validate.yml` and runs the
 validator, the test suite, and a catalog-freshness check on every push
-to `main` and every pull request. The job runs with least privilege
-(`permissions: contents: read`) — no write access to the repository is
-granted to the workflow token.
+to `main` and every pull request.
+
+- The `validate` job runs with least privilege
+  (`permissions: contents: read`) — no write access to the repository
+  is granted to the workflow token.
+- A separate `report` job (`if: always()`) appends one JSONL record per
+  run to `ci-run-log.jsonl` on the `ci-status` branch — a lightweight
+  flight recorder. It holds the only `contents: write` in the pipeline.
+  Pushes made with `GITHUB_TOKEN` never trigger other workflows, so the
+  recorder cannot cause recursive runs.
+- When validation fails, the last 40 lines of each step's output are
+  stored under `runs/<run_id>.log` on the same branch for diagnosis.
 
 Originally the pipeline shipped as an installable recipe
 (`docs/ci-workflow.yml`) because the repository token used at initial
