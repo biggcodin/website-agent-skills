@@ -3,7 +3,11 @@
 Research record underlying this library's design. Documented per the
 repository's research requirements: what was inspected, what was learned,
 what was reused (concepts only), and what was inaccessible. Last researched
-at repository creation.
+at repository creation; **deep re-inspected 2026-11-30** (second pass read
+actual skill/reference/script files of all sources — see
+[upstream-traceability.md](upstream-traceability.md) for every adaptation
+and [../sources/manifest.json](../sources/manifest.json) for the
+machine-readable baseline).
 
 ## Research method
 
@@ -193,3 +197,86 @@ nothing here is inferred from memory or assumed.
   758 in ui-ux-pro-max-skill, 1660 in Trail of Bits skills) were sampled via
   representative files rather than exhaustively read; findings describe
   patterns observed across the tree listings plus the sampled files.
+
+## Deep re-inspection (2026-11-30) — corrections and additions
+
+A second pass cloned every source at a pinned commit and read actual
+files (skills, references, scripts, agents, workflows, CI). Corrections
+to the record above, with the verified commit SHAs recorded in
+[sources/manifest.json](../sources/manifest.json):
+
+1. **anthropics/skills** @ e4bb5d9: 19 skills + 1 template (not 20 flat);
+   per-skill Apache-2.0 LICENSE.txt confirmed; `doc-coauthoring/` ships no
+   license — treated as all-rights-reserved. Key methods confirmed by
+   file read: eval-driven iteration (evals.json assertions with
+   text|passed|evidence grading, with-skill vs baseline benchmarking),
+   anti-generic design calibration lists, webapp-testing static/dynamic
+   decision tree.
+2. **ui-ux-pro-max** @ 968fb31: 6 SKILL.md + 36 CSV catalogs (~1,900 font
+   rows, 23 stack guideline CSVs), pure-stdlib BM25 retrieval CLI with
+   score floors and abstention messaging; `design_system.py` resolves
+   dark mode via WCAG luminance (<0.18) and derives surfaces around
+   preserved brand colors; data-provenance.json carries per-row
+   verifiedAt + SLA. `cli/assets/skills/ui-styling/**` is vendored
+   Apache-2.0 (noticed this pass).
+3. **taste-skill** @ 952435f: single 382-line skill + 22 references +
+   11 Node scripts (consistency checker ~179 FAIL/WARN rules); core
+   methods: deal-never-choose deterministic selection with history
+   anti-repeat, violet-ban (OKLCH 275–330), 90–95% neutral + one accent
+   ≤3%, screen-rhythm law with 327-site evidence, machine-enforced
+   anti-slop copy lint with literal-use exceptions, gate/waiver workflow.
+4. **vercel-labs/agent-skills** @ 5a37a63: 9 skills; NO root license —
+   but 4 skills declare `license: MIT` in their SKILL.md frontmatter
+   (react-best-practices, composition-patterns, react-native-skills,
+   react-view-transitions); those are usable with attribution, the rest
+   remain methods-only.
+5. **groundfeel/securityskills** @ 70bc259: 50 skills confirmed (45
+   domain + 5 roles); index.yaml routing (roles/phases/activities/
+   frameworks) cross-validated by Ruby validators; normalized finding
+   JSON schema (evidence + remediation + test_strategy + fingerprint),
+   fixer-policy with 8 human-review gates; LICENSE reads
+   "Copyright (c) 2025 UnitOne.ai".
+6. **trailofbits/skills** @ 149d7b2: **99 SKILL.md across 47 plugins**
+   (the tree has grown far past the ~30-40 first sampled; 97 real + 2
+   fixtures); CC-BY-SA-4.0 confirmed by reading LICENSE (428 lines);
+   evals infrastructure verified in-tree (case.yaml schema 1.1, weighted
+   regex/llm/file_exists graders, contamination check, ablation
+   with/without protocol).
+7. **marketingskills** @ 2bf95e: 53 skills confirmed; prompt-portfolio
+   methodology (stable-core/exploratory/diagnostic-control cohorts,
+   "cited 3/5, n=5" non-determinism reporting) read in full; AI-tells
+   blacklist with ban/cap semantics and three-question copy gate.
+8. **claude-seo** @ 5d7d85: 40 SKILL.md (29 core + 11 extension mirrors)
+   + **20 agents** + 65 Python scripts; crawler-claim→bot mapping table
+   (OAI-SearchBot governs ChatGPT Search citability, never GPTBot;
+   user-triggered fetchers ignore robots.txt), CWV anti-hallucination
+   guard, deprecated-schema-types ledger, IndexNow key-flow script.
+9. **geo-seo-claude** @ 989cae: 16 skills; citability_scorer.py read in
+   full (5 dimensions: answer-block 30 / self-containment 25 / structure
+   20 / stats 15 / uniqueness 10; top-5 block average, A–F grades) and
+   ported to `scripts/citability_scorer.py` (stdlib-only) under MIT with
+   attribution.
+10. **obra/superpowers** @ 22f0b4: 15 skills; MIT confirmed; discipline
+    armor (Iron Law + Excuse|Reality tables + Red Flags), verification
+    Gate Function, systematic-debugging 4 phases + 3-fix architecture
+    breaker — verified verbatim in files; concepts re-expressed into our
+    testing/agent-engineering skills.
+11. **mattpocock/skills** @ 255351: 39 skills; MIT confirmed;
+    writing-for-agents levers, feedback-loop-first debugging
+    (red-capable command completion criterion), two-axis code review
+    with reviewer contract — verified in files; re-expressed into
+    code-review and debugging-methodology.
+12. **agentskills.io**: spec re-verified (name ≤64 kebab-case must match
+    directory, description ≤1024, compatibility ≤500, metadata string
+    map, allowed-tools experimental, body <500 lines / ~5k tokens,
+    3-level progressive disclosure). No site license found on any
+    fetched page — normative citation only.
+
+Outcome of the re-inspection: 8 skills strengthened with source methods
+(security ×5 files, search-visibility ×6 files, ui-ux ×4 files,
+code-quality/testing/agent-engineering ×4 files), one new deterministic
+script (`scripts/citability_scorer.py`), one new schema
+(`schemas/security-finding.schema.json`), and this traceability system
+(manifest + upstream-traceability). Every adaptation is recorded with
+source, path, commit, license, reason, and status in
+[upstream-traceability.md](upstream-traceability.md).

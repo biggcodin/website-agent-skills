@@ -3,6 +3,60 @@
 All notable changes to this repository. Format: Keep a Changelog;
 versioning: semver on the library level.
 
+## [1.4.0] — 2026-11-30: source alignment + evaluation remediation round
+
+### Added
+
+- `sources/manifest.json` — machine-readable upstream manifest (12
+  sources, pinned commits, verified licenses, review date) as the
+  freshness baseline for upstream checks.
+- `docs/upstream-traceability.md` — per-adaptation traceability (source,
+  upstream path, commit, license, review date, adaptation type, reason,
+  status) plus the upstream refresh procedure and the deliberately
+  not-adopted list.
+- `schemas/security-finding.schema.json` — normalized machine-readable
+  finding contract (evidence, remediation + fix_class + test_strategy,
+  fingerprint, append-only triage history), adapted from
+  groundfeel/securityskills (MIT).
+- `scripts/citability_scorer.py` — deterministic 5-dimension passage
+  citability scorer, stdlib port of geo-seo-claude's methodology (MIT,
+  attribution in header).
+
+### Changed
+
+- Security domain aligned with sources and v3 evaluation evidence:
+  unconditional secret redaction with mechanical pre-delivery self-scan
+  (secrets-management); canonical CVSS v3.1 vector discipline,
+  six-gate FP verification (re-expressed from trailofbits), SSVC/EPSS/KEV
+  exploitation-first prioritization (groundfeel) (vulnerability-assessment);
+  actor scoping table + component-threat heatmap + implicit-boundary sweep
+  (threat-modeling); claim-restatement-before-severity (secure-code-review);
+  measured-not-guessed verdicts (supply-chain-security); context-building
+  phase separated from hunting (security-auditor agent); fixer
+  classification gates (security workflow); finding contract in
+  security-standards.
+- Search-visibility domains: inherited-log audit step + arithmetic
+  self-check (per-engine sums equal overall) + prompt-portfolio cohorts
+  (geo-monitoring); mandatory completeness sweep + deterministic scorer
+  wired into verification (geo-content); word-count correction procedure
+  (featured-snippets); SERP-format match check + striking-distance flags +
+  inherited-map audit (keyword-research); feature-support-first + type
+  status ledger (structured-data); claim→bot mapping (geo-technical); CWV
+  reference gained anti-hallucination guard, p75 noise floor, LCP
+  decomposition.
+- Code-quality/testing/agent-engineering/frontend: mechanical
+  task-contract grep (clean-code); reviewer contract + authorization
+  depth + loop-boundary walk (code-review); red-loop-first + stuck
+  protocol (debugging-methodology); run-log violation audit sweep
+  (error-recovery); TypeScript sketch requirement (component-architecture).
+- UI/UX: genericness check (design tells from anthropics + taste-skill),
+  dark-mode role coverage + brand preservation (color-systems),
+  three-question copy gate + banned/capped devices (conversion-design),
+  conversion honesty + action-name persistence (landing-page-design),
+  motion contract numbers (interaction-design).
+- `docs/source-mapping.md` deep re-inspection record; `docs/attribution.md`
+  updated to the per-adaptation attribution model.
+
 ## [1.3.0] — Phase 3: evidence-based remediation of weak skills
 
 ### Added
