@@ -10,9 +10,9 @@ description: >-
 license: MIT
 metadata:
   domain: ui-ux
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: ux-critique, heuristic-evaluation, usability-audit, severity-rating, design-review
+  tags: ux-critique, heuristic-evaluation, usability-audit, severity-rating, design-review, genericness-check
   related: interaction-design, visual-hierarchy, ux-research
 ---
 
@@ -53,6 +53,33 @@ This skill produces a professional-grade design review without users: a heuristi
 8. **Write the report** in the standard format: header (scope, date, reviewer, method, build version); executive summary (≤5 bullets: overall state + top 3 risks); findings table sorted by severity descending (columns: ID, screen, heuristic(s), severity, description with evidence screenshot ref, recommendation); top-5 priority fixes; appendix (raw notes). Findings with severity ≤1 go in the appendix only.
 9. **Calibrate with a second opinion when possible**: one other reviewer rates the top 5 findings; disagreement ≥2 severity levels gets re-rated against the anchors together.
 10. **Deliver with a decision ask**: proposed fix order for the top 5, estimated effort band per fix (S <2 h / M <2 d / L >2 d), and what was NOT reviewed — scope honesty prevents false confidence.
+
+### Genericness check (fifth pass)
+
+Walk the screens once more looking only for AI-generic design — work that
+looks competent but interchangeable. Flag (adapted from the calibration
+lists in anthropics/skills frontend-design, Apache-2.0, and
+Leonxlnx/taste-skill copy-lint, MIT):
+
+- Default-looking palettes: cream + terracotta, dark background + acid
+  green, purple gradients — the tell is the specific recurring combo, not
+  any single color.
+- Template chrome: ALL-CAPS eyebrow labels, decorative middle dots, `→`
+  arrows in headings, uniform border radius on everything.
+- Layout monotony: every section is a 3-column card grid; no single
+  element carries visual boldness ("spend your boldness in one place" —
+  a design where nothing is bold is usually a template).
+- Generic copy: stock phrases ("seamless experience", "empower",
+  "unlock the power of"), virtue words asserting sincerity instead of
+  showing facts, invented specificity (fake numbers, unnamed
+  "customers love us"), and any sentence a competitor could publish
+  unchanged (the swap test).
+- Font defaults: Inter/Roboto as the only deliberate choice with no
+  pairing rationale.
+
+Each genericness finding cites the exact screen and the recurring
+pattern; one instance is a Nit, a site-wide pattern is Major (it reads
+as untrustworthy to users who see dozens of such sites).
 
 ### Worked findings rows
 

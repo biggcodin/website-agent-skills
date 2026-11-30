@@ -11,9 +11,9 @@ description: >-
 license: MIT
 metadata:
   domain: ui-ux
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: conversion-design, cro, ab-testing, ice-scoring, friction, dark-patterns, form-optimization
+  tags: conversion-design, cro, ab-testing, ice-scoring, friction, dark-patterns, form-optimization, copy-gate
   related: landing-page-design, ux-research, dashboard-design
 ---
 
@@ -65,6 +65,25 @@ This skill operationalizes CRO as an evidence loop: turn analytics anomalies and
 | Drip pricing | Fees revealed at final step | Total price visible before checkout start |
 | Roach motel | Cancel hidden behind support email | Cancel path ≤3 clicks from account page |
 | Disguised ads | Fake buttons/download icons | Clear labeling |
+
+### Copy gate (AI-tells) — run on every proposed line
+
+Before any headline, CTA, or benefit line enters a test, pass the
+three-question gate (adapted from coreyhaines31/marketingskills, MIT):
+(1) can the reader picture something concrete from it? (2) is it
+falsifiable — would some state of the world make it false?
+("best-in-class" is decoration, not a claim); (3) the swap test — could
+a competitor publish this exact sentence unchanged? Any "no" → rewrite
+with a fact, number, or named mechanism, or drop the line.
+
+Banned devices (ban, not cap): the contrast reveal "Not X. Y."; the
+negation list "No X, no Y, no Z"; the rhetorical question immediately
+answered by the page (delete the question, keep the answer); trailing
+pile-ons ("...faster, smarter, better"); the colon reveal
+"X: the secret to Y". Capped devices (1–2 per page maximum): punchy
+fragments, alliteration. Claims we cannot support are declined with the
+unlock condition named: "[NEED: churn data from 2026-Q1]" — so the
+marketer knows exactly which evidence buys the line back.
 
 ### Form optimization checklist
 

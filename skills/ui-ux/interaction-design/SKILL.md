@@ -10,9 +10,9 @@ description: >-
 license: MIT
 metadata:
   domain: ui-ux
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: interaction-design, microcopy, forms, feedback, motion, states, error-handling
+  tags: interaction-design, microcopy, forms, feedback, motion, states, error-handling, motion-contract
   related: visual-hierarchy, responsive-design, ui-ux-critique
 ---
 
@@ -51,7 +51,7 @@ This skill turns "the button should feel responsive" into executable specificati
 5. **Write microcopy with these rules**: buttons = verb + object, ≤3 words ("Save changes", not "OK" for destructive actions); errors = what happened + why + how to fix, ≤2 sentences, no blame ("This email is already registered. Try logging in instead."); empty states = what goes here + one primary action; confirmation dialogs name the consequence ("Delete 12 drafts? This can't be undone.").
 6. **Design form interactions**: single column; labels above fields; validate on blur, not per keystroke; on submit show error summary at top with anchor links plus inline errors; disable submit only during processing (never after); preserve all entered data on error; group fields into ≤2 logical sections for forms >7 fields.
 7. **Prevent before you recover**: constrain inputs (date pickers, masked fields, select over free text when options are enumerable), make destructive actions reversible (undo toast ≥5 s) or require typed confirmation for irreversible bulk actions; prevent double-submit by disabling the button while its request is in flight.
-8. **Specify motion**: micro-interactions (hover, toggle, tooltip) 150–200 ms with `ease-out`; entrances (modal, drawer) 250–300 ms with `ease-out`; exits 150–200 ms with `ease-in`; layout moves 250–300 ms with `ease-in-out`. Animate only opacity and transform for GPU stability.
+8. **Specify motion**: micro-interactions (hover, toggle, tooltip) 150–200 ms with `ease-out`; entrances (modal, drawer) 250–300 ms with `ease-out`; exits 150–200 ms with `ease-in`; layout moves 250–300 ms with `ease-in-out`. Animate only opacity and transform for GPU stability. Physical-scale contract numbers (adapted from Leonxlnx/taste-skill motion rules, MIT): hover lift ≤ 2 px and photo zoom 1.02–1.03 — displacement beyond that reads as motion, not feedback; tap feedback acknowledges within 80–150 ms; ambient/looping animation cycles 2.5–4 s and pauses > 5 s (or stops) — perpetual looping is a defect; forbidden by default: scroll-jacking, tilt-on-hover, auto-advancing carousels, scroll-linked animation outside a deliberate showcase section, and more than ~4 simultaneous WebGL contexts (static fallback required).
 9. **Honor reduced motion**: when `prefers-reduced-motion: reduce` is set, replace transforms with opacity fades ≤150 ms or no transition; never disable feedback entirely — a state change must remain visible. Verify against [../../../standards/accessibility-standards.md](../../../standards/accessibility-standards.md).
 10. **Record the spec**: one table per component with columns State | Trigger | Visual | Copy | Timing. This table is the handoff artifact.
 

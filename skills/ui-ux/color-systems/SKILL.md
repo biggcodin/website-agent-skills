@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   domain: ui-ux
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
   tags: color-systems, contrast, wcag, palette, dark-mode, tokens, semantics
   related: typography-systems, visual-hierarchy, design-systems
@@ -48,7 +48,24 @@ This skill constructs a complete product palette with enforced accessibility mat
 3. **Add 4 semantic colors**, each with normal + subtle background variant: success (green ~140–160° hue), warning (amber ~35–45°), danger (red ~0–15°), info (blue ~200–220°). Each needs: text-on-light ≥4.5:1, a 10–15% alpha background tint, and a border step. Test each semantic against both light and dark surfaces.
 4. **Compute contrast, do not eyeball**: relative luminance `L = 0.2126·R + 0.7152·G + 0.0722·B` where each channel `c` is linearized: `c = c/12.92 if c ≤ 0.03928, else ((c+0.055)/1.055)^2.4` (c normalized 0–1). Ratio `= (Llighter + 0.05) / (Ldarker + 0.05)`. Worked example: white `#FFF` (L=1) vs `#767676` (L≈0.156) → (1.05)/(0.206) ≈ 4.54:1 — the lightest gray acceptable for body text on white.
 5. **Apply 60-30-10 usage**: ~60% neutral background/surface, ~30% text and secondary structure, ≤10% primary/semantic accents. If a screenshot looks "color soup", the accent share is above ~10–15%; demote fills to borders or tints.
-6. **Derive dark mode — never invert**: (a) surfaces: build a lightness ladder of 4–6 grays from ~8–12% lightness (page bg) up to ~20–25% (elevated cards); elevation = lighter, not shadow; (b) text: use ~87% white (`#E8E8E8`-ish) for primary, ~60% for secondary — pure white on dark causes halation; (c) chromatic colors: raise lightness of text/border steps 1–2 steps (300–400 range) and reduce saturation 10–20% to avoid vibration on dark; (d) shadows are invisible on dark — replace with 1px borders at 8–12% white alpha.
+6. **Derive dark mode — never invert** (build it when the product's
+   context calls for it: user preference, "oled/amoled/dark mode"
+   markers in the brief — not by default). (a) surfaces: build a
+   lightness ladder of 4–6 grays from ~8–12% lightness (page bg, verify
+   relative luminance < 0.18) up to ~20–25% (elevated cards); elevation
+   = lighter, not shadow; (b) text: use ~87% white (`#E8E8E8`-ish) for
+   primary, ~60% for secondary — pure white on dark causes halation;
+   (c) chromatic colors: raise lightness of text/border steps 1–2 steps
+   (300–400 range) and reduce saturation 10–20% to avoid vibration on
+   dark; (d) shadows are invisible on dark — replace with 1px borders at
+   8–12% white alpha; (e) keep the brand primary/accent recognizable
+   across modes — re-derive surfaces and text around them, not the
+   brand itself (independently re-ranking every color is what lets a
+   dark-primary style ship with a light background); (f) cover the full
+   semantic role set in both modes: surface, card, text tiers, borders,
+   action colors and their on-action text, statuses, focus ring — a
+   dark mode missing `ring`/`on-primary` roles fails the first
+   keyboard-focus test.
 7. **Check every pairing in both modes** with the formula from step 4; record results in a matrix (token × surface). Any pair below threshold gets a new step — never nudge opacity below 1 on text to "fix" contrast.
 8. **Name tokens in two layers**: primitives = hue-lightness (`blue-600`); semantics = usage (`text-primary`, `bg-surface`, `border-subtle`, `action-primary`, `status-danger`). Components consume ONLY semantic tokens; if a component file contains `blue-600`, it is a defect.
 9. **Test for non-color reliance**: every color-coded state must also differ by icon, label, or position (WCAG 1.4.1); run the grayscale check on the key screens.

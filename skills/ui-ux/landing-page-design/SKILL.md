@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   domain: ui-ux
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
   tags: landing-page, hero, above-the-fold, conversion-hierarchy, copy-structure, wireframe
   related: conversion-design, visual-hierarchy, responsive-design
@@ -49,7 +49,7 @@ This skill produces a landing page as a sequenced argument, not a stack of block
 3. **Sequence sections to answer the visitor's questions in order**: What is it? (hero) → Do others trust it? (proof strip) → What problem does it solve for me? (problem/benefit) → How does it work? (3 steps) → Why this over alternatives? (differentiators) → What if I'm unsure? (objection handling) → What does it cost? (pricing) → Last chance. The full blueprint with copy slots and wireframes: [references/landing-page-blueprint.md](references/landing-page-blueprint.md).
 4. **Repeat the CTA every 2–3 viewports** (≈1000–1200 px of scroll): a visitor convinced at any scroll depth must never scroll more than one viewport to act. Long pages end with a final full-width CTA section mirroring the hero promise.
 5. **Stack proofs where claims appear**: each benefit claim carries its evidence within one viewport (number, logo, or quote) — a claim and its proof never separated by a section break. Put the strongest 3–5 logos directly under the hero, not in a footer gallery.
-6. **Write copy with formulas**: features as "X so that Y" (capability → outcome); testimonials as problem → product → result with name, role, and specific numbers ("cut reporting from 4 h to 40 min"); FAQs limited to the top 5 objections gathered from sales calls, reviews, or support tickets — not invented ones.
+6. **Write copy with formulas**: features as "X so that Y" (capability → outcome); testimonials as problem → product → result with name, role, and specific numbers ("cut reporting from 4 h to 40 min"); FAQs limited to the top 5 objections gathered from sales calls, reviews, or support tickets — not invented ones. Conversion honesty is absolute (adapted from Leonxlnx/taste-skill and coreyhaines31/marketingskills, both MIT): never invent reviews, quotes, logos, counts, or figures — every proof element traces to a real source the owner can name; claims whose evidence is missing get marked for the owner rather than filled with plausible-sounding stand-ins. Keep action names persistent: the button that says "Publish" becomes "Published!" after the click — a renamed action breaks the user's confirmation at the exact moment of maximum uncertainty.
 7. **Design mobile-first**: hero stacks headline → subhead → CTA → image; CTAs ≥48 px tall and full-width at ≤480 px; sticky bottom CTA bar allowed on mobile for pages >4 viewports; all fold math re-checked at 375×667.
 8. **Apply load discipline**: hero image ≤150 KB (WebP/AVIF), total page weight target ≤1 MB; hero must render ≤2.5 s on a throttled 4G profile; defer below-fold images with `loading="lazy"`.
 9. **Wireframe before styling**: produce the mermaid wireframe per blueprint reference, get sign-off on order and copy slots, then style. Restyling a wrong sequence is waste; reordering sections after styling is rework.
