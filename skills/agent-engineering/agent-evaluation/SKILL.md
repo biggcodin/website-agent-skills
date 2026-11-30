@@ -97,7 +97,11 @@ never against vibes after seeing the output.
    full golden set on the changed version; compare per-task and per-dimension
    against the previous recorded scores; a change that improves one task
    while dropping another below pass is a regression — investigate before
-   adopting.
+   adopting. Where feasible, run a no-skill (or old-skill) baseline arm on
+   the same inputs and report the delta — a case that scores full marks in
+   both arms measures nothing [baseline-arm method re-expressed from
+   anthropics/skills skill-creator benchmarking and trailofbits/skills
+   evals ablation protocol, CC-BY-SA-4.0].
 8. **Report in the standard format** (below), and store scores so the next
    regression has a baseline.
 9. **Guard against overfitting.** Never tune the skill/prompt so precisely
@@ -105,6 +109,14 @@ never against vibes after seeing the output.
    re-run the whole set, not just the failing task. If a fix helps the
    failing case and hurts ≥ 2 others, revert and look for a more general
    cause (usually: missing procedure step, ambiguous instruction).
+10. **Split mechanical from judged checks, and keep the judge
+    independent.** Deterministic criteria (format, required sections,
+    presence checks) execute as scripts; the rubric judges only what needs
+    judgment. The judge must not be the model that produced the output —
+    self-preference bias [grader-split and judge-independence methods
+    re-expressed from trailofbits/skills evals graders, CC-BY-SA-4.0].
+    This library's own behavioral harness follows the same principles —
+    see `../../../evaluations/RUBRIC.md`.
 
 ### Evaluation report format
 

@@ -57,6 +57,11 @@ use, upgrade deliberately, and let the standard library do more of the work.
    Record direct count, transitive count, duplicate versions, and the
    date — the inventory is a snapshot for comparison.
 2. **Score each direct dependency** — 0-2 per axis, sum 0-10, act at >= 4:
+   - Score only measured figures (audit/OSV tool output, registry data);
+     an axis you could not measure is recorded `unassessed` with the
+     reason — never scored 0 by assumption [method adapted from
+     trailofbits/skills supply-chain-risk-auditor, CC-BY-SA-4.0,
+     re-expressed].
    - *Maintenance*: last release > 12 months with an open bug pile → 2;
      active monthly → 0.
    - *Known CVEs*: any unresolved high/critical in this version range → 2

@@ -72,7 +72,15 @@ silently.
    only if: (a) it completes in one sitting without needing new information
    mid-step, (b) it yields a checkable artifact or observable result, and
    (c) one skill or one class of tool suffices. If a step reads "do X and
-   then check it", split the check into its own subtask.
+   then check it", split the check into its own subtask. For feature work,
+   slice vertically: each slice cuts a narrow but complete path through
+   every layer and is demoable or verifiable on its own, sized to one
+   fresh context window [tracer-bullet slicing re-expressed from
+   mattpocock/skills to-tickets, MIT]. Proportion check: every subtask
+   states a decision or a check — a subtask that writes the implementation
+   is a transcript; replace it with the interface plus the criterion
+   [decision-only planning re-expressed from obra/superpowers
+   writing-plans, MIT].
 4. **Build the dependency graph.** For each subtask record: ID, one-line
    name, what it consumes, what it produces. Text form suffices for small
    graphs; use mermaid for anything with branching:

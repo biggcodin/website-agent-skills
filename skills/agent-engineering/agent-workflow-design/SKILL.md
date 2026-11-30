@@ -95,6 +95,16 @@ another agent can run without re-deriving the design.
    c. Resolves contradictions by evidence strength, then by the instruction
       hierarchy; unresolved contradictions go to the next gate.
    d. Cites the producing worker for every retained finding.
+   e. After fan-in, re-run an integrated verification on the merged
+      result (full test suite or the workflow's end-to-end check) —
+      per-part validation does not prove the parts compose [step
+      re-expressed from obra/superpowers dispatching-parallel-agents,
+      MIT].
+   f. Each commitment-producing phase gets an independent check (fresh
+      reviewer or mechanical check, sized to the risk) — the producing
+      agent's self-review never replaces it [review-gate method
+      re-expressed from obra/superpowers subagent-driven-development,
+      MIT].
 7. **Place human-in-the-loop checkpoints.** Required before: any
    irreversible or externally visible action (deploy, publish, delete,
    send), any commitment the workflow cannot undo, any gate whose rule the

@@ -62,6 +62,11 @@ a reviewer can audit — not a wish list.
    - Level 2 integration: service boundaries, DB queries, contracts.
    - Level 3 E2E: critical user journeys only (see `e2e-testing`).
    - Level 4 manual/exploratory: usability, visual, ambiguous new flows.
+   - For each level, name the seam tests go through — the public interface
+     or the highest existing seam, never internals; if a test must reach
+     past the interface, the module shape is wrong [seam discipline
+     re-expressed from mattpocock/skills to-spec and tdd, MIT]. Confirm
+     the seam choice with the feature owner.
 4. **Set entry and exit criteria.** Entry: slice is code-complete, tests
    reviewed, environment available. Exit: all planned cases run, zero open
    blocker/major defects, coverage threshold met on changed code, known

@@ -194,3 +194,9 @@ silence is never mistaken for approval.
 
 - ../../../standards/code-review-standards.md
 - ../../../standards/engineering-standards.md
+
+## Method provenance
+
+Reviewer-contract, per-axis findings, repo-standard-wins and
+declined-to-judge methods re-expressed from mattpocock/skills
+`engineering/code-review` (MIT, commit 255351f); all wording original.

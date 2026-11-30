@@ -221,3 +221,10 @@ violates; the report ends with the corrected status per deliverable
   error-handling rules this skill operationalizes.
 - `../../../references/agent-skills-spec-summary.md` — skill boundaries
   when recovery means switching skills.
+
+## Method provenance
+
+Bounded-retry verification and run-log audit discipline re-expressed from
+obra/superpowers `verification-before-completion` (MIT) concepts; the
+violation-signature sweep itself derives from behavioral-evaluation evidence,
+not upstream text.

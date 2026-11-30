@@ -108,13 +108,20 @@ procedure.
    list in `references/prompt-patterns.md`: contradictory instructions,
    over-constraining (more rules than degrees of freedom), vague
    qualifiers, instruction pile-on, output-contract violations in the
-   examples themselves. Fix every hit before shipping.
+   examples themselves. Include the no-op sweep: delete any instruction
+   the model already obeys by default — it pays context cost to say
+   nothing [compression lever re-expressed from mattpocock/skills
+   writing-for-agents, MIT]. Fix every hit before shipping.
 8. **Test before adoption.** Run the prompt on 2-3 real inputs (or the
    golden set if one exists): does output parse per the contract? Are
    constraints actually followed? Iterate on the specific defect found —
    change one thing per iteration so cause and effect stay readable.
 9. **Record the version.** Note what changed and why; future edits go
-   through regression evaluation, not silent rewriting.
+   through regression evaluation, not silent rewriting. When the prompt is
+   a SKILL.md description, validate triggering with a should/should-not-
+   trigger query set including near-miss negatives before shipping
+   [description trigger-optimization method re-expressed from
+   anthropics/skills skill-creator, Apache-2.0].
 
 ### Prompt skeleton (compose in this order)
 

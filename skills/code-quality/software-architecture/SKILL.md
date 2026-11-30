@@ -69,7 +69,13 @@ live in references/architecture-patterns.md.
    / modular monolith). Style follows team size, domain complexity, and
    change frequency — not fashion.
 6. **Record decisions as ADRs**, one per significant decision, in the
-   format below. ADRs are immutable: supersede, never edit.
+   format below. ADRs are immutable: supersede, never edit. Write an ADR
+   only when the decision is hard to reverse, surprising without context,
+   and a real trade-off — an ADR can be one paragraph [relevance test
+   re-expressed from mattpocock/skills ADR-FORMAT, MIT]. Assess cohesion
+   with the deletion test: if a module could be deleted and re-derived
+   trivially from its callers, it is a layer, not a domain [re-expressed
+   from mattpocock/skills codebase-design, MIT].
 7. **Define fitness functions.** Automated checks that keep decisions true:
    - Dependency rule: an import linter forbids `domain → infrastructure`
      imports, CI-blocking.

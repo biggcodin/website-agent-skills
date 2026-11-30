@@ -157,3 +157,9 @@ under enforceable limits — with formatting owned by tools, not humans.
 ## References
 
 - ../../../standards/engineering-standards.md
+
+## Method provenance
+
+Mechanical-verification discipline (contract checks executed as greps, never
+visual judgment) re-expressed from obra/superpowers
+`verification-before-completion` (MIT) concepts; all wording original.
