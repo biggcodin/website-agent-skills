@@ -73,8 +73,10 @@ selection and responsive syntax details live in references/image-format-guide.md
    ```
 
    Below-fold media: `loading="lazy" decoding="async"` + explicit
-   `width`/`height` (or CSS `aspect-ratio`) so no CLS. Preload the LCP image
-   in the head when discovery is late.
+   `width`/`height` (or CSS `aspect-ratio`) so no CLS. Preload exactly one
+   LCP candidate in the head when discovery is late — never preload several
+   possible LCP images, that wastes the bandwidth the real LCP needs
+   [caution re-expressed from vercel-labs image-LCP guidance, methods only].
 4. Fonts: at most 2 families and 4 files; `woff2` only, subset via
    `unicode-range`; preload the primary text face; use `font-display: swap`
    with a metric-compatible fallback (`size-adjust`) to keep CLS <= 0.1.
@@ -114,6 +116,7 @@ selection and responsive syntax details live in references/image-format-guide.md
 | Many small icons | SVG sprite or icon font -> inline SVG; not PNGs |
 | Bundle > 170 KB | Route-split, then inspect duplicate deps in analyzer |
 | Giant utility library (moment, lodash full) | Swap to date-fns/lodash-es per-method imports |
+| Icon/component barrel package (lucide-react, MUI, react-icons) | Deep imports or bundler `optimizePackageImports` — a barrel entry point can add hundreds of ms to import cost; tree-shaking cannot fix the barrel itself [rule from vercel-labs/agent-skills react-best-practices, MIT] |
 | Required but slow third party | Facade + preconnect + async; revisit yearly |
 
 ## Verification

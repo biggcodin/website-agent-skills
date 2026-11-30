@@ -86,7 +86,15 @@ SC 1.3.5, 2.5.3, 3.3.1, 3.3.2, 3.3.3, 3.3.7 from WCAG 2.2 AA.
    | ZIP/postcode | postal-code |
    | Country | country |
    | Card number | cc-number |
+   | Password (login) | current-password |
+   | Password (signup/new) | new-password |
    | SMS/email code | one-time-code |
+   | Numeric/OTP keyboard | add `inputmode="numeric"` alongside `one-time-code` |
+
+   Anti-pattern: never block paste (`onPaste` + `preventDefault`) on
+   password or OTP fields — it breaks password managers and accessible
+   authentication (SC 3.3.8) [flagged Critical in ui-ux-pro-max UX
+   guideline data, MIT].
 
 6. Error handling per field: on failed validation set `aria-invalid="true"`
    and point `aria-describedby` at the message id; render the message as

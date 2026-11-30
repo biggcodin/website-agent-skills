@@ -97,7 +97,7 @@ Keyboard contract: `Enter`/`Space` toggle; `Tab` reaches each header;
 optional `Up`/`Down`/`Home`/`End` navigation between headers in large sets.
 
 ```html
-<h3><button type="button" aria-expanded="false" aria-controls="acc-1">
+<h3><button type="button" id="acc-1-h" aria-expanded="false" aria-controls="acc-1">
   Returns policy
 </button></h3>
 <div id="acc-1" role="region" aria-labelledby="acc-1-h" hidden>…</div>
@@ -170,8 +170,8 @@ on open.
 <button type="button" aria-haspopup="menu" aria-expanded="false"
         aria-controls="doc-menu">Document actions</button>
 <ul id="doc-menu" role="menu" hidden>
-  <li role="menuitem"><button type="button">Duplicate</button></li>
-  <li role="menuitem"><button type="button">Archive</button></li>
+  <li role="none"><button type="button" role="menuitem">Duplicate</button></li>
+  <li role="none"><button type="button" role="menuitem">Archive</button></li>
 </ul>
 ```
 

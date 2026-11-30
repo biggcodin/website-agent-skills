@@ -102,9 +102,9 @@ the manual pass that automation cannot replace (SC 2.1.1, 2.1.2, 2.4.3,
    | Start/stop | Cmd+F5 | NVDA+Q |
    | Next / previous element | VO+Right / VO+Left | Down / Up |
    | Next heading | VO+Cmd+H | H |
-   | Next landmark / region | VO+Cmd+J | D |
+   | Next landmark / region | VO+U (rotor, choose Landmarks) | D |
    | Elements list (headings, landmarks, links) | VO+U (rotor) | NVDA+F7 |
-   | Read everything from top | VO+B | NVDA+Down |
+   | Read everything from top | VO+A | NVDA+Down |
    | Activate focused control | VO+Space | Enter |
    | Announce current focus | — | NVDA+Tab |
 

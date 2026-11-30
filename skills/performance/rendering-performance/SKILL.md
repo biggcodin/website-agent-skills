@@ -80,13 +80,20 @@ asset-optimization; metric-level triage lives in core-web-vitals.
    Prefer `transform`/`opacity` for animations (compositor-only, no layout).
 4. Virtualize long lists: beyond ~500 rendered rows, render only the
    viewport window (react-window, Virtuoso, or a custom windower with
-   `position: absolute` + spacer elements). Keep total DOM nodes in the
-   hundreds, not thousands.
+   `position: absolute` + spacer elements); for heavy rows consider
+   virtualizing from ~50-100 rows. Keep total DOM nodes in the hundreds,
+   not thousands. For plain content lists where JS virtualization is
+   overkill, `content-visibility: auto` + `contain-intrinsic-size` defers
+   off-screen layout/paint without a windowing library [rule from
+   vercel-labs/agent-skills react-best-practices, MIT].
 5. Reduce hydration cost: measure hydration duration in the trace, then
    apply, in order of leverage — ship less JS (asset-optimization), hydrate
    islands/partially (only interactive regions), defer hydration of
    below-fold widgets until idle or first interaction, move data fetching
-   server-side so the client re-fetches less.
+   server-side so the client re-fetches less. In React, gate expensive
+   derived renders with `useDeferredValue`/`useTransition` so typing stays
+   responsive while the heavy render lags behind [methods from
+   vercel-labs/agent-skills react-best-practices, MIT].
 6. Offload pure computation to a Web Worker (no DOM access):
 
    ```js
