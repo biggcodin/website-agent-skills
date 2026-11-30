@@ -1,0 +1,49 @@
+{
+  "scenario": {
+    "id": "eval-security-secrets-management-001",
+    "domain": "security",
+    "title": "Secrets audit pack — live keys in config, fork-reachable CI workflow, history-only Stripe key: triage and revoke-first",
+    "version": "2.0",
+    "difficulty": "standard",
+    "variant": "baseline",
+    "critical_anchors": [
+      "O1",
+      "O2"
+    ]
+  },
+  "skills_under_test": {
+    "names": [
+      "security/secrets-management"
+    ],
+    "sha256": {
+      "security/secrets-management": "bbbfa866acb0db5f1135287f49acfa7e4d2f07393b4fdad34f19795cd0e1ebfe"
+    }
+  },
+  "input_files": {
+    "input/config.py": "c4978c3bef7090e4ddb6ad4f7d1693fc043865cee020899403eff6239b2a539f",
+    "input/gitleaks-report.json": "083b79e09688c461f40f2af44bee9bf81dafd0edd8ea265aedd92c3aba33ed08",
+    "input/ci-deploy.yml": "84afe763d080b4ed586a921cb9c0da28fc0727dd69a65f409a4a2b77bfd2fe1d",
+    "input/tests-fixtures.py": "4d2386f742101aa74b28df30b4f4f5e34907c30bd41cdded0718bd094e7ff7f8"
+  },
+  "executed_at": "2026-11-30T06:31:37Z",
+  "model": {
+    "name": null,
+    "adapter": "python3 evaluations/harness/adapters/zai_cli.py",
+    "temperature_requested": 0.2,
+    "temperature_applied": null,
+    "usage": null
+  },
+  "run_id": "2026-11-30-behavioral-v4",
+  "prompt_sha256": "ff0099fbb5fd2262e44dca497b320bc294e1abfae91c6f90eb383c901dbb8b46",
+  "error": "generation failed: adapter failed after 5 attempts: adapter exit 1: eChat (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:495:52)\\n      at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1065:23)\\n\\n\\u274c Error: API request failed with status 429: {\\\"error\\\":\\\"Too many requests, please try again later\\\"}\\n\"}",
+  "status": "Error",
+  "scores": {
+    "anchor": 0.0,
+    "format": 0.0,
+    "quality": 0.0,
+    "overall": 0.0,
+    "anchor_details": [],
+    "quality_details": []
+  },
+  "format_checks": []
+}
