@@ -109,7 +109,26 @@ REST and GraphQL specifics (introspection, resolvers, batching abuse).
 11. **Versioning risk check.** Old versions (`/v1`) that bypass newer auth
     or validation are findings; deprecated endpoints should have sunset
     dates and monitoring.
-12. **Emit the per-endpoint matrix and findings report** (see format below),
+12. **OWASP API Security Top 10 (2023) mapping** [checklist method adapted
+    from groundfeel/securityskills api-top10-checklist, MIT]. Tag every
+    finding with the category it evidences and confirm full coverage
+    before closing the review — API7 (SSRF) is covered in
+    `web-vulnerabilities` §SSRF; add the IMDSv2 note there when cloud
+    metadata is reachable:
+
+    | # | Category | Check to run |
+    |---|----------|--------------|
+    | API1 | BOLA | Cross-user object access (step 3) |
+    | API2 | Broken Authentication | Token expiry, brute-force locks, JWT alg confusion (step 2) |
+    | API3 | BOPLA | Mass-assignment probe + response field minimization (step 4) |
+    | API4 | Unrestricted Resource Consumption | Pagination/query cost/429 behavior (step 5) |
+    | API5 | Broken Function Level Authorization | Admin endpoints under user token (step 6) |
+    | API6 | Sensitive Business Flows | Per-identity velocity caps on high-value flows (checkout, refund, vote, export), anti-automation on human-initiated flows, step-up auth — beyond plain IP rate limits |
+    | API7 | SSRF | URL-fetch parameters → `web-vulnerabilities` §SSRF |
+    | API8 | Security Misconfiguration | CORS, TLS, errors (step 7) + XXE: verify XML parsers run with DTD/external entities disabled (`disallow-doctype-decl`) + unsupported methods return 405, not 404-with-execution |
+    | API9 | Improper Inventory Management | Shadow-API sweep: extract route definitions from code, diff against the published OpenAPI spec, flag undocumented endpoints; sweep prod for `/debug`, `/test`, `/playground`, `/swagger` |
+    | API10 | Unsafe Consumption of APIs | Treat upstream/third-party API responses as untrusted input: validate against schema before use, verify upstream TLS, set timeouts, do not follow redirects blindly |
+13. **Emit the per-endpoint matrix and findings report** (see format below),
     then retest after fixes with the same minimal probes.
 
 ## Decision guidance
@@ -137,9 +156,9 @@ REST and GraphQL specifics (introspection, resolvers, batching abuse).
 ## Per-endpoint matrix format
 
 ```
-| # | Method+Path | AuthN | AuthZ (object) | AuthZ (function) | Validation | Rate limit | Verdict |
-|---|-------------|-------|----------------|------------------|------------|------------|---------|
-| 1 | GET /v2/orders/{id} | token | FAILS (BOLA) | ok | ok | 429 ok | High |
+| # | Method+Path | AuthN | AuthZ (object) | AuthZ (function) | Validation | Rate limit | OWASP-API | Verdict |
+|---|-------------|-------|----------------|------------------|------------|------------|-----------|---------|
+| 1 | GET /v2/orders/{id} | token | FAILS (BOLA) | ok | ok | 429 ok | API1:2023 | High |
 ```
 
 ## Verification
@@ -167,8 +186,10 @@ REST and GraphQL specifics (introspection, resolvers, batching abuse).
 
 ## Limitations
 
-- Cannot catch business-logic abuse (refund tricks, coupon stacking)
-  without domain context; flag suspects for the owner.
+- Business-flow abuse (refund tricks, coupon stacking) needs domain
+  context to fully assess; the API6 velocity-cap and anti-automation
+  checklist is applied, but exploit crafting is out of scope — flag
+  suspects for the owner.
 - Client-side token storage (mobile/SPA) risks are noted but not assessed
   here.
 - Deep GraphQL complexity attacks are modeled, not benchmarked live.

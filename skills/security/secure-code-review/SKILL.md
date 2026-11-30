@@ -186,3 +186,9 @@ injection sinks, then crypto and secrets.
 - [Finding schema](../../../schemas/security-finding.schema.json) —
   machine-readable finding contract for structured export and tracker
   handoff.
+
+## Method provenance
+
+Claim-restatement-before-severity method re-expressed (no text reused) from
+trailofbits/skills `plugins/fp-check` (CC-BY-SA-4.0, commit 149d7b21); see
+docs/upstream-traceability.md.

@@ -221,3 +221,9 @@ playbook.
 - [OWASP Top 10 2021](../../../references/owasp-top-10-2021.md) — secrets
   gaps map to identification/authentication-failure and crypto-failure
   categories.
+
+## Method provenance
+
+Unconditional-redaction and mechanical self-scan discipline re-expressed from
+obra/superpowers `verification-before-completion` (MIT) concepts; scanner
+workflow is original.

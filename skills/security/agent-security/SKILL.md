@@ -117,7 +117,17 @@ untrusted-output treatment, human approval gates).
    the app showing agent output), or written to privileged locations
    without validation. Outputs must be encoded/validated like user content
    (see `secure-coding` patterns).
-9. **Design defenses** (delivered as a prioritized plan):
+9. **Audit trail completeness.** Every consequential tool call must be
+   logged with the prompt/task context that triggered it plus inputs and
+   outputs (not just the action name) — an audit that cannot answer "why
+   did the agent do this" fails this check [step re-expressed from
+   groundfeel/securityskills agent-security, MIT].
+10. **Rollback capability.** For each privileged tool, verify an undo or
+    compensation mechanism exists and has been tested; tools whose effect
+    cannot be reversed are exactly the set that belongs behind human
+    approval gates [step re-expressed from groundfeel/securityskills
+    agent-security, MIT].
+11. **Design defenses** (delivered as a prioritized plan):
    - **Least-privilege tools:** per-tool scopes; read-only defaults;
      separate credentials per tool; no combined read-sensitive+send tools
      in one agent; short-lived tokens.
@@ -134,9 +144,10 @@ untrusted-output treatment, human approval gates).
    - **Routing hygiene:** privileged operations parsed from structured
      output (schemas/JSON) rather than free text; tool calls validated
      against allowlisted parameters.
-10. **Emit the report:** trust map, per-tool privilege table, injection
-    and exfiltration findings (severity-rated, standard format), defense
-    plan with implementation order, and residual-risk notes.
+12. **Emit the report:** trust map, per-tool privilege table, injection
+    and exfiltration findings (severity-rated, standard format), audit-
+    trail and rollback assessment, defense plan with implementation
+    order, and residual-risk notes.
 
 ## Decision guidance
 

@@ -157,7 +157,9 @@ overall finding.
 - CSP in enforcing mode (not only report-only) after the migration window;
   report endpoint shows zero violations for a release cycle.
 - All `Set-Cookie` lines carry the required attributes; none lack `Secure`.
-- HSTS max-age ≥ 6 months, only when every subdomain supports HTTPS.
+- HSTS max-age ≥ 63072000 (2 years), only when every subdomain supports
+  HTTPS; below target, 1 year is acceptable and anything lower is an Info
+  finding.
 - Report includes proposed-vs-actual diff and rerun commands for the owner.
 
 ## Failure handling
