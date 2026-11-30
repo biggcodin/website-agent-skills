@@ -208,10 +208,15 @@ to the record above, with the verified commit SHAs recorded in
 1. **anthropics/skills** @ e4bb5d9: 19 skills + 1 template (not 20 flat);
    per-skill Apache-2.0 LICENSE.txt confirmed; `doc-coauthoring/` ships no
    license — treated as all-rights-reserved. Key methods confirmed by
-   file read: eval-driven iteration (evals.json assertions with
-   text|passed|evidence grading, with-skill vs baseline benchmarking),
-   anti-generic design calibration lists, webapp-testing static/dynamic
-   decision tree.
+   file read: eval-driven iteration (`evals/evals.json` DEFINES the evals —
+   test prompts plus expectations, per `references/schemas.md`; each run
+   directory's `grading.json` RECORDS the graded expectations with
+   `text`/`passed`/`evidence` fields, aggregated by
+   `scripts/aggregate_benchmark.py`; with-skill vs baseline benchmarking
+   via `scripts/run_eval.py`), anti-generic design calibration lists,
+   webapp-testing static/dynamic decision tree. (Corrected 2026-11-30
+   final mission: evals.json and grading.json had been described with
+   conflated roles.)
 2. **ui-ux-pro-max** @ 968fb31: 6 SKILL.md + 36 CSV catalogs (~1,900 font
    rows, 23 stack guideline CSVs), pure-stdlib BM25 retrieval CLI with
    score floors and abstention messaging; `design_system.py` resolves
@@ -220,11 +225,19 @@ to the record above, with the verified commit SHAs recorded in
    verifiedAt + SLA. `cli/assets/skills/ui-styling/**` is vendored
    Apache-2.0 (noticed this pass).
 3. **taste-skill** @ 952435f: single 382-line skill + 22 references +
-   11 Node scripts (consistency checker ~179 FAIL/WARN rules); core
-   methods: deal-never-choose deterministic selection with history
-   anti-repeat, violet-ban (OKLCH 275–330), 90–95% neutral + one accent
-   ≤3%, screen-rhythm law with 327-site evidence, machine-enforced
-   anti-slop copy lint with literal-use exceptions, gate/waiver workflow.
+   10 tool scripts under `scripts/` (start, moments, effects, consistency,
+   copy-lint, gate, icons, perf, photos, shoot) plus 10 deal/check `.mjs`
+   under `assets/` (20 `.mjs` overall) — consistency checker emits ~179
+   FAIL/WARN rule sites; core methods: "deal them, never choose by taste"
+   (randomized dealing with cycle-based history anti-repeat — an id returns
+   only after every fitting id has been dealt, and the three dealt last stay
+   out even across a cycle end; `references/moments.md`), violet-ban
+   (OKLCH hue "between about 270 and 330 degrees", `references/system.md`),
+   90–95% neutral + one accent ≤3%, screen-rhythm law with 327-site
+   evidence, machine-enforced anti-slop copy lint with literal-use
+   exceptions, gate/waiver workflow. (Corrected 2026-11-30 final mission:
+   earlier record said 11 Node scripts, "deterministic selection",
+   275–330 — none matched the source files.)
 4. **vercel-labs/agent-skills** @ 5a37a63: 9 skills; NO root license —
    but 4 skills declare `license: MIT` in their SKILL.md frontmatter
    (react-best-practices, composition-patterns, react-native-skills,
@@ -244,10 +257,16 @@ to the record above, with the verified commit SHAs recorded in
    with/without protocol).
 7. **marketingskills** @ 2bf95e: 53 skills confirmed; prompt-portfolio
    methodology (stable-core/exploratory/diagnostic-control cohorts,
-   "cited 3/5, n=5" non-determinism reporting) read in full; AI-tells
-   blacklist with ban/cap semantics and three-question copy gate.
+   `skills/ai-seo/references/prompt-portfolio.md`) and the
+   non-determinism reporting rule — track citation *rate*, e.g. "cited
+   in 3 of 5 runs", never a yes/no from one run
+   (`skills/ai-seo/references/format-volatility.md` line 88) — read in
+   full; AI-tells blacklist with ban/cap semantics and three-question
+   copy gate. (Corrected 2026-11-30 final mission: the "cited 3 of 5"
+   phrase lives in format-volatility.md, not prompt-portfolio.md.)
 8. **claude-seo** @ 5d7d85: 40 SKILL.md (29 core + 11 extension mirrors)
-   + **20 agents** + 65 Python scripts; crawler-claim→bot mapping table
+   + **20 agents** + 67 Python scripts (plus 1 `.cjs`) under `scripts/`;
+   crawler-claim→bot mapping table
    (OAI-SearchBot governs ChatGPT Search citability, never GPTBot;
    user-triggered fetchers ignore robots.txt), CWV anti-hallucination
    guard, deprecated-schema-types ledger, IndexNow key-flow script.

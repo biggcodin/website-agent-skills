@@ -80,7 +80,7 @@
       "reviewed_commit": "989cae01e8eb",
       "license": "MIT",
       "license_notes": "Copyright (c) 2026 Zubair Trabzada",
-      "content_summary": "16 SKILL.md + 5 subagents + 4 deterministic scorers (citability, GEO score, llms.txt, brand authority)",
+      "content_summary": "16 SKILL.md (15 under skills/ + geo/SKILL.md) + 5 subagents under agents/; deterministic scorer-type scripts: citability_scorer.py (5-dimension citability score) and brand_scanner.py (platform brand-mention scanner with correlation weights); llmstxt_generator.py is a generator (not a scorer); the composite GEO Score (0-100, weighted categories) is assembled procedurally by the geo-audit orchestrator skill, not by a standalone script (corrected 2026-11-30 final mission: earlier summary claimed 4 deterministic scorers)",
       "adaptations": ["scripts/citability_scorer.py (ported to stdlib, attribution in header)"]
     },
     {
