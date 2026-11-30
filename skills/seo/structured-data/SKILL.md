@@ -10,9 +10,9 @@ description: >-
 license: MIT
 metadata:
   domain: seo
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: structured-data, schema-org, json-ld, rich-results, breadcrumbs, product-schema
+  tags: structured-data, schema-org, json-ld, rich-results, breadcrumbs, product-schema, feature-support-ledger
   related: aeo-structured-data, technical-seo, on-page-seo
 ---
 
@@ -103,11 +103,19 @@ Markup that describes non-visible content is a spam-policy violation
    - `BreadcrumbList` positions starting at 0, or missing the final item.
    - Markup describing content absent from the visible page (hidden FAQ,
      phantom ratings) → remove; it violates spam policy [confirmed].
-6. **Rich-results reality check**: only certain types produce rich results in
-   Google (Article, Product, BreadcrumbList, and others; FAQ rich results
-   were restricted to government/health sites in 2023 [confirmed]). Markup on
-   unsupported types still aids machine understanding but has no guaranteed
-   visual outcome — say so in the report rather than promising snippets.
+6. **Rich-results reality check** — feature-support-first: before
+   recommending any type, check Google's current search-gallery feature
+   support; markup on unsupported types still aids machine understanding
+   but has no guaranteed visual outcome — say so in the report rather
+   than promising snippets. Track type status from a ledger, not memory
+   (adapted from AgriciDaniel/claude-seo's deprecated-types ledger, MIT;
+   re-verify each entry against Google's docs before relying on it):
+   FAQPage rich results restricted to government/health sites in 2023
+   [confirmed]; HowTo rich results retired September 2023; sitelinks
+   search box retired November 2024 [confirmed]; claim-review
+   Fact-Check Explorer changes in 2025. Ledger entries carry: type,
+   status date, what still consumes the markup, and the migration move
+   (e.g., genuine Q&A forums → `QAPage`).
 7. **Report**: list page → types → missing required properties → errors, in
    the shared report format.
 

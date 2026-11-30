@@ -10,9 +10,9 @@ description: >-
 license: MIT
 metadata:
   domain: seo
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: keyword-research, search-intent, keyword-clustering, serp-features, cannibalization, keyword-mapping
+  tags: keyword-research, search-intent, keyword-clustering, serp-features, cannibalization, keyword-mapping, map-audit
   related: on-page-seo, content-optimization, seo-audit
 ---
 
@@ -79,7 +79,11 @@ competes with itself. No third-party rank-tracker APIs assumed.
 6. **Record SERP features** per cluster head query (manual browser check):
    featured snippet, PAA, local pack, video, shopping, knowledge panel.
    Features dictate content format and are winnable surfaces — see
-   `featured-snippets` for targeting method.
+   `featured-snippets` for targeting method. A cluster whose head query
+   shows a featured snippet joins the snippet-target list explicitly;
+   striking-distance queries (position > 10 with impressions in the
+   Search Console export) get flagged as priority — already indexed and
+   closest to page one, they route before harder new targets.
 7. **Map clusters to pages** — the deliverable:
 
    | Cluster | Head query | Intent | Difficulty | Target URL (existing/new) | Format decision |
@@ -90,7 +94,13 @@ competes with itself. No third-party rank-tracker APIs assumed.
    guides; a difficulty-5 cluster maps to a new pillar page only with a
    supporting subcluster plan. When a cluster moves off an existing URL,
    cite that URL's current impressions/position from the export and state
-   the cross-link between the old and new page.
+   the cross-link between the old and new page. For every existing URL
+   kept on a cluster, run the SERP-format match check: compare the
+   cluster's dominant SERP composition (from the manual check in step 6)
+   with the URL's current format — a product page held against an
+   8-of-10 care-guide SERP is an intent/format mismatch; the fix is a
+   separate informational page cross-linked from the product page, never
+   polishing the mismatched URL into a shape the SERP does not reward.
 8. **Detect cannibalization** from the Search Console export: group rows by
    query; flag any query where two+ URLs of the site both earned impressions
    — that is the only thing the conflicts table lists. A single URL ranking
@@ -100,7 +110,17 @@ competes with itself. No third-party rank-tracker APIs assumed.
    stronger match to the cluster map), then either `301`/consolidate the
    loser, or re-angle it to a distinct cluster — and re-point its internal
    anchors to the winner.
-9. Store the map with a date; it is the input contract for `on-page-seo` and
+9. **Audit an inherited keyword map** (mandatory when handed an existing
+   map + export). Emit a numbered defect list quoting the offending rows:
+   - Any URL carrying two unrelated primary clusters ("hub pages"
+     accumulating impressions for unconnected topics) — split or re-angle
+     one cluster with anchors re-pointed.
+   - Any cluster whose assigned URL fails the SERP-format match check.
+   - Cannibalization pairs the map missed (step 8 method).
+   - Striking-distance queries with no priority flag; difficulty-5
+     pillars without a supporting subcluster plan.
+   - Clusters whose head query's SERP features were never recorded.
+10. Store the map with a date; it is the input contract for `on-page-seo` and
    `content-optimization`.
 
 ## Decision guidance

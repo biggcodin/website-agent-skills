@@ -10,9 +10,9 @@ description: >-
 license: MIT
 metadata:
   domain: geo
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: geo-monitoring, ai-visibility, share-of-voice, citation-tracking, prompt-set, entity-consistency
+  tags: geo-monitoring, ai-visibility, share-of-voice, citation-tracking, prompt-set, entity-consistency, log-audit, prompt-portfolio
   related: geo-foundations, geo-content, seo-audit, featured-snippets
 ---
 
@@ -59,6 +59,15 @@ voice.
 
    Rules: prompts a real user would type; no leading questions that beg for
    the brand; save the set with a version ID and date.
+   Portfolio structure (adapted from coreyhaines31/marketingskills, MIT):
+   keep a stable core (versioned, frozen during experiments — trend
+   reporting only makes sense against it), an exploratory cohort that may
+   rotate without breaking trendlines, and two diagnostic controls that
+   run every cycle: one prompt that should always surface the brand and
+   one clearly-unrelated prompt that never should — if either flips, the
+   engine or the method drifted, not the content. Small sets repeat
+   borderline probes across runs and report non-determinism honestly as
+   "cited 3/5, n=5" instead of a single-run percentage.
 2. **Probe each engine manually** — the protocol:
    - Fresh session/conversation per prompt (no context carry-over).
    - Paste the prompt verbatim; wait for the complete answer.
@@ -69,22 +78,51 @@ voice.
 
    | date | engine | prompt_id | prompt_text | brand_cited | cited_url | competitors_cited | claims_match | notes |
 
-4. **Compute share of voice (SoV)** per cycle:
+4. **Audit an inherited log before trusting it** (mandatory when handed a
+   tracking sheet someone else kept). Emit a numbered defect list quoting
+   the offending rows; check every class:
+   - Set size below 15 prompts, or branded share far above the ~15%
+     target, or a category missing entirely.
+   - Leading questions ("Why is <Brand> the best…?") and keyword
+     fragments that are not real-user questions.
+   - Duplicate probes: the same prompt probed twice on one engine in one
+     cycle without a borderline justification — one probe per prompt per
+     engine per cycle; a favorable second run never wins because it is
+     favorable (keep the pre-registered result).
+   - Mislabeled citations: `brand_cited=y` rows whose `cited_url` is a
+     competitor or unrelated domain — relabel before counting.
+   - Missing dates, missing prompt-set version column, or rows still on
+     old wording after the set was reversioned — a trendline mixing
+     versions is invalid.
+   - Engines silently absent (rows just stop) instead of logged
+     "unavailable" with the available subset stated.
+   - Prompts that were never probed at all in the cycle.
+   Apply every correction to the sheet BEFORE any SoV computation, and
+   name each correction that changes a stakeholder-facing number.
+5. **Compute share of voice (SoV)** per cycle:
    - `SoV = cited prompts / total prompts` overall, per engine, and per
      category.
    - Competitor SoV: same computation with their domain in `cited_url`.
    - Recompute only from the corrected sheet: apply every correction
      (dedupe, relabel, missed/unavailable cells) BEFORE counting, and show
-     the per-engine and overall arithmetic as `cited/total = pct%`.
+     the per-engine and overall arithmetic as `cited/total = pct%` for
+     every figure (e.g. `6/20 = 30%`), overall and per engine.
      Denominators count probed cells only — cells logged "probe missed" or
      "unavailable" stay in the sheet but are excluded from cited/total, and
      the excluded count is stated. If a
      stakeholder-supplied figure exists, reconcile it line by line: name
      the corrections that change it and why the old figure does not
      reproduce.
+   - Arithmetic self-check before delivery: (a) every displayed
+     denominator equals the valid-row count of that slice; (b) per-engine
+     numerators sum to the overall numerator and per-engine denominators
+     sum to the overall denominator — if they do not, the computation
+     mixes row sets and is wrong; (c) every correction listed in the audit
+     is visible in the recomputed numbers.
    - Trend: compare cycles of the identical prompt-set version — never mix
-     versions in one trendline.
-5. **Entity consistency check** (site-side, machine-checkable):
+     versions in one trendline. When the set changed, declare the trend
+     invalid and resume it on the newly frozen set.
+6. **Entity consistency check** (site-side, machine-checkable):
    - Pick the canonical name/address/description trio. Verify on the
      homepage, about page, contact page, and key templates:
      ```bash
@@ -95,11 +133,11 @@ voice.
      the visible page; mismatched variants ("Example Co" vs "Example
      Company Inc") are exactly what weakens entity disambiguation
      [best-practice hypothesis: consistency aids resolution; weights undocumented].
-6. **Analyze and report** per the shared format
+7. **Analyze and report** per the shared format
    ([seo-standards.md](../../../standards/seo-standards.md)): SoV table,
    engine breakdown, prompts where a competitor replaced us, and the next
    content/access actions.
-7. **Close the loop**: route losing prompts to `geo-content` (passage
+8. **Close the loop**: route losing prompts to `geo-content` (passage
    rewrite), access failures to `geo-technical`, and re-probe those prompts
    next cycle.
 

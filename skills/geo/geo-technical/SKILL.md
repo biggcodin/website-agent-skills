@@ -11,7 +11,7 @@ description: >-
 license: MIT
 metadata:
   domain: geo
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
   tags: ai-crawlers, gptbot, claudebot, perplexitybot, llms-txt, server-side-rendering, ai-discovery
   related: geo-foundations, crawl-index-management, technical-seo, aeo-structured-data
@@ -89,6 +89,23 @@ relying on them.
    [confirmed] Omitted agents fall back to `User-agent: *` rules. Note the
    business trade-off to the owner: blocking training agents does not block
    user-initiated retrieval agents (separate tokens), and vice versa.
+   **Map every stakeholder claim to the bot that actually governs it**
+   (adapted from AgriciDaniel/claude-seo, MIT) — audit reports must
+   evaluate each user-agent separately, never merge training access with
+   citability in one line:
+   - "appear in ChatGPT Search answers" ⇒ `OAI-SearchBot` (never GPTBot —
+     that is training only).
+   - "cited by Claude search" ⇒ `Claude-SearchBot` (separate from
+     `ClaudeBot` training and `Claude-User` user-initiated fetches).
+   - "show up in Gemini/Vertex grounded answers" ⇒ `Google-Extended`
+     (training/grounding — it does not control Google Search at all).
+   - "rank in Google Search / AI Overviews" ⇒ `Googlebot`.
+   - Apple surfaces (Siri/Spotlight) ⇒ `Applebot`; Apple training ⇒
+     `Applebot-Extended`.
+   User-triggered fetchers (ChatGPT-User, Claude-User) act on behalf of a
+   person and ignore robots.txt — controlling them is a server-side/WAF
+   decision, not a robots directive. Default posture: wildcard-allow with
+   named groups only for deliberate exceptions.
 3. **Publish `llms.txt` — as an emerging community convention** (proposed at
    llmstxt.org, 2024; **not a confirmed standard** and ingestion by engines
    is unproven — present it as an experiment, not a fix):

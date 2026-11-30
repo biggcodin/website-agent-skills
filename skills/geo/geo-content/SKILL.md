@@ -11,9 +11,9 @@ description: >-
 license: MIT
 metadata:
   domain: geo
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: geo-content, citability, answer-passages, entity-definition, freshness, credibility
+  tags: geo-content, citability, answer-passages, entity-definition, freshness, credibility, completeness-sweep
   related: geo-foundations, geo-monitoring, aeo-content, content-optimization
 ---
 
@@ -93,6 +93,21 @@ guarantees.
     curl -s <url> | grep -io "Updated[^<]\{0,30\}" | head -2
     ```
     and confirm each 40–60-word passage appears in raw HTML (not JS-only).
+11. **Run the completeness sweep** (mandatory when auditing an existing
+    draft; writing rules alone do not guarantee detection). Re-read the
+    draft sentence by sentence and emit a numbered defect list tied to
+    the exact wording for each violation class:
+    - Orphan references: every "This…", "It…", "These…", "As mentioned
+      above…" sentence that cannot be quoted out of context.
+    - Statistics without provenance: every number missing metric + unit +
+      source + date (+ sample basis where applicable) — including every
+      table figure: tables need a caption row stating the takeaway and
+      the basis of the figures.
+    - Unattributed quotes: any quotation naming no person or role.
+    - Unexplained acronyms: every acronym appearing in a candidate
+      passage (WMS, SKU, 3PL, …) must be defined at first use.
+    - Missing freshness signals: no publish/updated dates anywhere.
+    Fix all findings, then re-run the sweep until it is empty.
 
 ## Decision guidance
 
@@ -115,6 +130,11 @@ guarantees.
 - Entity definition block present within the first ~200 words of key pages.
 - Publish/updated dates visible in HTML; `geo-monitoring` probe re-run shows
   the page appearing among cited sources over the next cycles.
+- Deterministic score: run `python3 scripts/citability_scorer.py --file
+  <rendered.html>` (or the URL form) before and after the rewrite; report
+  both page scores and the weakest-5 blocks, and require the after score
+  to improve with no unproven statistic left in the bottom blocks
+  (method adapted from zubair-trabzada/geo-seo-claude, MIT).
 
 ## Failure handling
 

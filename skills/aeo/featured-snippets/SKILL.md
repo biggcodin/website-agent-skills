@@ -10,9 +10,9 @@ description: >-
 license: MIT
 metadata:
   domain: aeo
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: featured-snippets, position-zero, snippet-formats, definition-sentences, comparison-tables
+  tags: featured-snippets, position-zero, snippet-formats, definition-sentences, comparison-tables, word-count-discipline
   related: aeo-content, aeo-structured-data, on-page-seo
 ---
 
@@ -88,7 +88,14 @@ guarantee placement [best practice, not confirmed behavior].
 9. **Self-check extractable blocks** before delivery: count the words of
    each paragraph block against the 40–60 window, count the steps against
    the 5–9 range, and confirm an ordered list appears only where the
-   format requires it — measure, never eyeball.
+   format requires it — measure, never eyeball. A count outside the
+   window is a defect to fix, not a near-miss to ship: under 40 words →
+   add a concrete fact, unit, or scope/limitation sentence drawn from the
+   cited source (never filler); over 60 → cut to the strongest
+   self-contained core. Recount after editing; the delivered block must
+   land inside the window. If the source facts cannot reach 40 words,
+   the paragraph format does not fit that answer — choose another format
+   or defer the query.
 10. **Misinformation hygiene**: when auditing or flagging a false claim,
     quote it verbatim exactly once; everywhere else refer to it
     indirectly ("the draft's wait time") — never repeat the wrong figure
