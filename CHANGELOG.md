@@ -3,6 +3,55 @@
 All notable changes to this repository. Format: Keep a Changelog;
 versioning: semver on the library level.
 
+## [1.5.0] — 2026-11-30: full-coverage audit remediation (54 never-reviewed skills + docs corrections)
+
+### Added
+
+- `docs/full-coverage-audit.md` — the complete 80-skill coverage matrix
+  (every never-changed skill individually reviewed against source files;
+  statuses ALIGNED/PARTIAL/MISALIGNED/NATIVE/CHANGED-PRIOR; Phase-2 gap
+  decisions recorded).
+- `docs/remediation-report.md` — every fix with cause, source, evidence,
+  and commit.
+- `docs/final-evaluation-report.md` — 18-scenario re-evaluation status
+  (Pending, API 429; no scores invented) with limitations disclosure.
+- `evaluations/results/2026-11-30-behavioral-v5-pending/` — honest pending
+  record (probe log, last-real verdicts, resume commands).
+- 8 in-file "Method provenance" sections (code-review, clean-code,
+  error-recovery, secrets-management, secure-code-review, keyword-research,
+  featured-snippets, color-systems).
+- api-security: OWASP API Security Top 10:2023 API1–API10 mapping with
+  per-category checks and an OWASP-API column in the per-endpoint matrix
+  (groundfeel method, MIT).
+- crawl-index-management: IndexNow step (key-file flow, endpoint, 10k
+  batch cap, participants, Google non-participation, Copilot/Bing tie-in);
+  technical-seo: Googlebot ~2 MB HTML / ~64 MB PDF fetch limits + 4
+  JS-rendering parity sub-checks (claude-seo method, MIT).
+- geo-foundations: business-type detection table, brand-presence
+  inventory, Bing/Brave index-membership prerequisite.
+- agent-security: audit-trail + rollback steps; agent-evaluation: baseline
+  arm + delta, grader split, judge independence, RUBRIC cross-ref.
+
+### Changed
+
+- 22 audited PARTIAL skills closed gap-only (search-visibility ×6,
+  security ×2, accessibility ×1, performance ×2, code-quality ×2,
+  testing ×1, agent-engineering ×4, frontend ×2, ui-ux ×3) and 1
+  MISALIGNED claim corrected (FAQPage rich results retired May 7 2026 —
+  supersedes the 2023 gov/health restriction).
+- All 7 audit-flagged source-mapping discrepancies corrected against the
+  pinned sources (violet-ban ~270–330; randomized deal anti-repeat; taste
+  script counts; claude-seo 67 scripts; format-volatility path;
+  geo-seo-claude scorer description; anthropics evals.json/grading.json
+  roles).
+- skill-catalog internal links fixed to resolve from docs/ (generator +
+  catalog + test assertion; 97/97 links verified).
+- Accuracy corrections: clamp() table recomputed (typography-systems),
+  aria-patterns APG defects, VO command cells, HSTS floor alignment,
+  value-axis wording, size-lever wording, unsupported "95%" figure.
+- 22 new adaptation rows + 7 deliberately-not-adopted decisions recorded
+  in docs/upstream-traceability.md.
+
 ## [1.4.0] — 2026-11-30: source alignment + evaluation remediation round
 
 ### Added
