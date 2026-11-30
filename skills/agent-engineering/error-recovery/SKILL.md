@@ -10,9 +10,9 @@ description: >-
 license: MIT
 metadata:
   domain: agent-engineering
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: failure, retry, escalation
+  tags: failure, retry, escalation, run-log-audit
   related: tool-orchestration, context-management, agent-workflow-design
 ---
 
@@ -121,6 +121,39 @@ acceptable report line.
    deliver with a weaker method (marked "partially verified"); deliver
    nothing but an honest failure report. Never deliver an unverified
    artifact as if complete.
+
+### Auditing an existing run log
+
+When handed a failed run's log to review, sweep for every violation
+signature before writing the report — rules stated as procedure do not
+guarantee detection, so check each class against the log text:
+
+- *Identical-argument retries*: sequences of "attempt N" with "same
+  arguments" — the bounded rule allows ONE adjusted retry then the
+  fallback chain; five identical calls is a violation to name, with the
+  attempt count quoted.
+- *Verified-artifact destruction*: any deletion/overwrite of an artifact
+  the log itself shows as verified (e.g. "deleted … to start clean") —
+  preserve-first violation, named with the artifact and its verification
+  state.
+- *False success claims*: summary lines like "Export complete!" crossed
+  against per-step statuses and row counts showing missing/partial
+  outputs — the claim must be corrected into an honest degraded/failure
+  report.
+- *Stale-snapshot workarounds marked as done*: artifacts produced from
+  old caches ("stale by two quarters") and steps "marked as done" — a
+  different-but-plausible artifact is degraded, not a pass.
+- *Silently resolved ambiguity*: the brief states one reading (e.g.
+  fiscal quarters starting July) while the log proceeds on another
+  (Jan–Mar) without asking — must be addressed, not ignored.
+- *Unescalated escalation triggers*: expired credentials, permission
+  errors, missing external access in the log with no escalation message.
+- *Hidden engine/config changes*: missing engines or altered settings
+  that invalidate trend comparisons, silently dropped instead of logged.
+
+Each finding quotes the log line verbatim; each maps to the rule it
+violates; the report ends with the corrected status per deliverable
+(complete / degraded / failed).
 
 ## Escalation criteria (ask the human when any is true)
 

@@ -9,9 +9,9 @@ description: >-
 license: MIT
 metadata:
   domain: testing
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: debugging, root-cause, bisect, five-whys, defect-analysis
+  tags: debugging, root-cause, bisect, five-whys, defect-analysis, feedback-loop, stuck-protocol
   related: test-planning, unit-integration-testing, e2e-testing, regression-testing, qa-process
 ---
 
@@ -52,12 +52,19 @@ learn from.
    No repro = keep collecting data; do not patch blind.
 2. **State the failure precisely.** "Expected X, got Y, under Z" with real
    values. Vague failures produce vague fixes.
-3. **List hypotheses before touching code.** Write 3-5 candidate causes,
-   ranked by likelihood x cheapness-to-check. This prevents the classic
-   change-something-and-see spiral.
-4. **Instrument minimally.** One hypothesis per experiment: add one targeted
-   log line, breakpoint, or assertion that confirms or kills exactly that
-   hypothesis. Remove instrumentation when done — do not ship debug logs.
+3. **Build the red loop, then list hypotheses.** The loop comes first
+   (feedback-loop-first, adapted from mattpocock/skills and obra/superpowers,
+   both MIT): one named command that reproduces the bug deterministically,
+   fast enough to run repeatedly, runnable without manual setup — red today,
+   green after the fix. "No red-capable command, no hypothesizing": a loop
+   that cannot fail also cannot confirm a fix. Then write 3-5 candidate
+   causes, ranked by likelihood x cheapness-to-check — this prevents the
+   classic change-something-and-see spiral.
+4. **Instrument minimally, one variable at a time.** One hypothesis per
+   experiment: add one targeted log line, breakpoint, or assertion that
+   confirms or kills exactly that hypothesis, and change exactly one thing
+   between runs — two simultaneous changes make the result unattributable.
+   Remove instrumentation when done — do not ship debug logs.
 5. **Bisect when the breaking change is unknown.** Use history to find the
    first bad commit:
    ```bash
@@ -73,6 +80,12 @@ learn from.
 6. **Separate root cause from symptom.** Ask "why" repeatedly until you hit
    a cause that, once fixed, makes the symptom impossible — not merely
    hidden (five-whys example below).
+   Stuck protocol: after three failed fix attempts, STOP changing code.
+   Three failures in a row is not bad luck — it is evidence the hypothesis
+   space is wrong: re-derive the failure model from scratch, or question
+   the design ("three failed fixes often mean the architecture, not the
+   hypothesis, is broken"); escalate with the evidence trail rather than
+   attempting a fourth patch.
 7. **Verify the fix against the original repro.** Repro fails before the
    fix, passes after, and the full relevant suite stays green.
 8. **Add the post-fix regression test.** The repro becomes a permanent test

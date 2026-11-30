@@ -120,6 +120,11 @@ under enforceable limits — with formatting owned by tools, not humans.
   in the revision: each flag/parameter keeps its meaning and is never
   hardcoded to make a branch unreachable.
 - Any prescribed renames/shapes appear verbatim in the revised module.
+- Task-contract grep is mechanical, not visual: for every identifier or
+  section name the task prescribes, run the exact check against your own
+  deliverable (e.g. `grep -c "def sync_subscribers"` or the equivalent
+  editor search) — zero matches means the contract is unmet, whatever
+  the revision's quality. Closest-sounding names do not count.
 - Spot-check 5 comments: each answers "why".
 - Formatter and linter pass in CI; no diff between formatted and committed
   code.

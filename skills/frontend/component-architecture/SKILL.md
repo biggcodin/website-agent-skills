@@ -8,7 +8,7 @@ description: >-
 license: MIT
 metadata:
   domain: frontend
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
   tags: components, composition, props, reusability
   related: frontend-architecture, state-management, semantic-html
@@ -61,7 +61,12 @@ newly scaffolded components that pass the verification checklist below.
    literal-type fields or
    slots — never standalone booleans, which recreate the explosion inside
    the union; at most one boolean may remain on the whole component, only
-   with a stated reason.
+   with a stated reason. In the deliverable, present the new props surface
+   as a concrete TypeScript union sketch in a code fence — the pattern's
+   shape instantiated with this component's real arms and fields. Prose
+   descriptions ("a variant union with three arms") do not count: a
+   reviewer must be able to paste the sketch into the component and
+   compile it.
 4. **Compose instead of configuring.** When adding a prop to accommodate new
    content (e.g. `footerText`, `footerIcon`, `footerAlign`), replace the trio
    with a `footer` slot (children/prop taking nodes) first.
@@ -74,7 +79,10 @@ newly scaffolded components that pass the verification checklist below.
    consumer exists (rule of two, not rule of one).
 7. **Set list keys to stable IDs** (`item.id`), never array index, whenever
    the list can reorder, filter, or insert. Index keys are acceptable only for
-   static, append-only lists where items never change identity.
+   static, append-only lists where items never change identity. When a QA
+   report describes state leaking across rows after a drag-reorder, name
+   it explicitly as the bug the stable-ID key fix removes — the connection
+   from fix to reported symptom is part of the deliverable.
 8. **Place error boundaries** at: each route, around each third-party widget,
    and around any subtree fetching its own data. Never wrap individual leaf
    buttons; boundary density should map to failure isolation, not file layout.

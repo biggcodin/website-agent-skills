@@ -9,9 +9,9 @@ description: >-
 license: MIT
 metadata:
   domain: code-quality
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: code-review, quality, collaboration
+  tags: code-review, quality, collaboration, reviewer-contract, authorization-sweep
   related: refactoring, clean-code, technical-debt, documentation-practices, unit-integration-testing
 ---
 
@@ -59,13 +59,27 @@ signal what must change, and a verdict that follows rules instead of mood.
 4. **Review along four axes, in order:**
    - *Correctness*: logic errors, edge cases, concurrency, data handling,
      error paths. Trace one concrete input through the change by hand.
+     Loop boundaries get an explicit walk: for every `range(len(x))`-style
+     loop, name the first and last processed element — an off-by-one that
+     silently skips the final item is a Blocker (silent data loss).
+     A variable reused for two unrelated meanings in one function is a
+     finding (Minor; Major when units or types differ) — so is a comment
+     that restates the code instead of the reason.
    - *Security*: injection, authn/authz changes, secrets, unsafe
      deserialization, permission checks on new endpoints. Deep pass →
-     `secure-code-review`.
+     `secure-code-review`. Authorization depth is explicit: for every
+     new/changed endpoint, name the exact permission check (role, agent,
+     ownership) — `@login_required` is authentication, not authorization;
+     a money-moving or state-changing endpoint with only a login gate is
+     at least Major.
    - *Clarity*: naming, function shape, misleading comments, dead code,
-     consistency with surrounding style.
+     consistency with surrounding style. Parameters accepted but never
+     read (or always overridden by defaults while callers send real
+     values) are Question-severity findings — they create a silent
+     contract mismatch between callers and the implementation.
    - *Coverage*: do tests assert the new behavior plus at least one edge?
-     Missing tests are findings, not suggestions.
+     Missing tests are findings, not suggestions — "the existing suite
+     passes" does not cover a new branch.
 5. **Tag every finding with a severity** (definitions below). One topic,
    one comment — never repeat the same finding per line. Each finding
    quotes the exact offending construct from the diff — a paraphrase is
@@ -98,6 +112,18 @@ operation) is a Blocker — silent data loss, not a Minor.
   with a written waiver from the change owner).
 - Only Minor/Nit/Question remain, and Questions are answered → **Approve**.
 - Nothing beyond notes → **Approve**, with a one-line summary of intent.
+
+### Reviewer contract
+
+The reviewer is read-only: findings and reasoning, no direct edits, no
+nested review delegation. Findings stay grouped by axis — never merge or
+re-rank a Correctness finding against a Clarity one; severity is judged
+within its axis. A documented repo standard always beats personal
+preference ("the team's lint config wins"). When a change's intent is
+unclear, add a Question instead of guessing intent. End the report with
+a "Declined to judge" list: areas outside the reviewer's competence or
+context (e.g. domain correctness, visual design) named explicitly, so
+silence is never mistaken for approval.
 
 ### Tone rules
 
