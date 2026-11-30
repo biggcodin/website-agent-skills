@@ -87,8 +87,16 @@ Every claim is labeled **[confirmed]** (documented crawler behavior) or
 5. **Indexability signals** per key URL:
    `curl -s <url> | grep -io '<meta name="robots"[^>]*>'` and
    `curl -sI <url> | grep -i x-robots-tag`.
-   - [confirmed] An `X-Robots-Tag` header `noindex` overrides the meta tag.
-     Any `noindex` on a page that must rank is critical.
+   - [confirmed] `noindex` is honored from either the `X-Robots-Tag` header
+     or the meta tag; when both carry conflicting directives the most
+     restrictive applies. Any `noindex` on a page that must rank is
+     critical.
+   - [confirmed] Googlebot fetch limits: the first ~2 MB of an HTML file
+     (uncompressed) and the first ~64 MB of a PDF (broader crawler-infra
+     default ~15 MB; method source: AgriciDaniel/claude-seo, MIT).
+     Inline base64 images, oversized inline CSS/JS, or bloated nav can
+     push key content and JSON-LD past the cap and out of consideration
+     for indexing — keep them within the first ~2 MB.
 6. **Rendering check** (only with a headless fetch): pick 5 template URLs and
    extract a content fingerprint (main heading + one unique body string) from
    raw HTML and from the rendered DOM.
@@ -96,6 +104,14 @@ Every claim is labeled **[confirmed]** (documented crawler behavior) or
    - Present only after JS: [confirmed] Google renders JS with a queue/delay;
      many other crawlers never execute JS. Primary content render-dependent is
      a major finding; recommend SSR or progressive enhancement.
+   - [confirmed, method adapted from AgriciDaniel/claude-seo, MIT] JS-parity
+     sub-checks on the same 5 URLs: (a) if raw and rendered HTML carry
+     conflicting canonicals, Google may use either — flag as critical;
+     (b) a `noindex` present in raw HTML survives even if JS removes it;
+     (c) Google does not render JS on pages returning non-200 status —
+     check status code before relying on rendering; (d) JSON-LD injected
+     only via JS is time-sensitive — verify it appears in the rendered DOM
+     and flag render-dependent structured data.
 7. **hreflang basics** (multilingual sites only):
    `curl -s <url> | grep -io '<link rel="alternate" hreflang="[^"]*"[^>]*>'`
    - Format: `en`, `en-gb` (ISO 639-1 + optional ISO 3166-1 alpha-2, lowercased

@@ -77,6 +77,12 @@ auto-generated filler — all are spam-policy violations [confirmed].
      [best practice: citing quality sources does not leak ranking].
    - First-hand experience evidence: your own photos, test data, screenshots,
      methodology — the "experience" competitors cannot copy.
+   - Pass Google's Who / How / Why test [heuristic published by Google's
+     Search Central guidance; method framing adapted from
+     AgriciDaniel/claude-seo, MIT]: Who wrote it (byline + credentials),
+     How it was made (process, testing, sources), Why it exists (helpful
+     purpose vs. search-engine-first). A page failing any leg gets the
+     missing signal added before refresh.
 6. **Measure and treat thin content.** Word count (text only, scripts/boilerplate
    stripped):
    ```bash
@@ -85,7 +91,14 @@ auto-generated filler — all are spam-policy violations [confirmed].
      t=re.sub(r'<[^>]+>',' ',t); print(len(html.unescape(t).split()))"
    ```
    Below ~300 words with no unique value (data, tool, media, decision help)
-   = thin candidate [heuristic]. Action: expand with gaps from step 3, or
+   = thin candidate [heuristic]. Per-type topical coverage floors [best
+   practice, adapted from AgriciDaniel/claude-seo quality gates, MIT —
+   floors, not targets]: homepage ~500; service page ~800; blog guide
+   ~1,500; product page ~400; location page ~500–600, with a majority of
+   unique (non-templated) content. Also flag visible-but-hidden main text:
+   `curl -s <url> | grep -nE 'display:\s*none|visibility:\s*hidden'` —
+   content hidden outside accordion/collapsed regions is a cloaking-risk
+   finding. Action: expand with gaps from step 3, or
    merge into a stronger page, or `noindex`/prune if it serves no query.
 7. **Refresh procedure** (order matters):
    1. Re-verify every fact, price, date, and outbound link.

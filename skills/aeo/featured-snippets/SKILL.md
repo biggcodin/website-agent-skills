@@ -148,3 +148,9 @@ guarantee placement [best practice, not confirmed behavior].
 - [ ] Outcome log updated (held/won/lost per query)
 - [ ] CTR impact noted where user data exists
 - [ ] Report per seo-standards.md with re-check dates
+
+## Method provenance
+
+40–60-word answer-first extraction-block method re-expressed from
+AgriciDaniel/claude-seo answer/snippet guidance (`skills/seo-geo`,
+`skills/seo-content-brief`, MIT, commit 5d7d85e); all wording original.

@@ -49,7 +49,7 @@ only the answer-oriented types and entity signals.
 
    | Page reality | Type | Google rich result status |
    |---|---|---|
-   | Editorial FAQ list (many Q&As, one author) | `FAQPage` | Restricted to authoritative gov/health sites (2023) [confirmed] |
+   | Editorial FAQ list (many Q&As, one author) | `FAQPage` | Rich results fully retired for all sites (May 7, 2026 — supersedes the 2023 gov/health restriction); markup stays valid and machine-readable [confirmed] |
    | Community/forum page: one question, community answers | `QAPage` | Eligibility narrow; markup still valid |
    | Step-by-step instructions page | `HowTo` | Rich results retired (2023) [confirmed]; markup remains for machine readability |
    | Article content for assistants | `Article` + optional `speakable` | `speakable` is **experimental/non-standard**: Google documents it only for Google News; other engines have no documented support |
@@ -106,10 +106,10 @@ only the answer-oriented types and entity signals.
 
 | Situation | Action |
 |---|---|
-| Editorial FAQ content | FAQPage (no rich result expected; still machine-readable) |
+| Editorial FAQ content | FAQPage (rich results retired May 2026; markup remains machine-readable) |
 | Forum/community answers | QAPage with acceptedAnswer/suggestedAnswer |
 | Steps content that is really a list of features | Don't force HowTo; markup must match page reality |
-| Client expects FAQ rich results | Set the 2023-restriction expectation in writing first |
+| Client expects FAQ rich results | Set expectations in writing: FAQ rich results were fully retired May 7, 2026 — markup is for machine readability, not snippets |
 | Entity unresolvable (name collisions) | Add `sameAs` + differentiated `description`, verify consistency |
 | Two markup systems (old microdata FAQ + JSON-LD) | Migrate to one JSON-LD block; remove duplicates |
 

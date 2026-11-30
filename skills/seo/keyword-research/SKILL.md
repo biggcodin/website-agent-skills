@@ -169,3 +169,9 @@ competes with itself. No third-party rank-tracker APIs assumed.
 - [ ] Cluster→URL map complete with format decisions
 - [ ] Cannibalization conflicts resolved or scheduled
 - [ ] Map delivered in the report format of seo-standards.md
+
+## Method provenance
+
+Striking-distance routing, SERP-format match check and featured-snippet
+cluster routing re-expressed from AgriciDaniel/claude-seo
+(`skills/seo-cluster`, MIT, commit 5d7d85e); all wording original.

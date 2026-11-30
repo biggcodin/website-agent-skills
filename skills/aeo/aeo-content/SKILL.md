@@ -50,6 +50,13 @@ search uses them for snippets.
    - Site-search logs (zero-result searches included).
    - People-Also-Ask boxes for the topic's head queries (manual SERP check).
    - Comment threads, reviews, community/forum phrasing.
+   - Query fan-out variants: cover the 5–10 related phrasings an assistant
+     derives from one head query as a cluster on the owning page [method
+     adapted from coreyhaines31/marketingskills ai-seo, MIT].
+   - Before content work, confirm priority pages are in each engine's
+     underlying index (Bing Webmaster Tools for ChatGPT/Copilot, Brave
+     submission for Claude) — an engine cannot cite what its index does
+     not hold.
    Normalize each to a standalone question; dedupe near-variants.
 2. **Map questions to pages**: one page owns a question family (all phrasings
    of one underlying question); answer once, completely, on the strongest
@@ -58,7 +65,9 @@ search uses them for snippets.
    question users type ("How long does shipping take?" not "Shipping
    details"). Keep natural language; no keyword fragments.
 4. **Place a 40–60-word direct answer immediately under the heading**, then
-   elaborate:
+   elaborate [the 40–60 band is a common heuristic from SERP-observed
+   paragraph snippets — no study has measured an optimum; treat it as a
+   target band, not a hard rule]:
    ```html
    <h2>How long does standard shipping take?</h2>
    <p>Standard shipping takes 3–5 business days within the continental US,

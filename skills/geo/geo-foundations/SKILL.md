@@ -73,7 +73,29 @@ access in `geo-technical`; measurement in `geo-monitoring`.
    4. **Corroborable**: claims match what other independent sources say;
       engines prefer statements consistent across the corpus [best-practice
       hypothesis from observed citation behavior, not documented weights].
-4. **Run the quick readiness check** (10 minutes, evidence for the report):
+      Operationalize it: inventory brand presence on YouTube, Reddit,
+      Wikipedia, and LinkedIn with a manual search per platform and record
+      the evidence (presence correlates with AI visibility; method framing
+      adapted from zubair-trabzada/geo-seo-claude brand-mention analysis,
+      MIT).
+4. **Classify the business type first** — detection signals and per-type
+   adjustments [method adapted from zubair-trabzada/geo-seo-claude
+   geo-audit orchestrator, MIT]:
+
+   | Type | Detection signals on the site | Extra emphasis |
+   |---|---|---|
+   | SaaS | Pricing page, signup CTAs, app. subdomain, integrations | Product/schema completeness, docs citability |
+   | Local business | Address, maps embed, LocalBusiness schema, "near me" | NAP consistency, local entity signals |
+   | E-commerce | Product listings, cart, Product schema, prices | Product schema + review/price freshness |
+   | Publisher | Blog-heavy nav, article schema, author pages, RSS | Author entities, dates, citation-worthy stats |
+   | Agency/services | Case studies, portfolio, team page | Service definitions, proof content |
+
+5. **Index-membership prerequisite**: an engine cannot cite a page its
+   search index does not hold — confirm priority pages are indexed by the
+   engines' underlying indexes (Bing Webmaster Tools for ChatGPT/Copilot,
+   Brave submission for Claude) before content work [method adapted from
+   coreyhaines31/marketingskills ai-seo, MIT].
+6. **Run the quick readiness check** (10 minutes, evidence for the report):
    ```bash
    curl -s https://example.com/robots.txt | grep -iE "gptbot|claudebot|perplexitybot|oai-searchbot"
    curl -s https://example.com/ | grep -c "<p"          # raw-HTML body text present?
@@ -85,9 +107,9 @@ access in `geo-technical`; measurement in `geo-monitoring`.
    updated dates (Y/N), entity definition block on homepage/about (Y/N),
    40–60-word quotable answers on key pages (Y/N), consistent org
    name/description across pages (Y/N).
-5. **Rank the gaps**: access > extraction > attribution > corroboration —
+7. **Rank the gaps**: access > extraction > attribution > corroboration —
    a blocked crawler makes everything else moot.
-6. **Report** per [seo-standards.md](../../../standards/seo-standards.md)
+8. **Report** per [seo-standards.md](../../../standards/seo-standards.md)
    with the readiness checklist results and a pillar-level plan.
 
 ## Decision guidance

@@ -64,6 +64,12 @@ audits; this skill authors and decides).
    - [confirmed] Limits: ≤ 50,000 URLs and ≤ 50 MB (uncompressed) per file;
      use a sitemap index beyond that. Gzip the file(s).
    - Emit `lastmod` only when content actually changed; absolute URLs only.
+   - Content checks before publishing [best practice, adapted from
+     AgriciDaniel/claude-seo sitemap tooling, MIT]: no cross-host URLs,
+     no duplicates, no session/token parameters in URLs, `lastmod` in
+     valid W3C datetime format, no nested sitemap-index inside a URL set.
+   - `<priority>` and `<changefreq>` are ignored by Google [confirmed] —
+     do not present them as ranking levers.
    - Announce it via the `Sitemap:` line and Search Console submission.
      [confirmed] Google retired sitemap ping endpoints (2023) — do not use.
 3. **Choose the exclusion mechanism** per URL class (the core decision
@@ -106,7 +112,20 @@ audits; this skill authors and decides).
      `Disallow` their crawl (parameters add nothing indexable).
    - Pagination: keep crawlable, self-referencing canonical per page
      [best practice; `rel=prev/next` was retired by Google, confirmed 2019].
-8. Verify end-to-end per the shared standard
+8. **Submit changed URLs to non-Google engines via IndexNow** [confirmed
+   protocol, method adapted from AgriciDaniel/claude-seo, MIT]:
+   - Place the key in `/<key>.txt` at the site root (body = the key, 8–128
+     chars; 32+ recommended); the engine fetches it once to prove host
+     ownership. Verify the file is published before submitting — a missing
+     or wrong key silently rejects every later submission.
+   - POST changed URLs (same host only) to `https://api.indexnow.org/indexnow`
+     with the key; spec caps a batch at 10,000 URLs per request.
+   - Participants: Amazon, Bing, Naver, Seznam.cz, Yandex, Yep.
+     **Google does not participate** — never present IndexNow as a Google
+     indexing lever. Microsoft Copilot citability draws from the Bing
+     index, so IndexNow ingestion is the submission path for it (see
+     `geo-technical`).
+9. Verify end-to-end per the shared standard
    [seo-standards.md](../../../standards/seo-standards.md).
 
 ## Decision guidance

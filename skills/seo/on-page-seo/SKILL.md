@@ -68,29 +68,39 @@ engine behavior) or **[best practice]** (validated heuristic).
 5. **URL structure**:
    - Lowercase, hyphen-separated, 3–5 meaningful words, no dates or IDs that
      churn. Keep slugs stable; if a slug must change, `301` the old one.
-6. **Images**:
+   - Flag URLs beyond ~100 characters as candidates for simplification
+     [best practice, adapted from AgriciDaniel/claude-seo page checks, MIT].
+6. **Social preview tags** [best practice, adapted from
+   AgriciDaniel/claude-seo page checks, MIT]: on pages shared socially
+   (landing, article, product), verify Open Graph (`og:title`,
+   `og:description`, `og:image`, `og:url`) and a `twitter:card` are present;
+   `og:url` must match the canonical URL — mismatches split share signals.
+   Never claim title/description will be "too long for Google" — say
+   "may be truncated in results" [confirmed: Google publishes no length
+   limit].
+7. **Images**:
    - `alt` describes the image's content or function; empty `alt=""` only for
      genuinely decorative images. File names descriptive (`red-running-shoes.webp`).
    - `width` and `height` attributes on every image to prevent layout shift
      [confirmed CLS mitigation — see
      core-web-vitals-thresholds.md](../../../references/core-web-vitals-thresholds.md);
      lazy-load below-fold images only, never the LCP image.
-7. **Keyword placement** [best practice]: primary keyword or a natural variant
+8. **Keyword placement** [best practice]: primary keyword or a natural variant
    in title, `<h1>`, first ~100 words, URL slug, and one image alt. Never
    stuff: write for a reader who would search that phrase.
-8. **Internal linking with anchor strategy**:
+9. **Internal linking with anchor strategy**:
    - Link each page from 2–5 relevant pages; anchors describe the destination
      (avoid "click here").
    - Do not point one anchor text at different target pages, and do not point
      many keyword-stuffed anchors at one page — both blur relevance signals
      [best practice]. Keep key pages ≤ 3 clicks from the homepage.
-9. **Duplicate content handling**:
+10. **Duplicate content handling**:
    - Near-duplicates: consolidate to one URL (canonical or `301`);
      boilerplate-heavy pages: rewrite the unique parts.
    - [confirmed] Engines do not penalize honest duplication, but split signals
      across duplicates weaken all of them — pick a winner with canonical +
      internal links.
-10. Re-extract elements (step 1) after edits and diff against rules.
+11. Re-extract elements (step 1) after edits and diff against rules.
 
 ## Decision guidance
 
@@ -103,6 +113,8 @@ engine behavior) or **[best practice]** (validated heuristic).
 | Image missing `alt` | Add descriptive alt; `alt=""` if decorative |
 | New page has 0 internal links | Add links from 2–5 relevant pages first |
 | Slug must change | `301` old → new, update internal anchors |
+| Social shares show wrong image/text | Fix OG/Twitter tags; check `og:url` = canonical |
+| External links all point at thin/affiliate pages | Re-point toward authoritative sources [best practice] |
 
 ## Verification
 

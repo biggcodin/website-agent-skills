@@ -110,8 +110,9 @@ Markup that describes non-visible content is a spam-policy violation
    than promising snippets. Track type status from a ledger, not memory
    (adapted from AgriciDaniel/claude-seo's deprecated-types ledger, MIT;
    re-verify each entry against Google's docs before relying on it):
-   FAQPage rich results restricted to government/health sites in 2023
-   [confirmed]; HowTo rich results retired September 2023; sitelinks
+   FAQPage rich results fully retired for all sites May 7, 2026 — supersedes
+   the 2023 gov/health restriction [confirmed]; HowTo rich results retired
+   September 2023; sitelinks
    search box retired November 2024 [confirmed]; claim-review
    Fact-Check Explorer changes in 2025. Ledger entries carry: type,
    status date, what still consumes the markup, and the migration move
