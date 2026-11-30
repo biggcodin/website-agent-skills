@@ -41,6 +41,27 @@ Streams 2-5 run in parallel with fresh context each; 1 feeds all; 6 merges.
 - Phase 6: any Critical finding → notify owner before completing the report.
 - Suspected active compromise at any point → stop, escalate to human owner.
 
+## Remediation classification gates
+
+Every proposed fix is classified into the most restrictive category that
+applies (adapted from the fixer policy in groundfeel/securityskills, MIT):
+
+| Class | Meaning | Gate |
+|-------|---------|------|
+| auto-fix | Mechanical, provably behavior-preserving | May apply; verify with the named tests |
+| assisted-fix | Small patch needing human judgment | Apply only with owner review of the diff |
+| guidance-only | Advice, no patch emitted | Owner implements |
+| human-review-required | Never auto-applied | Owner action mandatory |
+
+Human-review is mandatory (never auto-fix) when the fix touches: secret
+rotation or any credential handling; authentication, authorization, session,
+or crypto logic; payment or money-moving paths; destructive operations
+(deletes, migrations, data purges); changes that weaken a control to make a
+tool pass; schema or permission-model changes; anything whose failure mode
+is silent data corruption. Every emitted fix carries a test strategy: the
+named tests that prove the fix works and did not change legitimate behavior,
+plus rollback guidance.
+
 ## Deliverables
 
 - Security report per [security standards](../standards/security-standards.md):

@@ -9,9 +9,9 @@ description: >-
 license: MIT
 metadata:
   domain: security
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: code-review, security-audit, injection, authorization, secrets, triage
+  tags: code-review, security-audit, injection, authorization, secrets, triage, false-positive-verification
   related: secure-coding, web-vulnerabilities, authn-authz
 ---
 
@@ -97,6 +97,12 @@ injection sinks, then crypto and secrets.
 8. **Tag severity and record evidence.** For each finding capture: location,
    code excerpt, exploit scenario (described, not executed), impact,
    remediation, and confidence (confirmed / probable / possible).
+   Before finalizing, restate every finding's claim in one sentence —
+   the flaw, the trigger condition, and who can reach it. If you cannot
+   state the trigger and the reachability path from evidence in the
+   code, downgrade to `possible` and name exactly what evidence would
+   confirm it; a severity you cannot trace to a reachable trigger is a
+   guess, and guesses erode the review's credibility.
 9. **Triage the diff, not the world.** Report pre-existing issues found in
    touched files, but keep the review's focus on the change; list wider
    findings in a separate "observed outside diff" section.
@@ -177,3 +183,6 @@ injection sinks, then crypto and secrets.
   catalog to cross-check sinks against during step 4.
 - [Engineering standards](../../../standards/engineering-standards.md) —
   general code-review expectations and PR etiquette.
+- [Finding schema](../../../schemas/security-finding.schema.json) —
+  machine-readable finding contract for structured export and tracker
+  handoff.

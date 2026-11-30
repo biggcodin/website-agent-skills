@@ -9,9 +9,9 @@ description: >-
 license: MIT
 metadata:
   domain: security
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: supply-chain, dependencies, sbom, lockfile, ci-cd, provenance, typosquatting
+  tags: supply-chain, dependencies, sbom, lockfile, ci-cd, provenance, typosquatting, measured-verdicts
   related: secrets-management, secure-coding, vulnerability-assessment
 ---
 
@@ -122,6 +122,26 @@ risk register, pipeline findings, and an SBOM artifact.
 10. **Emit the deliverables:** dependency risk register (per-dep: version,
     CVEs, health, scripts, verdict), pipeline findings report, and the SBOM
     file path.
+
+## Measured-not-guessed verdicts
+
+Every criterion in the risk register resolves to exactly one of:
+`clean` (a measurement proves it), `flagged` (a measurement disproves
+it), or `unassessable: <reason>` (the data needed was not available).
+Rules (re-expressed from the method documented in trailofbits/skills,
+CC-BY-SA-4.0 — no text reused):
+
+- Unavailable data is never evidence of risk — and never evidence of
+  safety. Record it as `unassessable` and say what measurement would
+  resolve it.
+- A run that measured nothing cannot exit clean: an audit whose checks
+  all ended `unassessable` is a failed audit with reasons, not a pass.
+- Quote figures verbatim from artifacts (advisory JSON, lockfile diff,
+  CI log lines) and keep judgment sentences in separate, clearly
+  labelled prose — never blend "measured" and "I think" in one claim.
+- If the ecosystem or registry has no checkable signal for a criterion
+  (e.g., no advisory feed), refuse the verdict and say so rather than
+  guessing; unsupported-ecosystem refusals are valid outcomes.
 
 ## Decision guidance
 

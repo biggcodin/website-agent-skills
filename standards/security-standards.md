@@ -58,6 +58,18 @@ scenario, impact, remediation with concrete code or config, and confidence.
 End every security report with: scope covered, scope not covered, methodology
 limitations, and next recommended actions.
 
+### Machine-readable finding contract
+
+When findings must flow into trackers, dashboards, or CI gates, emit them in
+the normalized JSON contract
+[schemas/security-finding.schema.json](../schemas/security-finding.schema.json):
+stable `id` + `fingerprint` for dedup, `evidence[]` with redacted excerpts,
+`remediation[]` carrying a `fix_class` and a named `test_strategy`, and an
+append-only `triage_history`. The schema is adapted from the normalized
+finding schema in groundfeel/securityskills (MIT, © 2025 UnitOne.ai).
+Secret redaction rules apply inside the JSON exactly as in prose: reference
+secrets by name + last-4, never full values.
+
 ## Vulnerability class quick routing
 
 - Injection (XSS, SQLi, command, template) → `web-vulnerabilities`

@@ -43,12 +43,22 @@ non-negotiable — see [security standards](../standards/security-standards.md).
 
 1. Confirm authorization and scope in writing (what, where, when).
 2. Inventory: entry points, trust boundaries, data categories, dependencies.
-3. Run selected skill streams in parallel (fresh context per stream).
-4. Triage each finding: severity per [security standards](../standards/security-standards.md),
+3. **Context-building phase (before hunting).** For each critical file or
+   component, produce a short dossier: stated invariants with the code
+   evidence that establishes them, explicit assumptions (an invariant
+   established on three of four call paths is an assumption, not a fact),
+   dependencies walked on all paths, and open questions. This phase is
+   forbidden from naming vulnerabilities or severities — it only records
+   what the code does and what is unproven. Hunting then consumes the
+   dossiers (method re-expressed from the audit-context-building skill in
+   trailofbits/skills, CC-BY-SA-4.0 — no text reused).
+4. Run selected skill streams in parallel (fresh context per stream).
+5. Triage each finding: severity per [security standards](../standards/security-standards.md),
    confidence (confirmed/probable/possible), evidence.
-5. Remediation guidance: concrete code/config, ordered by severity.
-6. Verify remediations (retest procedure of vulnerability-assessment).
-7. Report: findings table, scope covered/not covered, limitations, next actions.
+6. Remediation guidance: concrete code/config, ordered by severity
+   (exploitability-first ordering per `vulnerability-assessment`).
+7. Verify remediations (retest procedure of vulnerability-assessment).
+8. Report: findings table, scope covered/not covered, limitations, next actions.
 
 ## Coordination
 

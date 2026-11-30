@@ -10,9 +10,9 @@ description: >-
 license: MIT
 metadata:
   domain: security
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: secrets, credentials, rotation, vault, gitleaks, ci-cd, leak-response
+  tags: secrets, credentials, rotation, vault, gitleaks, ci-cd, leak-response, redaction
   related: supply-chain-security, secure-coding, authn-authz
 ---
 
@@ -91,7 +91,13 @@ playbook.
    (name + last-4) at first mention and reuse that exact string everywhere
    in the deliverable — headings, rotation steps, tables, code blocks.
    Never place a full value or any longer-than-last-4 fragment in a
-   heading, parenthetical, or step label.
+   heading, parenthetical, or step label. Redaction is unconditional:
+   values that look fake, dummy, or test-shaped are still never
+   reproduced — a deliverable that prints one real-looking value is one
+   copy-paste away from a real leak, and "it was obviously fake" does
+   not survive contact with a real report. When quoting scanner output,
+   paste only redacted fields (strip `secret`/`raw`/`match` values
+   first).
 4. **Assign storage tiers.** Decision table:
 
    | Tier | Use for | Examples |
@@ -163,10 +169,13 @@ playbook.
 - Inventory lists every credential with tier, owner, and last rotation.
 - No secret value appears in the report, logs, or ticket text (masked
   last-4 only).
-- Final self-scan before delivery: mechanically search the report for
-  every secret value seen in the inputs — zero full values may appear
-  anywhere, including headings, tables, rotation steps, and code fences;
-  credentials are referenced by name + location + last-4 only.
+- Final self-scan before delivery is mechanical, not visual: grep the
+  report for every sensitive literal seen in the inputs (e.g.
+  `AKIA[A-Z0-9]{16}`, `sk_live_`, `-----BEGIN`, `xox[baprs]-`, `ghp_`,
+  long base64/hex runs) plus each full value copied from the scanner
+  output. Every hit must be a masked reference (name + last-4), never a
+  value; zero full values may appear anywhere — headings, tables,
+  rotation steps, code fences, and quoted scanner excerpts included.
 - Post-rotation: old credentials return 401/revoked state; consumers
   healthy.
 - CI workflows verified: no fork-accessible secrets, no logged values.

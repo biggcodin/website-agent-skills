@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/biggcodin/website-agent-skills/schemas/security-finding.schema.json",
+  "title": "Normalized security finding",
+  "description": "Machine-readable contract for findings produced by this library's security skills. Adapted from the normalized finding schema in groundfeel/securityskills (MIT, Copyright (c) 2025 UnitOne.ai); restructured for this repository.",
+  "type": "object",
+  "required": ["id", "title", "severity", "confidence", "location", "evidence", "remediation"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable finding ID (e.g., SEC-001)."
+    },
+    "fingerprint": {
+      "type": "string",
+      "description": "Dedup key across runs, e.g. sha256 of (rule_id|location|trigger). Findings with identical fingerprints are the same issue."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severity": {
+      "enum": ["Critical", "High", "Medium", "Low", "Info"]
+    },
+    "confidence": {
+      "enum": ["confirmed", "probable", "possible"]
+    },
+    "location": {
+      "type": "object",
+      "required": ["artifact"],
+      "properties": {
+        "artifact": {
+          "type": "string",
+          "description": "File path or URL."
+        },
+        "line_start": { "type": "integer", "minimum": 1 },
+        "line_end": { "type": "integer", "minimum": 1 },
+        "component": {
+          "type": "string",
+          "description": "Owning service/module when known."
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Quoted proof. Redact secrets: reference by name + last-4 only, never full values.",
+      "items": {
+        "type": "object",
+        "required": ["summary"],
+        "properties": {
+          "summary": { "type": "string", "minLength": 1 },
+          "excerpt": {
+            "type": "string",
+            "description": "Verbatim quoted material, secrets redacted."
+          },
+          "artifact_type": {
+            "enum": ["code", "config", "log", "response", "scan_output", "history", "other"]
+          },
+          "redacted": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "attack_scenario": {
+      "type": "string",
+      "description": "Described, not executed."
+    },
+    "impact": { "type": "string" },
+    "cwe": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^CWE-[0-9]+$"
+      }
+    },
+    "cvss": {
+      "type": "object",
+      "properties": {
+        "version": { "enum": ["3.1", "4.0"] },
+        "vector": {
+          "type": "string",
+          "description": "Complete canonical vector string including prefix, e.g. CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        },
+        "base_score": { "type": "number", "minimum": 0, "maximum": 10 }
+      }
+    },
+    "remediation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["guidance"],
+        "properties": {
+          "guidance": { "type": "string", "minLength": 1 },
+          "fix_class": {
+            "enum": ["auto-fix", "assisted-fix", "guidance-only", "human-review-required"],
+            "description": "Most restrictive class that applies; see workflows/security-assessment-remediation.md gates."
+          },
+          "behavior_change_risk": {
+            "enum": ["none", "low", "medium", "high"],
+            "description": "Chance the fix changes legitimate behavior."
+          },
+          "test_strategy": {
+            "type": "array",
+            "description": "Named tests proving the fix works and did not regress behavior.",
+            "items": {
+              "type": "object",
+              "required": ["name", "kind"],
+              "properties": {
+                "name": { "type": "string" },
+                "kind": {
+                  "enum": ["unit", "integration", "e2e", "regression", "manual-check"]
+                },
+                "detail": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Spec sections, CVE/CWE links, framework control IDs (e.g., ASVS 2.1.1, OWASP A01)."
+    },
+    "triage_history": {
+      "type": "array",
+      "description": "Append-only status trail; never delete prior entries.",
+      "items": {
+        "type": "object",
+        "required": ["status", "at"],
+        "properties": {
+          "status": {
+            "enum": ["open", "confirmed", "false-positive", "out-of-scope", "fixed", "partially-fixed", "not-fixed", "accepted-risk"]
+          },
+          "at": { "type": "string", "description": "ISO-8601 timestamp." },
+          "by": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

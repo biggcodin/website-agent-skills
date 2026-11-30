@@ -8,9 +8,9 @@ description: >-
 license: MIT
 metadata:
   domain: security
-  version: "1.0.0"
+  version: "1.1.0"
   author: website-agent-skills
-  tags: threat-modeling, stride, dfd, trust-boundaries, risk-scoring, mitigations
+  tags: threat-modeling, stride, dfd, trust-boundaries, risk-scoring, mitigations, actor-scoping, attack-mapping
   related: secure-coding, security-architecture-review, web-vulnerabilities
 ---
 
@@ -73,7 +73,21 @@ register feeds design review, sprint planning, and downstream security work
 
 1. **Fix scope and assets.** List assets worth protecting (credentials, PII,
    financial records, payment integrity, availability of core flows) with
-   one sentence per asset on why it matters.
+   one sentence per asset on why it matters. Then scope the attacker set
+   with an actor table — who could plausibly target this system, with
+   what capability (adapted from groundfeel/securityskills, MIT):
+
+   | Actor | Capability | Primary STRIDE focus |
+   |-------|-----------|----------------------|
+   | External internet attacker | Unauthenticated network access | Spoofing, DoS, EoP |
+   | Authenticated low-privilege user | Valid account, own data only | Spoofing, EoP, Disclosure |
+   | Malicious or compromised insider | Legitimate partial access | Tampering, Repudiation, Disclosure |
+   | Third-party service / supply chain | Trusted integration path | Tampering, EoP |
+   | Automated bot / crawler | Bulk cheap requests | DoS, Disclosure |
+   | Physical / ops bystander | Console or network-adjacent access | Spoofing, DoS |
+
+   Record the table above the register; threats later get a likelihood
+   modifier from actor reach (step 5).
 2. **Build the data flow diagram (DFD)** using four element types only:
    - External entity — person or system outside your control
    - Process — code that transforms data
@@ -84,7 +98,14 @@ register feeds design review, sprint planning, and downstream security work
 3. **Mark trust boundaries.** Draw one wherever data crosses a change of
    control or privilege: user→server, server→third-party API, CI→prod,
    browser→server, low-privilege service→high-privilege service. Number them
-   (TB1, TB2, ...) — threats cluster at boundaries.
+   (TB1, TB2, ...) — threats cluster at boundaries. Sweep for the implicit
+   boundaries teams forget: container/pod edges, VPC or subnet joins, cloud
+   account/tenancy edges, CI runners reaching prod, third-party SDKs
+   phoning home, admin tooling bypassing the app, and any server-to-server
+   call assumed safe because it is inconvenient to reach. Annotate each
+   flow with its failure mode: a flow whose failure mode is fail-open
+   (auth bypass on error, default-allow) is an immediate threat-analysis
+   trigger.
 4. **Apply STRIDE per element.** For each process, store, and flow, ask:
 
    | Threat | Guiding question |
@@ -111,13 +132,24 @@ register feeds design review, sprint planning, and downstream security work
    | Medium | Low    | Medium   | High     |
    | Low    | Info   | Low      | Medium   |
 
-6. **Map mitigations.** For each threat choose exactly one: existing control
+6. **Aggregate a component-threat heatmap** (for systems with more than
+   ~10 threats). One row per component, one column per STRIDE letter,
+   cell = worst risk from that component's rows. Derive component risk:
+   Critical if any cell is High likelihood x High impact; High if the
+   component accumulates two or more High rows; otherwise the max row
+   value. Raise a threat's likelihood one step when three or more
+   distinct actors from the actor table can reach its component. The
+   heatmap decides reading order; the register stays the source of
+   truth. For mature models, optionally annotate Spoofing/EoP rows with
+   the matching MITRE ATT&CK technique name (e.g., T1078 Valid Accounts)
+   so operators can search their playbooks.
+7. **Map mitigations.** For each threat choose exactly one: existing control
    (name the file/config), planned control (ticket + owner), or accepted
    risk (owner + review date). A threat with no mapping is an open finding.
-7. **Emit the threat register** — one row per threat, stable IDs so reviews
+8. **Emit the threat register** — one row per threat, stable IDs so reviews
    can diff over time:
    `ID | Element | Boundary | STRIDE | Threat (one sentence) | L | I | Risk | Mitigation | Status`
-8. **Review with the owner.** Walk Critical/High rows first; capture
+9. **Review with the owner.** Walk Critical/High rows first; capture
    disagreements as alternate threat rows rather than deleting rows.
 
 ## Decision guidance
