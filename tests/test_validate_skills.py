@@ -124,7 +124,7 @@ class TestCatalog(unittest.TestCase):
             if domain == "_broken":
                 continue
             for d in dirs:
-                self.assertIn(f"[{d.name}](skills/{domain}/{d.name}/SKILL.md)",
+                self.assertIn(f"[{d.name}](../skills/{domain}/{d.name}/SKILL.md)",
                               catalog)
 
     def test_catalog_is_marked_generated(self):

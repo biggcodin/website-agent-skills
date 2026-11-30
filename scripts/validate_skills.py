@@ -534,7 +534,7 @@ def build_catalog(root: Path, skills: dict) -> str:
             tags = str(meta.get("tags", ""))
             rel = str(meta.get("related", ""))
             lines.append(
-                f"| [{d.name}](skills/{domain}/{d.name}/SKILL.md) "
+                f"| [{d.name}](../skills/{domain}/{d.name}/SKILL.md) "
                 f"| {desc} | {tags} | {rel} |"
             )
         lines.append("")
@@ -548,7 +548,7 @@ def build_catalog(root: Path, skills: dict) -> str:
                 if ln.startswith("# "):
                     first = ln[2:].strip()
                     break
-            lines.append(f"- [{first or a.stem}](agents/{a.name})")
+            lines.append(f"- [{first or a.stem}](../agents/{a.name})")
     lines.append("")
     lines.append("## Workflows")
     lines.append("")
@@ -560,7 +560,7 @@ def build_catalog(root: Path, skills: dict) -> str:
                 if ln.startswith("# "):
                     first = ln[2:].strip()
                     break
-            lines.append(f"- [{first or w.stem}](workflows/{w.name})")
+            lines.append(f"- [{first or w.stem}](../workflows/{w.name})")
     lines.append("")
     return "\n".join(lines)
 
