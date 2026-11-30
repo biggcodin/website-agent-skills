@@ -57,11 +57,11 @@ This skill produces a complete, token-ready typography system: a modular scale w
 
 | Role | Size | clamp() | Line-height | Letter-spacing | Weight |
 |---|---|---|---|---|---|
-| display | 48 px | `clamp(2.5rem, 1.67rem + 3.33vw, 3rem)` | 1.1 | −0.02 em | 700 |
-| heading-1 | 40 px | `clamp(2rem, 1.33rem + 2.78vw, 2.5rem)` | 1.15 | −0.01 em | 700 |
-| heading-2 | 32 px | `clamp(1.75rem, 1.25rem + 2vw, 2rem)` | 1.2 | −0.01 em | 600 |
-| heading-3 | 24 px | `clamp(1.375rem, 1.15rem + 0.9vw, 1.5rem)` | 1.25 | 0 | 600 |
-| heading-4 | 20 px | `clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem)` | 1.3 | 0 | 600 |
+| display | 48 px | `clamp(2.5rem, 2.32rem + 0.91vw, 3rem)` | 1.1 | −0.02 em | 700 |
+| heading-1 | 40 px | `clamp(2rem, 1.82rem + 0.91vw, 2.5rem)` | 1.15 | −0.01 em | 700 |
+| heading-2 | 32 px | `clamp(1.75rem, 1.66rem + 0.45vw, 2rem)` | 1.2 | −0.01 em | 600 |
+| heading-3 | 24 px | `clamp(1.375rem, 1.33rem + 0.23vw, 1.5rem)` | 1.25 | 0 | 600 |
+| heading-4 | 20 px | `clamp(1.125rem, 1.08rem + 0.23vw, 1.25rem)` | 1.3 | 0 | 600 |
 | body-lg | 18 px | — (fixed) | 1.6 | 0 | 400 |
 | body | 16 px | — (fixed) | 1.6 | 0 | 400 |
 | body-sm | 14 px | — (fixed) | 1.5 | 0 | 400 |
@@ -69,7 +69,7 @@ This skill produces a complete, token-ready typography system: a modular scale w
 | eyebrow | 12 px | — (fixed) | 1.2 | +0.08 em | 600, ALL CAPS |
 | code | 14 px | — (fixed) | 1.45 | 0 | 400, mono |
 
-Clamp math, worked once: heading-1 min 32 px at 320 px viewport, max 40 px at 1200 px → slope = (40−32)/(1200−320) px/vw-point = 8/880; expressed as `calc(2rem + 0.909vw)` minus the 320 px intercept (`32 − 320×0.909/100 = 29.09 px ≈ 1.82rem`) → `clamp(2rem, 1.82rem + 0.91vw, 2.5rem)`.
+Clamp math, worked once: heading-1 min 32 px at 320 px viewport, max 40 px at 1200 px → slope = (40−32)/(1200−320) px/vw-point = 8/880; expressed as `calc(2rem + 0.909vw)` minus the 320 px intercept (`32 − 320×0.909/100 = 29.09 px ≈ 1.82rem`) → `clamp(2rem, 1.82rem + 0.91vw, 2.5rem)`. The table above is computed with this same formula — every step reaches its max size at 1200 px, not earlier. (Corrected 2026-11-30: the previous table's vw coefficients capped steps at ~600–670 px, contradicting this formula.)
 
 ## Decision guidance
 
@@ -92,6 +92,24 @@ Clamp math, worked once: heading-1 min 32 px at 320 px viewport, max 40 px at 12
 | Data-heavy app | Sans family + mono for values/code | Tabular alignment, no proportional wobble |
 | Rebrand in flight | Existing body font + new display face | Limits migration scope to headlines |
 | Never | Two geometric sans faces | Indistinguishable at small sizes = accidental inconsistency |
+
+### Starter pairings by context [archetypes re-expressed from
+nextlevelbuilder/ui-ux-pro-max-skill typography pairings data, MIT,
+commit 968fb31 — named examples are Google Fonts defaults from that data;
+substitute licensed equivalents as needed]
+
+| Context | Display | Body | Why it works |
+|---|---|---|---|
+| Luxury / editorial brand | Playfair Display | Inter | High-contrast serif signals craft; neutral sans keeps product UI calm |
+| SaaS / corporate site | Poppins | Open Sans | Geometric headings read modern; humanist body reads long |
+| Publishing / literary long-form | Cormorant Garamond | Libre Baskerville | Old-style display over book serif = continuous reading comfort |
+| Developer tools / docs | JetBrains Mono | IBM Plex Sans | Mono headings mirror code artifacts; sans body carries prose |
+| Children / education / creative | Fredoka | Nunito | Rounded terminals read friendly and legible at small sizes |
+| Heritage / vintage brand | Abril Fatface | Merriweather | Fat-face display sets era; sturdy serif body carries paragraphs |
+| Weddings / invitations | Great Vibes (accents only) | Cormorant Infant | Script accents stay legible only when body is a quiet serif |
+| Music / culture / sports flagship | Space Grotesk (single family) | Space Grotesk | One dominant geometric voice; weight steps carry hierarchy |
+| Fintech / trading dashboard | Inter | Inter + JetBrains Mono for values | Neutral UI sans with tabular mono for numbers |
+| Android / cross-platform baseline | Roboto | Roboto | System stack: zero loading cost, platform-consistent metrics |
 
 ## Verification
 

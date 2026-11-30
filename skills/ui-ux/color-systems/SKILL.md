@@ -145,3 +145,9 @@ Diagnosis rule: count chromatic blocks in a key-screen screenshot; more than ~15
 - Tokens exported to the design system or CSS custom properties and consumed by at least one real screen.
 
 Cross-reference: [../../../standards/ui-ux-standards.md](../../../standards/ui-ux-standards.md) for token naming conventions across the system.
+
+## Method provenance
+
+Dark-mode derivation order (luminance gate, brand-color preservation) and
+token-tier discipline re-expressed from nextlevelbuilder/ui-ux-pro-max-skill
+`design_system.py` (MIT, commit 968fb31); see docs/upstream-traceability.md.

@@ -71,7 +71,12 @@ Score = count of "yes" answers (a/b/c); ≥2/3 required for primary placement. O
 | Relationship to show | Chart type | Rules |
 |---|---|---|
 | Trend over time | Line chart | ≤6 series; label lines directly, avoid legends when possible |
-| Comparison across categories | Horizontal bar | Sort by value, not alphabetically; y-axis starts at 0 |
+| Comparison across categories | Horizontal bar | Sort by value, not alphabetically; the value axis starts at 0 (for horizontal bars that is the x-axis) |
+| Density by two dimensions | Heatmap | Sequential color scale stated in a legend; never rely on hue alone |
+| Magnitude buildup/decay across steps | Waterfall | Anchor the start/end bars; positive/negative distinguished by more than color |
+| Part-to-whole with hierarchy | Treemap | Label only tiles large enough to hold text; provide a data-table fallback |
+| Geographic distribution | Choropleth map | Normalize per capita/per area; never color by raw count alone |
+| Live/streaming data | Line with rolling window | Fix the window length; state the refresh rate; pause on hover |
 | Part-to-whole, ≤5 parts | Stacked 100% bar or donut | If >5 parts, aggregate to "other" or switch to bar |
 | Composition over time | Stacked area | ≤4 series; order largest at bottom |
 | Distribution | Histogram | Fixed bin rule stated in subtitle |
@@ -98,6 +103,13 @@ Score = count of "yes" answers (a/b/c); ≥2/3 required for primary placement. O
 - Top question written on the page; every widget maps to it (checklist review).
 - 4–6 primary KPIs, each with delta comparison; zero orphan numbers.
 - Chart types match the table; zero anti-pattern violations.
+- Every chart has an accessible fallback: a visible data table (or per-point
+  text alternative) and keyboard-reachable interaction; color never carries
+  the value alone [a11y-fallback requirement adapted from
+  nextlevelbuilder/ui-ux-pro-max-skill charts data, MIT].
+- Rendering path matches data volume: SVG below ~1,000 points; beyond that,
+  Canvas or server-side pre-aggregation [threshold adapted from
+  nextlevelbuilder/ui-ux-pro-max-skill charts data, MIT].
 - L0 fits one viewport without scroll at 1366×768; drill-downs preserve filters.
 - No-data, loading, and stale states designed for every widget.
 - 5-second test: ≥70% correct answers to the top question from ≥3 users.

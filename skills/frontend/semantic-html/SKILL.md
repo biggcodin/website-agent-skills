@@ -41,7 +41,7 @@ rank. Output is corrected HTML plus a review list of remaining violations.
 ## Prerequisites
 
 - Rendered DOM access (not just source — JS-generated markup counts).
--axe-core or similar linter available for the verification step.
+- axe-core or similar linter available for the verification step.
 - Known page purpose per landmark (which region is "main", which is nav).
 
 ## Procedure

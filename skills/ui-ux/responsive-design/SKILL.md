@@ -49,7 +49,7 @@ This skill produces responsive behavior deliberately rather than by device-list 
 4. **Make type and spacing fluid**: consume typography-systems clamp() steps for headings and ≥1.5rem body text; scale section padding with `clamp(1rem, 4vw, 3rem)`. Never change font-size per breakpoint by hand — one clamp per role.
 5. **Use container queries for components** that appear in multiple contexts (cards, widgets, embeds): `container-type: inline-size` on the wrapper, `@container (min-width: 28rem)` for the wide variant. Rule: viewport media queries for page templates; container queries for anything reusable that must adapt to its slot, not the screen.
 6. **Size for touch**: minimum target 44×44 px (24×24 px is the bare WCAG 2.2 floor — use 44 as the product standard); spacing between adjacent targets ≥8 px; make hover-only affordances tap-accessible: pair `:hover` with `:focus-within`, or convert to tap-to-open on coarse pointers (`@media (pointer: coarse)`).
-7. **Tame media and tables**: images/video `max-width: 100%` + `height: auto`; use `aspect-ratio` to prevent layout shift; wide data tables get `overflow-x: auto` wrappers or card-collapse at ≤640 px; never let third-party embeds set fixed widths.
+7. **Tame media and tables**: images/video `max-width: 100%` + `height: auto`; use `aspect-ratio` to prevent layout shift; wide data tables get `overflow-x: auto` wrappers or card-collapse at ≤640 px; never let third-party embeds set fixed widths. Full-bleed elements on notched/rounded devices get safe-area padding: `padding: env(safe-area-inset-*)` — a build requirement, not an emulation footnote.
 8. **Handle navigation**: ≤5 items can stay visible; more gets a disclosure at mobile; hamburger menus must open ≥90% of viewport height content instantly (no animated drawer >300 ms hiding the nav from first paint).
 9. **Run the failure-pattern sweep** (the decision table below) at 320/375/768/1024/1440 px: each pattern is a checklist row with a pass/fail.
 10. **Record the responsive contract** per template: min width supported (320 px), breakpoint list with the reason each exists, container-query components list, and the touch-target rule applied.
@@ -60,6 +60,8 @@ This skill produces responsive behavior deliberately rather than by device-list 
 |---|---|---|
 | Horizontal scroll | Page wider than viewport at 320 px | Find the widest fixed element: `max-width: 100%`, `min-width: 0` on grid/flex children, `overflow-wrap: anywhere` on long strings |
 | Cramped touch targets | Adjacent links <44 px, mis-taps on mobile | Enlarge padding not font; ≥8 px gap; coalesce duplicate targets |
+| Tap delay / double-tap zoom misfires on iOS | Browser waits to disambiguate double-tap | `touch-action: manipulation` on interactive elements |
+| Page scrolls/jitters behind fixed drawers and sheets | Underlying document scroll not contained | `overscroll-behavior: contain` on the drawer/scrim |
 | Hover-gated content | Tooltips/menus unreachable on touch | `:focus-within` pairing or tap-to-open via `pointer: coarse` |
 | Fixed-width media | Images overflow or leave dead space | `max-width: 100%`, `aspect-ratio`, `srcset`/`sizes` |
 | Squished tables | 8-column table at 375 px | Scroll wrapper or card collapse ≤640 px |

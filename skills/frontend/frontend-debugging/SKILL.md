@@ -135,7 +135,11 @@ Fix: batch all reads before all writes, or move to `ResizeObserver` +
 - Multiple bugs found: fix and verify one, commit, then continue with the
   next — no mixed commits.
 - Suspected framework/compiler bug: prove with a minimal repro outside the
-  app before claiming it; 95% of "framework bugs" are app-side.
+  app before claiming it — most "framework bugs" are app-side.
+- Redact secrets before sharing repro artifacts: HAR files, console dumps,
+  and network captures carry auth headers and tokens; paste only the signal
+  lines [redaction discipline re-expressed from mattpocock/skills
+  diagnosing-bugs, MIT].
 
 ## Limitations
 

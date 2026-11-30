@@ -59,7 +59,12 @@ fifteen unrelated `useState` hooks passing data through five components.
 2. **Place each kind by default rule**: server cache → a query/cache library
    or framework cache (React Query, SWR, RSC/loader); URL state → the router
    (query params); form state → a form library or local state; remaining UI
-   state → `useState` closest to where it renders.
+   state → `useState` closest to where it renders. If UI ends up coupled to
+   the store implementation, expose a provider implementing a generic
+   `state / actions / meta` interface and have components consume the
+   interface, not the hook or store — providers stay swappable [decoupling
+   contract re-expressed from vercel-labs/agent-skills
+   composition-patterns, MIT].
 3. **Escalate UI state only when forced**: local `useState` → lifted state /
    context when ≥ 2 sibling subtrees need it → a store when the subtree is
    broad, updates are high-frequency, or context consumers re-render visibly
@@ -138,4 +143,8 @@ State placement table (Steps 2–3):
 - Every state piece classified, placed by table, with no duplicates.
 - Each mutation has a written invalidation list; optimistic paths roll back.
 - URL state survives refresh; derived values are never stored.
+- Persisted client state (localStorage/sessionStorage) uses version-prefixed
+  keys, stores minimal fields, reads/writes inside try/catch (private-mode
+  browsers throw), and has a written v(n)→v(n+1) migration [pattern
+  re-expressed from vercel-labs/agent-skills react-best-practices, MIT].
 - Justified decision record if a store library was added — or none added.
