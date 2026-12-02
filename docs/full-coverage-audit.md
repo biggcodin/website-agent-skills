@@ -4,9 +4,23 @@ Final-mission record (2026-11-30): every skill was checked against the
 actual files of its related upstream sources (cloned at the pinned commits
 in `sources/manifest.json`), not against names or descriptions. This file
 supersedes the earlier "54 sampled pairs only" state: **all 54 skills that
-had never been changed were individually reviewed this mission**, and the
-26 skills changed by prior missions are verified through the adaptation
-records in [upstream-traceability.md](upstream-traceability.md).
+had never been changed were individually reviewed this mission**. The 26
+skills changed by prior missions were NOT individually re-reviewed against
+source files this mission, and their record depth differs — it is stated
+explicitly rather than treated as equivalent: 14 have explicit adaptation
+rows in [upstream-traceability.md](upstream-traceability.md) (the
+traceability tables name them); 5 more carry in-file "Method provenance"
+sections added this mission (code-quality/clean-code,
+agent-engineering/error-recovery, security/secrets-management,
+seo/keyword-research, aeo/featured-snippets — the other three provenance
+files, code-review, secure-code-review and color-systems, are already
+counted in the 14 traceability rows); 1 is a documented no-source
+exception (frontend/component-architecture); 1 is covered indirectly via
+the ported-scorer row (geo/geo-content); the remaining 5
+(accessibility/wcag-audit, agent-engineering/tool-orchestration,
+frontend/css-engineering, seo/seo-audit, testing/unit-integration-testing)
+rely on their matrix notes below and the v3-remediation commit diffs,
+with no dedicated adaptation record.
 
 ## Status vocabulary
 
@@ -16,14 +30,14 @@ records in [upstream-traceability.md](upstream-traceability.md).
 | PARTIAL→FIXED | review found a real capability gap; minimal gap-only fix applied this mission (commit refs in remediation-report.md) |
 | MISALIGNED→FIXED | review found a contradiction or outdated fact vs the source; fixed and documented |
 | NATIVE | no meaningful upstream counterpart exists in the 12 sources; independent composition (verified by searching the sources, not assumed) |
-| CHANGED-PRIOR | SKILL.md was modified by the v3-remediation (`aaa0193`) or source-alignment (`a2bd912`, `1c68621`, `cca9855`, `68453e5`) commits; coverage verified via the recorded adaptations |
+| CHANGED-PRIOR | SKILL.md was modified by the v3-remediation (`aaa0193`) or source-alignment (`a2bd912`, `1c68621`, `cca9855`, `68453e5`) commits; not individually re-reviewed this mission — record depth varies per skill (see the final-mission record above) |
 
 ## Counts (reconciled from files, not reports)
 
 - 80 `SKILL.md` files under `skills/` (verified: `find skills -name SKILL.md | wc -l` = 80).
 - 3 additional fixture `SKILL.md` files under `tests/fixtures/` (test data, never counted as library skills).
 - 26 skills CHANGED-PRIOR (union of the 5 remediation/alignment commits' `skills/*/SKILL.md` diffs — recomputed from git history this mission; resolves the historical 58+21=79 discrepancy: the 21 "fixed" and 16 v3-remediated overlapped, and the accurate changed-set is 26, leaving exactly 54 never-changed skills).
-- This mission's full review of those 54: ALIGNED 17 · PARTIAL 22 · MISALIGNED 1 · NATIVE 14 · NOT-TRANSFERRED 0.
+- This mission's full review of those 54: ALIGNED 16 · PARTIAL→FIXED 23 · MISALIGNED→FIXED 1 · NATIVE 14 · NOT-TRANSFERRED 0 (matrix row counts: 16 + 23 + 1 + 14 = 54; 54 + 26 CHANGED-PRIOR = 80).
 - After this mission's fixes: every PARTIAL/MISALIGNED item carries its fix; 0 items remain in a known-unfixed gap state.
 
 ## Matrix — accessibility (6)

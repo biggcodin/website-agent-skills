@@ -34,7 +34,7 @@ versioning: semver on the library level.
 
 ### Changed
 
-- 22 audited PARTIAL skills closed gap-only (search-visibility ×6,
+- 23 audited PARTIAL skills closed gap-only (search-visibility ×6,
   security ×2, accessibility ×1, performance ×2, code-quality ×2,
   testing ×1, agent-engineering ×4, frontend ×2, ui-ux ×3) and 1
   MISALIGNED claim corrected (FAQPage rich results retired May 7 2026 —
